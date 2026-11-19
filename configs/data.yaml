@@ -26,7 +26,7 @@ teacher:
   cache_dir: data/cache/teacher
 
 filter:
-  min_sem_sim: 0.3           # recentred sem_sim (configs/sem_sim_calib.json); provisional, set from human ratings (calibrate_sem_sim.py --human)
+  min_sem_sim: 0.25          # recentred sem_sim (configs/sem_sim_calib.json); from model ratings, to confirm with human ones (calibrate_sem_sim.py --human)
   len_ratio_min: 0.7
   len_ratio_max: 1.3
   max_unknown_words: 0       # words missing from the French lexicon (pyspellchecker); invented words are repaired first

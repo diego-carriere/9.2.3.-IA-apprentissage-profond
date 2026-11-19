@@ -64,5 +64,7 @@ Chaque entrée : décision, raison, date. Les plus récentes en bas.
     - Sur 43 paires enseignant : moyenne 0,54, écart-type 0,135 (avant : 0,93 ± 0,02). Non liées : 0,06 (max 0,36).
     - AUC contre les paires enseignant : non liées 0,99, mots tronqués 0,96, mots mélangés 0,86. Le recentrage est linéaire : il ne change pas le classement, seulement l'échelle (seuils lisibles, poids de `sem_sim` effectif dans le composite ~7 fois plus grand).
     - **Limite** : un charabia dérivé de la cible (mots mélangés) garde un cosinus moyen (0,33 recentré). Il reste à `oov_rate` et `fluency` de l'attraper.
-    - **`min_sem_sim` = 0,3 provisoire** (au-dessus du maximum des non liées). À fixer sur la notation humaine : `calibrate_sem_sim.py --export-human`, noter `fidelite_1_5`, puis `--human <csv>` (Spearman ≥ 0,5 pour garder e5, sinon changer d'embedder).
+    - **Validation sur 60 paires notées par le modèle (Claude), pas par un humain** (`outputs/calibration/model_rating.csv`, non versionné) : Spearman(`sem_sim`, fidélité 1–5) = 0,78 (≥ 0,5 : e5 est conservé).
+    - **`min_sem_sim` = 0,25** : écarte 21 des 30 mauvaises paires (fidélité ≤ 2) pour 1 bonne sur 30. Aucun seuil ne sépare tout : les mauvaises paires restantes sont du charabia dérivé de la cible (mots mélangés ou tronqués, cosinus recentré 0,3–0,5) que `sem_sim` ne peut pas attraper ; elles relèvent de `unknown_words`, `degenerate_reason` et `fluency`.
+    - **À confirmer** avec une notation humaine : remplir `outputs/calibration/human_rating.csv` (vierge), puis `calibrate_sem_sim.py --human`.
     - Les `meta.sem_sim` des paires déjà construites sont bruts ; `build_data.py` les refiltrera en échelle recentrée au prochain passage.
