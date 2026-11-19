@@ -39,7 +39,7 @@ Reste à faire sur le PC GPU : étape 1 (baseline Qwen3-4B), puis la génératio
 - SFT sans few-shot (le prompt reste identique entre entraînement et inférence), pour tenir dans `max_seq_length` = 1024.
 
 ## 4. Problèmes ouverts / risques
-- `sem_sim` (e5) est tassée (de 0,88 à 0,95 sur les données, environ 0,91 sur du charabia) : elle doit être recalibrée avant l'étape 1.
+- `sem_sim` (e5) était tassée (0,88–0,95) : recentrée sur le plancher des paires non liées (décision 19). Reste à fixer `min_sem_sim` sur une notation humaine ; le charabia dérivé de la cible reste du ressort de `oov_rate` et `fluency`.
 - `fluency` est biaisée contre les mots rares ; seule la note humaine fait foi.
 - Le quota de l'abonnement limite la génération : environ 850 appels pour environ 2 500 paires, sur plusieurs sessions.
 - Non testé sans GPU : le chargement 4-bit (bitsandbytes), Unsloth sur Blackwell, `train()`.
@@ -47,7 +47,7 @@ Reste à faire sur le PC GPU : étape 1 (baseline Qwen3-4B), puis la génératio
 - RAM de ce PC : swap saturé pendant les essais avec le 0.6B.
 
 ## 5. Recommandation
-1. Recalibrer `sem_sim`, puis lancer l'étape 1 sur le PC GPU (`configs/baseline.yaml`) et produire le rapport du POINT D'ARRÊT 1.
+1. Noter les 60 paires de calibration (`calibrate_sem_sim.py --export-human`), fixer `min_sem_sim`, puis lancer l'étape 1 sur le PC GPU (`configs/baseline.yaml`) et produire le rapport du POINT D'ARRÊT 1.
 2. En parallèle (sans GPU), générer les données du mode A par sessions jusqu'à environ 2 500 paires, en relisant un échantillon toutes les 500.
 
 ## 6. Commandes

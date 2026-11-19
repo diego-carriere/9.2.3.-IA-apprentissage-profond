@@ -1,0 +1,7 @@
+{
+  "embedder": "intfloat/multilingual-e5-small",
+  "floor": 0.8487,
+  "n": 2000,
+  "seed": 0,
+  "unrelated_sd": 0.0301
+}

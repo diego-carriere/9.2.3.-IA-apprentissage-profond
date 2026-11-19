@@ -1,6 +1,7 @@
 """Evaluation metrics. Embedding model and LM are passed in, so tests can use tiny ones."""
 
 import csv
+import json
 import random
 import re
 import statistics
@@ -19,16 +20,32 @@ LEX_TOKEN = re.compile(r"[^\W\d_]+(?:['-][^\W\d_]+)*")  # keeps aujourd'hui, sou
 LEX_PART = re.compile(r"[^\W\d_]+")
 
 
+CALIB = Path(__file__).resolve().parents[2] / "configs" / "sem_sim_calib.json"
+
+
 @lru_cache(maxsize=2)
 def load_embedder(name: str = EMBEDDER, device: str | None = None):
     from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(name, device=device)
+    model = SentenceTransformer(name, device=device)
+    setattr(model, "lipogram_name", name)  # checked against the calibration file in sem_sim
+    return model
 
 
-def sem_sim(sources: list[str], outputs: list[str], embedder) -> list[float]:
+def sem_sim_raw(sources: list[str], outputs: list[str], embedder) -> list[float]:
     """Cosine similarity source <-> output (e5 expects the 'query: ' prefix for symmetric tasks)."""
     enc = lambda xs: embedder.encode([f"query: {x}" for x in xs], normalize_embeddings=True, convert_to_tensor=True)
     return (enc(sources) * enc(outputs)).sum(-1).tolist()
+
+
+def sem_sim(sources: list[str], outputs: list[str], embedder, floor: float | None = None) -> list[float]:
+    """Raw cosine recentred on the unrelated-pairs floor: 0 = as similar as an unrelated pair, 1 = identical.
+    The floor comes from configs/sem_sim_calib.json (scripts/calibrate_sem_sim.py) unless given."""
+    if floor is None:
+        calib = json.loads(CALIB.read_text(encoding="utf-8"))
+        name = getattr(embedder, "lipogram_name", calib["embedder"])
+        assert name == calib["embedder"], f"{CALIB.name} was calibrated for {calib['embedder']}, not {name}: rerun calibrate_sem_sim.py"
+        floor = calib["floor"]
+    return [min(max((s - floor) / (1 - floor), 0.0), 1.0) for s in sem_sim_raw(sources, outputs, embedder)]
 
 
 LEX_EXTRA = Path(__file__).resolve().parents[2] / "configs" / "lexicon_extra.txt"

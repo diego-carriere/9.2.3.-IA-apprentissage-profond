@@ -45,7 +45,7 @@ Chaque entrée : décision, raison, date. Les plus récentes en bas.
 
 15. **Mode A autorisé** (confirmé par l'utilisateur le 2026-11-19) : l'enseignant `claude -p` (abonnement Claude Code) peut générer des données pour entraîner ce petit modèle de cours.
 
-16. **`sem_sim` (e5) mal calibrée** : sur le smoke test, elle vaut environ 0,91 pour des sorties à peine intelligibles (les cosinus d'e5 sont tassés dans [0,7 ; 1]). À faire avant l'étape 1 : la recentrer par rapport à une référence de paires non liées (`(sim − sim_aléatoire) / (1 − sim_aléatoire)`), et ajouter un taux de mots hors lexique pour attraper les mots tronqués (« vall », « lumi »), invisibles pour `degenerate_rate`.
+16. **`sem_sim` (e5) mal calibrée (résolu par la décision 19)** : sur le smoke test, elle vaut environ 0,91 pour des sorties à peine intelligibles (les cosinus d'e5 sont tassés dans [0,7 ; 1]). À faire avant l'étape 1 : la recentrer par rapport à une référence de paires non liées (`(sim − sim_aléatoire) / (1 − sim_aléatoire)`), et ajouter un taux de mots hors lexique pour attraper les mots tronqués (« vall », « lumi »), invisibles pour `degenerate_rate`.
 
 17. **Enseignant du mode A : Sonnet en `--effort low` via `claude -p`, protocole à objet JSON numéroté, lots de 10.**
     - Premier essai (tableau JSON, lots de 20) : 19 réponses sur 20, donc tout le lot perdu ; 42 k tokens de réflexion pour un seul appel de 6,5 min.
@@ -60,5 +60,9 @@ Chaque entrée : décision, raison, date. Les plus récentes en bas.
     - La liste complémentaire ne contient que des mots réels vérifiés (« frangin », « toubib »…).
     - Nouvelle métrique d'évaluation : `oov_rate`.
 
-19. **Le seuil `min_sem_sim` = 0,85 reste provisoire.** Sur 50 paires, `sem_sim` va de 0,88 à 0,95 ; elle ne sépare ni les contresens ni les mots inventés. Elle sera recalibrée (recentrage par rapport à des paires non liées) avant l'étape 1.
-
+19. **`sem_sim` recentrée (fait).** `sem_sim = clip((cos − floor) / (1 − floor), 0, 1)`, `floor` = 0,8487 (moyenne du cosinus e5 sur 2 000 paires non liées du même domaine et de longueur proche ; écart-type 0,030), dans `configs/sem_sim_calib.json`, produit par `scripts/calibrate_sem_sim.py`. La valeur brute reste disponible (`sem_sim_raw`).
+    - Sur 43 paires enseignant : moyenne 0,54, écart-type 0,135 (avant : 0,93 ± 0,02). Non liées : 0,06 (max 0,36).
+    - AUC contre les paires enseignant : non liées 0,99, mots tronqués 0,96, mots mélangés 0,86. Le recentrage est linéaire : il ne change pas le classement, seulement l'échelle (seuils lisibles, poids de `sem_sim` effectif dans le composite ~7 fois plus grand).
+    - **Limite** : un charabia dérivé de la cible (mots mélangés) garde un cosinus moyen (0,33 recentré). Il reste à `oov_rate` et `fluency` de l'attraper.
+    - **`min_sem_sim` = 0,3 provisoire** (au-dessus du maximum des non liées). À fixer sur la notation humaine : `calibrate_sem_sim.py --export-human`, noter `fidelite_1_5`, puis `--human <csv>` (Spearman ≥ 0,5 pour garder e5, sinon changer d'embedder).
+    - Les `meta.sem_sim` des paires déjà construites sont bruts ; `build_data.py` les refiltrera en échelle recentrée au prochain passage.

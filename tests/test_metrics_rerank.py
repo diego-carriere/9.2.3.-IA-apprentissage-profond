@@ -4,7 +4,7 @@ import pytest
 import torch
 
 from lipogram.metrics import (degenerate_reason, export_human_csv, fluency, len_ratio, oov_rate, score_rows,
-                              summary, unknown_words)
+                              sem_sim, summary, unknown_words)
 from lipogram.rerank import best_of_n, composite, length_score
 
 SRC = "Le chat dort sur le canapé depuis ce matin."
@@ -104,3 +104,19 @@ def test_unknown_words_apostrophes_hyphens_and_extra_list():
     assert unknown_words("Aujourd'hui, quelqu'un a pris un sous-sol, dit-on ; va-t-il partir ?") == []
     assert unknown_words("Mon frangin, un toubib, a vu un taupin.") == []  # configs/lexicon_extra.txt
     assert unknown_words("il fut un bon musicos aujourd'hui") == ["musicos"]
+
+
+class _FakeEmbedder:
+    """Maps 'query: a' -> unit vector from a lookup table, so cosines are exact."""
+    def __init__(self, vecs):
+        self.vecs = vecs
+
+    def encode(self, xs, **_):
+        return torch.tensor([self.vecs[x.removeprefix("query: ")] for x in xs])
+
+
+def test_sem_sim_recentred():
+    c, s = math.cos(math.acos(0.8)), math.sin(math.acos(0.8))  # cosine 0.8 with "a"
+    emb = _FakeEmbedder({"a": [1.0, 0.0], "same": [1.0, 0.0], "mid": [c, s], "far": [0.0, 1.0]})
+    got = sem_sim(["a"] * 3, ["same", "mid", "far"], emb, floor=0.5)
+    assert got == pytest.approx([1.0, 0.6, 0.0], abs=1e-6)  # (0.8-0.5)/0.5 = 0.6; cosine 0 clipped to 0
