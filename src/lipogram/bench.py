@@ -3,6 +3,7 @@
 import json
 import random
 import sys
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -112,3 +113,29 @@ def parse_protocol(reply_dir: Path, items: list[dict]) -> tuple[dict[str, str], 
         if gone := [k for k in keys if k not in found]:
             missing[n] = gone
     return outputs, missing
+
+
+def run_gen(items: list[dict], out_path: Path, gen_one: Callable[[int, dict], dict], limit: int | None = None) -> list[float]:
+    """Append {id, output, truncated} per text (flushed), skipping ids already written. Returns seconds per new text."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    keep, done = [], set()
+    if out_path.exists():
+        for line in out_path.read_text(encoding="utf-8").splitlines():
+            try:
+                done.add(json.loads(line)["id"])
+            except (json.JSONDecodeError, KeyError, TypeError):
+                break  # a crash leaves at most one bad trailing line: cut there
+            keep.append(line)
+    out_path.write_text("".join(line + "\n" for line in keep), encoding="utf-8")
+    seconds = []
+    with out_path.open("a", encoding="utf-8") as f:
+        for i, item in enumerate(items[:limit]):
+            if item["id"] in done:
+                continue
+            t0 = time.perf_counter()
+            res = gen_one(i, item)  # position i (not a counter) keeps the seed stable across resumes
+            seconds.append(time.perf_counter() - t0)
+            f.write(json.dumps({"id": item["id"], "output": res["text"], "truncated": res["truncated"]}, ensure_ascii=False) + "\n")
+            f.flush()
+            print(f"[{i + 1}/{len(items[:limit])}] {seconds[-1]:.1f}s  {res['text'][:80]!r}", flush=True)
+    return seconds

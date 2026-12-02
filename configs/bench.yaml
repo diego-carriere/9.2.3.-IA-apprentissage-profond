@@ -1,0 +1,14 @@
+seed: 0
+local_models:
+  mistral-7b: {hf: mistralai/Mistral-7B-Instruct-v0.3, dtype: bfloat16, load_in_4bit: true}
+  llama-3.1-8b: {hf: meta-llama/Llama-3.1-8B-Instruct, dtype: bfloat16, load_in_4bit: true}   # licence à accepter sur HF
+  gemma-4-e4b: {hf: google/gemma-4-E4B-it, dtype: bfloat16, load_in_4bit: true}
+  qwen-3.5-4b: {hf: Qwen/Qwen3.5-4B, dtype: bfloat16, load_in_4bit: true}
+  qwen3-0.6b: {hf: Qwen/Qwen3-0.6B, dtype: bfloat16, load_in_4bit: false}                    # smoke CPU uniquement
+variants:
+  prompt: {mask: false, num_beams: 1}
+  masque: {mask: true, num_beams: 1}
+  masque-beam: {mask: true, num_beams: 4}
+generation: {temperature: 0.7, top_p: 0.9, max_new_tokens: 384, repetition_penalty: 1.0, no_repeat_ngram_size: 0}
+frontier_models: [opus-5.5, gpt-6.1-sol, gemini-3.1-pro]
+reference_lm: croissantllm/CroissantLLMBase

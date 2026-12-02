@@ -1,15 +1,21 @@
-"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,claude}"""
+"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,claude,gen}"""
 
 import argparse
 import hashlib
 import json
+import statistics
 import sys
+from datetime import datetime
 from functools import partial
 from pathlib import Path
+
+import torch
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lipogram import bench  # noqa: E402
 from lipogram.data_build import claude_cli  # noqa: E402
+from lipogram.generate import generate, load  # noqa: E402
 
 
 def cmd_subset(args):
@@ -50,6 +56,26 @@ def cmd_claude(args):
     print(f"{n} new call(s) -> {reply_dir}")
 
 
+def cmd_gen(args):
+    cfg = yaml.safe_load((bench.ROOT / "configs/bench.yaml").read_text(encoding="utf-8"))
+    spec, variant = cfg["local_models"][args.model], cfg["variants"][args.variant]
+    model, tok, mask = load(spec["hf"], spec["dtype"], spec["load_in_4bit"])
+    use_mask = mask if variant["mask"] else None
+
+    def gen_one(i, item):
+        return generate(model, tok, item["text"], use_mask, n=1, num_beams=variant["num_beams"], seed=cfg["seed"] + i,
+                        **cfg["generation"])[0]
+
+    out = bench.ROOT / "bench/outputs" / f"{args.model}__{args.variant}.jsonl"
+    secs = bench.run_gen(bench.load_bench(), out, gen_one, args.limit)
+    meta = {"hf": spec["hf"], "variant": args.variant, "sec_per_text": statistics.fmean(secs) if secs else None,
+            "peak_vram_gb": torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else None,
+            "mask_forbidden_frac": mask.float().mean().item(), "date": datetime.now().isoformat(timespec="seconds"),
+            "n_done": len(bench.load_jsonl(out))}
+    out.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(secs)} new text(s), {meta['n_done']} done -> {out}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -62,6 +88,11 @@ def main():
     p.add_argument("--protocol", required=True, choices=bench.PROTOCOLS)
     p.add_argument("--lots", type=int, nargs="+", help="lot numbers to run (default: all)")
     p.set_defaults(func=cmd_claude)
+    p = sub.add_parser("gen", help="generate with a local model (resumable) -> bench/outputs/<model>__<variant>.jsonl")
+    p.add_argument("--model", required=True)
+    p.add_argument("--variant", required=True)
+    p.add_argument("--limit", type=int)
+    p.set_defaults(func=cmd_gen)
     args = ap.parse_args()
     args.func(args)
 

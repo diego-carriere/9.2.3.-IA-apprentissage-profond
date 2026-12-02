@@ -73,3 +73,19 @@ def test_run_claude_writes_replies_and_caches(tmp_path):
     log = [json.loads(l) for l in (tmp_path / "calls.jsonl").read_text().splitlines()]
     assert log[0]["lot"] == 1 and log[0]["total_cost_usd"] == 0.5 and "modelUsage" in log[0]
     assert bench.run_claude(items, "few-shot", tmp_path, runner, lot_numbers=[1]) == 0   # cached
+
+
+def test_run_gen_resumes_and_repairs_partial_line(tmp_path):
+    items, out, seen = bench.load_bench()[:3], tmp_path / "o.jsonl", []
+    out.write_text(json.dumps({"id": items[0]["id"], "output": "a", "truncated": False}) + '\n{"id": "phra')
+    def gen_one(i, item):
+        seen.append(i)
+        return {"text": f"t{i}", "truncated": False}
+    assert len(bench.run_gen(items, out, gen_one)) == 2 and seen == [1, 2]
+    assert [json.loads(l)["id"] for l in out.read_text().splitlines()] == [r["id"] for r in items]
+
+
+def test_run_gen_limit(tmp_path):
+    items, seen = bench.load_bench(), []
+    bench.run_gen(items, tmp_path / "o.jsonl", lambda i, it: seen.append(i) or {"text": "x", "truncated": False}, limit=3)
+    assert seen == [0, 1, 2]
