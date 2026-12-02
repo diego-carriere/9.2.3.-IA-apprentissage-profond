@@ -89,3 +89,17 @@ def test_run_gen_limit(tmp_path):
     items, seen = bench.load_bench(), []
     bench.run_gen(items, tmp_path / "o.jsonl", lambda i, it: seen.append(i) or {"text": "x", "truncated": False}, limit=3)
     assert seen == [0, 1, 2]
+
+
+def test_run_gen_keeps_valid_lines_and_unicode_separators(tmp_path):
+    items, out, seen = bench.load_bench()[:4], tmp_path / "o.jsonl", []
+    row = lambda it, o: json.dumps({"id": it["id"], "output": o, "truncated": False}, ensure_ascii=False)
+    sep = "a b c\u0085d"
+    out.write_text(row(items[0], sep) + "\n{bad\n" + row(items[1], "b") + "\n")
+    def gen_one(i, item):
+        seen.append(i)
+        return {"text": "n", "truncated": False}
+    bench.run_gen(items, out, gen_one)
+    assert seen == [2, 3]
+    assert [json.loads(l)["output"] for l in out.read_text(encoding="utf-8").split("\n")[:-1]] == [sep, "b", "n", "n"]
+    assert [r["id"] for r in bench.load_jsonl(out)] == [r["id"] for r in items]

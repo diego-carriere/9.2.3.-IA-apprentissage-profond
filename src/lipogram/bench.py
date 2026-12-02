@@ -24,7 +24,7 @@ RULES = _RULES.replace(" " + _JSON_ONLY, "")
 
 
 def load_jsonl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]  # not splitlines: U+2028 etc. may sit raw in a line
 
 
 def eval_rows() -> list[dict]:
@@ -120,11 +120,11 @@ def run_gen(items: list[dict], out_path: Path, gen_one: Callable[[int, dict], di
     out_path.parent.mkdir(parents=True, exist_ok=True)
     keep, done = [], set()
     if out_path.exists():
-        for line in out_path.read_text(encoding="utf-8").splitlines():
+        for line in out_path.read_text(encoding="utf-8").split("\n"):  # not splitlines: U+2028 etc. may sit raw in a line
             try:
                 done.add(json.loads(line)["id"])
             except (json.JSONDecodeError, KeyError, TypeError):
-                break  # a crash leaves at most one bad trailing line: cut there
+                continue  # drop invalid lines (e.g. a partial one after a crash), keep every valid one
             keep.append(line)
     out_path.write_text("".join(line + "\n" for line in keep), encoding="utf-8")
     seconds = []
