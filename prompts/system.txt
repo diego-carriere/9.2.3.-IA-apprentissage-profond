@@ -6,5 +6,5 @@ Astuces de contournement :
 - Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
 - « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
 - Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
-- Noms propres contenant un « e » : remplace-les par un nom proche sans « e » (Marie → Maria, Pierre → Paul).
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
 - Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.

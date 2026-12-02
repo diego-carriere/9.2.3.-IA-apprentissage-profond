@@ -12,6 +12,7 @@ import json
 import random
 import sys
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -51,16 +52,24 @@ def build_pairs(cfg: dict, limit: int | None) -> None:
     sources = [json.loads(line) for line in SOURCES.open(encoding="utf-8")][:limit]
     teacher = Teacher(t["model"], Path(t["cache_dir"]), t["max_calls"], t.get("effort", "low"))
     done, stop_reason = [], None
-    for i in range(0, len(sources), t["batch_size"]):
-        batch = sources[i:i + t["batch_size"]]
-        try:
-            outs = rewrite_batch(teacher, [s["text"] for s in batch], t["max_repairs"])
-        except (BudgetExceeded, TeacherError) as e:
-            stop_reason = str(e)
-            print(f"stopped at batch {i // t['batch_size']}: {e}", file=sys.stderr)
-            break
-        done += [{**s, **o} for s, o in zip(batch, outs)]
-        print(f"{len(done)}/{len(sources)} rewritten ({teacher.calls} new teacher calls)", flush=True)
+    batches = [sources[i:i + t["batch_size"]] for i in range(0, len(sources), t["batch_size"])]
+    workers = t.get("workers", 1)
+    with ThreadPoolExecutor(workers) as pool:
+        for w in range(0, len(batches), workers):  # a window of concurrent batches; results kept in order
+            window = batches[w:w + workers]
+            futures = [pool.submit(rewrite_batch, teacher, [s["text"] for s in b], t["max_repairs"]) for b in window]
+            for b, fut in zip(window, futures):
+                try:
+                    outs = fut.result()
+                except (BudgetExceeded, TeacherError) as e:
+                    stop_reason = stop_reason or str(e)
+                    continue
+                if stop_reason is None:  # keep a contiguous prefix: nothing after the first failed batch
+                    done += [{**s, **o} for s, o in zip(b, outs)]
+            if stop_reason:
+                print(f"stopped at batch {w}: {stop_reason}", file=sys.stderr)
+                break
+            print(f"{len(done)}/{len(sources)} rewritten ({teacher.calls} new teacher calls)", flush=True)
 
     embedder = load_embedder()
     sims = sem_sim([d["source"] for d in done], [d["target"] for d in done], embedder) if done else []

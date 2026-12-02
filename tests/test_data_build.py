@@ -134,3 +134,11 @@ def test_cli_strips_api_keys(monkeypatch):
     assert not any(k in seen["env"] for k in db.API_ENV_VARS)
     assert seen["cmd"][seen["cmd"].index("--setting-sources") + 1] == ""
     assert seen["cmd"][seen["cmd"].index("--effort") + 1] == "low"
+
+
+def test_truncated_answer_is_dropped_and_reasked(tmp_path):
+    answers = iter(['{"1": "Mon chat dort sur un divan', '{"1": "Mon chat dort sur un divan."}'])
+    runner = lambda system, prompt, model, effort: {"result": next(answers)}  # noqa: E731
+    out = rewrite_batch(Teacher("m", tmp_path, 10, runner=runner), ["Le chat dort."], max_repairs=0)
+    assert out[0]["target"] == "Mon chat dort sur un divan."
+    assert len(list(tmp_path.iterdir())) == 1  # the truncated answer is not left in the cache

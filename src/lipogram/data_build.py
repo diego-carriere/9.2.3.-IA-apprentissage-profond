@@ -11,6 +11,7 @@ import random
 import re
 import subprocess
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -130,13 +131,20 @@ class TeacherError(Exception):
     pass
 
 
+class MalformedAnswer(TeacherError):
+    """The CLI call succeeded but the answer is not a usable JSON object (e.g. truncated)."""
+
+
 def claude_cli(system: str, prompt: str, model: str, effort: str = "low", timeout: int = 900) -> dict:
     """One headless Claude Code call on the subscription login (API-key env stripped, no settings/tools/MCP)."""
     env = {k: v for k, v in os.environ.items() if k not in API_ENV_VARS}
     cmd = ["claude", "-p", "--output-format", "json", "--model", model, "--effort", effort, "--system-prompt", system,
            "--tools", "", "--no-session-persistence", "--strict-mcp-config", "--setting-sources", ""]
     with tempfile.TemporaryDirectory() as cwd:  # outside the repo: no CLAUDE.md picked up
-        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, env=env, cwd=cwd, timeout=timeout)
+        try:
+            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, env=env, cwd=cwd, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            raise TeacherError(f"claude timeout after {timeout}s")
     try:
         out = json.loads(r.stdout)
     except json.JSONDecodeError:
@@ -153,18 +161,27 @@ class Teacher:
         self.model, self.effort, self.cache_dir, self.max_calls, self.runner = model, effort, Path(cache_dir), max_calls, runner
         self.calls = 0
         self.indicative_cost = 0.0
+        self._lock = threading.Lock()  # ask() is called from several batch threads
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-    def ask(self, system: str, prompt: str) -> str:
+    def _path(self, system: str, prompt: str) -> Path:
         key = hashlib.sha256(f"{self.model}\0{self.effort}\0{system}\0{prompt}".encode()).hexdigest()
-        path = self.cache_dir / f"{key}.json"
+        return self.cache_dir / f"{key}.json"
+
+    def forget(self, system: str, prompt: str) -> None:
+        self._path(system, prompt).unlink(missing_ok=True)
+
+    def ask(self, system: str, prompt: str) -> str:
+        path = self._path(system, prompt)
         if path.exists():
             return json.loads(path.read_text(encoding="utf-8"))["result"]
-        if self.calls >= self.max_calls:
-            raise BudgetExceeded(f"max_calls={self.max_calls} reached")
-        self.calls += 1
+        with self._lock:
+            if self.calls >= self.max_calls:
+                raise BudgetExceeded(f"max_calls={self.max_calls} reached")
+            self.calls += 1
         out = self.runner(system, prompt, self.model, self.effort)
-        self.indicative_cost += out.get("total_cost_usd") or 0.0
+        with self._lock:
+            self.indicative_cost += out.get("total_cost_usd") or 0.0
         path.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")  # written only on success
         return out["result"]
 
@@ -187,8 +204,19 @@ def parse_json_object(text: str, keys: list[str]) -> dict[str, str]:
     except json.JSONDecodeError:
         obj = None
     if not isinstance(obj, dict):
-        raise TeacherError(f"teacher answer is not a JSON object: {text[:200]!r}")
+        raise MalformedAnswer(f"teacher answer is not a JSON object: {text[:200]!r}")
     return {k: obj[k].strip() for k in keys if isinstance(obj.get(k), str) and obj[k].strip()}
+
+
+def ask_json(teacher: "Teacher", system: str, prompt: str, keys: list[str], retries: int = 1) -> dict[str, str]:
+    """ask + parse; a malformed answer was already cached by ask(), so drop it before asking again."""
+    for attempt in range(retries + 1):
+        try:
+            return parse_json_object(teacher.ask(system, prompt), keys)
+        except MalformedAnswer:
+            teacher.forget(system, prompt)
+            if attempt == retries:
+                raise
 
 
 def offending_words(text: str) -> list[str]:
@@ -226,14 +254,14 @@ def rewrite_batch(teacher: Teacher, sources: list[str], max_repairs: int = 2) ->
     or use words absent from the French lexicon."""
     system = teacher_system()
     keys = [str(i + 1) for i in range(len(sources))]
-    got = parse_json_object(teacher.ask(system, json.dumps(dict(zip(keys, sources)), ensure_ascii=False)), keys)
+    got = ask_json(teacher, system, json.dumps(dict(zip(keys, sources)), ensure_ascii=False), keys)
     targets = [capitalize_like(s, got[k]) if k in got else None for s, k in zip(sources, keys)]
     repairs = [0] * len(sources)
     for _ in range(max_repairs):
         todo = {k: (sources[i], targets[i]) for i, k in enumerate(keys) if needs_repair(sources[i], targets[i])}
         if not todo:
             break
-        fixed = parse_json_object(teacher.ask(system, repair_prompt(todo)), list(todo))
+        fixed = ask_json(teacher, system, repair_prompt(todo), list(todo))
         for k, t in fixed.items():
             i = int(k) - 1
             targets[i], repairs[i] = capitalize_like(sources[i], t), repairs[i] + 1
