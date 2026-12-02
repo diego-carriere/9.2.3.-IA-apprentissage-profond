@@ -1,0 +1,25 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Le jour commençait à se lever, et une grande tache de couleur pourpre s’élargissait dans le ciel pâle, du côté de Sainte-Catherine.",
+ "2": "A monter! fit mon oncle en haussant les épaules.",
+ "3": "En peu de minutes, je sentais fuir au loin les choses épaisses de la terre, et je me retrouvais calme, ébloui et serein en présence du rayonnement tranquille de la vérité éternelle.",
+ "4": "Va pour un joli mulet, dit Porthos; vous avez raison, j’ai vu de très grands seigneurs espagnols dont toute la suite était à mulets.",
+ "5": "L'emprisonnement de Galilée fit une si forte impression sur lui qu'il fut sur le point de brûler tous ses papiers...",
+ "6": "Après lui, Hevelius, un astronome de Dantzig, rabaissa les plus hautes altitudes à deux mille six cents toises; mais son confrère Riccioli les reporta à sept mille.",
+ "7": "Et lorsqu'il était bon, elle l'aurait remercié à deux genoux. Il se montrait souple alors, lui parlait paternellement, lui expliquait qu'elle était trop vive d'imagination. Dieu, disait-il, n'aimait pas qu'on l'adorât ainsi, par coups de tête. Elle souriait, elle redevenait belle, et jeune, et rougissante. Elle promettait d'être sage. Puis, dans quelque coin noir, elle avait des actes de foi qui l'écrasaient sur les dalles; elle n'était plus agenouillée, elle glissait, presque assise à terre, balbutiant des paroles ardentes; et, quand les paroles se mouraient, elle continuait sa prière par un élan de tout son être, par un appel à ce baiser divin qui passait sur ses cheveux, sans se poser jamais.",
+ "8": "«Voyez-vous un bac? demanda Michel Strogoff, en portant avidement ses yeux d'un côté et de l'autre, par une habitude machinale, sans doute, et comme s'il eût pu voir lui-même.\n—Il fait à peine jour, frère, répondit Nadia. La brume est encore épaisse sur le fleuve, et on ne peut en distinguer les eaux.\n—Mais je les entends mugir?» répondit Michel Strogoff.",
+ "9": "Le grand principe expérimental est donc le doute, le doute philosophique qui laisse à l'esprit sa liberté et son initiative, et d'où dérivent les qualités les plus précieuses pour un investigateur en physiologie et en médecine. Il ne faut croire à nos observations, à nos théories que sous bénéfice d'inventaire expérimental. Si l'on croit trop, l'esprit se trouve lié et rétréci par les conséquences de son propre raisonnement; il n'a plus de liberté d'action et manque par suite de l'initiative que possède celui qui sait se dégager de cette foi aveugle dans les théories, qui n'est au fond qu'une superstition scientifique.",
+ "10": "L'entreprise était heureusement terminée, et par sa première dépêche, la jeune Amérique adressait à la vieille Europe ces sages paroles si rarement comprises : « Gloire à Dieu dans le ciel, et paix aux hommes de bonne volonté sur la terre. »"
+}

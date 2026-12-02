@@ -1,0 +1,37 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Exemples :
+- Le chat dort sur le canapé depuis ce matin.
+  → Mon chat dort sur un divan, tout au long du matin.
+- Les enfants jouent dans le jardin pendant que leurs parents préparent le repas.
+  → Nos bambins font du bruit au jardin durant la cuisson du ragoût par papa, aidant maman.
+- Il est essentiel de réduire notre consommation d'énergie pour protéger la planète.
+  → Il faut à tout prix amoindrir nos abus, carburant ou courant, pour un futur sain.
+- « Tu viens avec nous ce soir ? » demanda Marie. « Je ne sais pas encore », répondit Pierre.
+  → « Tu sors aussi, la nuit tombant ? » fit Maria. « Pas sûr, pour l'instant », dit Piarra.
+- Ce programme lit un fichier ligne par ligne, puis affiche la somme des montants.
+  → Un script parcourt un listing, rang par rang, puis fournit son total.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Tous deux se regardèrent un instant en silence, avec la sourde colère de leur complicité.",
+ "2": "Monsieur le professeur, j'avais établi mes ateliers sur un îlot désert, en plein Océan.",
+ "3": "Eh bien, si pendant quatre jours mon maître ne quitte pas son wagon, on peut espérer que le hasard ne le mettra pas face à face avec ce maudit Américain, que Dieu confonde !",
+ "4": "Vous descendrez mon mackintosh et ma couverture de voyage.",
+ "5": "Son habillement étoit très philosophique, et sa table très frugale.",
+ "6": "Maston, dit Barbicane en faisant détonner son timbre avec fracas, je vous retire la parole!",
+ "7": "Je renonce à peindre l'impuissante colère du professeur Lidenbrock. La journée se passa, et aucune ombre ne vint s'allonger sur le font du cratère. Hans ne bougea pas de sa place; il devait pourtant se demander ce que nous attendions, s'il se demandait quelque chose! Mon oncle ne m'adressa pas une seule fois la parole. Ses regards, invariablement tournés vers le ciel, se perdaient dans sa teinte grise et brumeuse.",
+ "8": "Au sud, l'Union touche par un point à l'empire du Mexique; c'est de là probablement que viendront un jour les grandes guerres. Mais, pendant long-temps encore, l'état peu avancé de la civilisation, la corruption des moeurs et la misère, empêcheront le Mexique de prendre un rang élevé parmi les nations. Quant aux puissances de l'Europe, leur éloignement les rend peu redoutables (O).",
+ "9": "Il résulte de cet arrangement que, de nos jours, l'État de New-York a au congrès quarante représentants et seulement deux sénateurs; l'État de Delaware deux sénateurs et seulement un représentant.",
+ "10": "Elle le regardai venir avec curiosité, et lorsqu'il lui demanda: «si Mlles Blondeau étaient ici», elle lui expliqua doucement, avec bienveillance, qu'elles étaient rentrées à Paris depuis le 15 août."
+}

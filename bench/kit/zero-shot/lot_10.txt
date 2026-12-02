@@ -1,0 +1,25 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "C'est bien là ce que vous disiez, n'est-ce pas ?",
+ "2": "Cet usage vient de ce que le prêtre, en baptisant un enfant, lui passe au cou un cordon tricolore, comme emblème de la Trinité.",
+ "3": "« Une, monsieur ! répondit le Mormon en levant les bras au ciel, une, et c'était assez ! »",
+ "4": "Si ce discours semble trop long pour être lu en une fois, on le pourra distinguer en six parties.",
+ "5": "Une fois arrivé au sommet de Stone's-Hill, le fil, supporté sur des poteaux pendant une longueur de deux milles, rejoignait une puissante pile de Bunzen en passant par un appareil interrupteur.",
+ "6": "Bon! répétaient les journaux dévoués aux Floridiens, vous nous la donnez belle avec votre baie de Galveston située au-dessus du vingt-neuvième parallèle.",
+ "7": "Toutes ces merveilles, je les contemplais en silence. Les paroles me manquaient pour rendre mes sensations. Je croyais assister, dans quelque planète lointaine, Uranus ou Neptune, à des phénomènes dont ma nature «terrestrielle» n'avait pas conscience. A des sensations nouvelles il fallait des mots nouveaux, et mon imagination ne me les fournissait pas. Je regardais, je pensais, j'admirais avec une stupéfaction mêlée d'une certaine quantité d'effroi.",
+ "8": "Que s'il y en a qui nient qu'ils aient des idées distinctes de l'esprit et du corps, je ne puis autre chose que les prier de considérer assez attentivement les choses qui sont contenues dans cette seconde Méditation, et de remarquer que l'opinion qu'ils ont que les parties du cerveau concourent avec l'esprit pour former nos pensées n'est fondée sur aucune raison positive, mais seulement sur ce qu'ils n'ont jamais expérimenté d'avoir été sans corps, et qu'assez souvent ils ont été empêchés par lui dans leurs opérations; et c'est le même que si quelqu'un, de ce que dès son enfance il auroit eu des fers aux pieds, estimoit que ces fers fissent une partie de son corps, et qu'ils lui fussent nécessaires pour marcher.",
+ "9": "Suivent dix ou douze dispositions de même nature empruntées textuellement au Deutéronome, à l'Exode et au Lévitique.",
+ "10": "«Vite, au Louvre, dit-il, au Louvre sans perdre un instant, et tâchons de voir le roi avant qu’il soit prévenu par le cardinal; nous lui raconterons la chose comme une suite de l’affaire d’hier, et les deux passeront ensemble.»"
+}

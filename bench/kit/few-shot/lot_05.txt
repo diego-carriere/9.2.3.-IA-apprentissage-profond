@@ -1,0 +1,37 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Exemples :
+- Le chat dort sur le canapé depuis ce matin.
+  → Mon chat dort sur un divan, tout au long du matin.
+- Les enfants jouent dans le jardin pendant que leurs parents préparent le repas.
+  → Nos bambins font du bruit au jardin durant la cuisson du ragoût par papa, aidant maman.
+- Il est essentiel de réduire notre consommation d'énergie pour protéger la planète.
+  → Il faut à tout prix amoindrir nos abus, carburant ou courant, pour un futur sain.
+- « Tu viens avec nous ce soir ? » demanda Marie. « Je ne sais pas encore », répondit Pierre.
+  → « Tu sors aussi, la nuit tombant ? » fit Maria. « Pas sûr, pour l'instant », dit Piarra.
+- Ce programme lit un fichier ligne par ligne, puis affiche la somme des montants.
+  → Un script parcourt un listing, rang par rang, puis fournit son total.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Ma foi, non, reprit-il, je n’irai pas; votre compagnie vaut bien la sienne.",
+ "2": "En effet, nous étions précisément au 20 mars.",
+ "3": "Aussi, à mon tour, je vous demanderai la permission de préciser notre situation réciproque.",
+ "4": "Mon maître est le plus honnête homme du monde !",
+ "5": "On ne put jamais y fonder que des influences intellectuelles.",
+ "6": "On serait donc grandement dans l'erreur si l'on croyait qu'il suffit de faire une expérience sur deux animaux de la même espèce pour être placé exactement dans les mêmes conditions expérimentales.",
+ "7": "Elle se sauva sous la voûte, Charles l'y suivit; en le voyant, elle se retira au pied de l'escalier et ouvrit la porte battante; puis, sans trop savoir où elle allait, Eugénie se trouva près du bouge de Nanon, à l'endroit le moins clair du couloir; là Charles, qui l'avait accompagnée, lui prit la main, l'attira sur son coeur, la saisit par la taille, et l'appuya doucement sur lui. Eugénie ne résista plus; elle reçut et donna le plus pur, le plus suave, mais aussi le plus entier de tous les baisers.",
+ "8": "— C’est que cette maison est suspecte, Tréville, dit le roi; peut-être ne le saviez-vous pas?\n— En effet, Sire, je l’ignorais. En tout cas, elle peut être suspecte partout; mais je nie qu’elle le soit dans la partie qu’habite M. d’Artagnan; car je puis vous affirmer, Sire, que, si j’en crois ce qu’il a dit, il n’existe pas un plus dévoué serviteur de Sa Majesté, un admirateur plus profond de M. le cardinal.\n— N’est-ce pas ce d’Artagnan qui a blessé un jour Jussac dans cette malheureuse rencontre qui a eu lieu près du couvent des Carmes-Déchaussés? demanda le roi en regardant le cardinal, qui rougit de dépit.\n— Et le lendemain, Bernajoux. Oui Sire, oui, c’est bien cela, et Votre Majesté a bonne mémoire.\n— Allons, que résolvons-nous? dit le roi.\n— Cela regarde Votre Majesté plus que moi, dit le cardinal. J’affirmerais la culpabilité.\n— Et moi je la nie, dit Tréville. Mais Sa Majesté a des juges, et ses juges décideront.\n— C’est cela, dit le roi, renvoyons la cause devant les juges: c’est leur affaire de juger, et ils jugeront.",
+ "9": "Un filet à maille serrée était tendu entre deux tulipiers gigantesques, et, au milieu du réseau, un petit oiseau, les ailes enchevêtrées, se débattait en poussant des cris plaintifs. L'oiseleur qui avait disposé cette toile inextricable n'était pas un être humain, mais bien une venimeuse araignée, particulière au pays, grosse comme un œuf de pigeon, et munie de pattes énormes. Le hideux animal, au moment de se précipiter sur sa proie, avait dû rebrousser chemin et chercher asile sur les hautes branches du tulipier, car un ennemi redoutable venait le menacer à son tour.",
+ "10": "Le boulevard franchi, la carriole s'est enfoncée au grand trot dans ces vieilles rues tortueuses du faubourg Saint-Marceau et de la Cité, qui serpentent et s'entrecoupent comme les mille chemins d'une fourmilière."
+}

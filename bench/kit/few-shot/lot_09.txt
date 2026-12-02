@@ -1,0 +1,37 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Exemples :
+- Le chat dort sur le canapé depuis ce matin.
+  → Mon chat dort sur un divan, tout au long du matin.
+- Les enfants jouent dans le jardin pendant que leurs parents préparent le repas.
+  → Nos bambins font du bruit au jardin durant la cuisson du ragoût par papa, aidant maman.
+- Il est essentiel de réduire notre consommation d'énergie pour protéger la planète.
+  → Il faut à tout prix amoindrir nos abus, carburant ou courant, pour un futur sain.
+- « Tu viens avec nous ce soir ? » demanda Marie. « Je ne sais pas encore », répondit Pierre.
+  → « Tu sors aussi, la nuit tombant ? » fit Maria. « Pas sûr, pour l'instant », dit Piarra.
+- Ce programme lit un fichier ligne par ligne, puis affiche la somme des montants.
+  → Un script parcourt un listing, rang par rang, puis fournit son total.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Grandet fut épouvanté de la pâleur répandue sur le teint de sa femme, naguère si jaune.",
+ "2": "De même, les cages du fanal et du timonier rentrèrent dans la coque de manière à l'affleurer seulement.",
+ "3": "Or tout ce qui n'est pas défendu est permis.",
+ "4": "Aussitôt Candide le mena dans l’étable de l’anabaptiste, où il lui fit manger un peu de pain; et quand Pangloss fut refait: Eh bien! lui dit-il, Cunégonde?",
+ "5": "Je pense que la médecine ne finit pas à l'hôpital comme on le croit souvent, mais qu'elle ne fait qu'y commencer.",
+ "6": "Barbicane, le crayon à la main, traçait des formules et des figures géométriques sur un carnet, tandis que son fusil désarmé gisait à terre.",
+ "7": "À notre sens, cette pensée avait deux faces. C'était d'abord une pensée de prêtre. C'était l'effroi du sacerdoce devant un agent nouveau, l'imprimerie. C'était l'épouvante et l'éblouissement de l'homme du sanctuaire devant la presse lumineuse de Gutenberg. C'était la chaire et le manuscrit, la parole parlée et la parole écrite, s'alarmant de la parole imprimée; quelque chose de pareil à la stupeur d'un passereau qui verrait l'ange Légion ouvrir ses six millions d'ailes. C'était le cri du prophète qui entend déjà bruire et fourmiller l'humanité émancipée, qui voit dans l'avenir l'intelligence saper la foi, l'opinion détrôner la croyance, le monde secouer Rome. Pronostic du philosophe qui voit la pensée humaine, volatilisée par la presse, s'évaporer du récipient théocratique. Terreur du soldat qui examine le bélier d'airain et qui dit: La tour croulera. Cela signifiait qu'une puissance allait succéder à une autre puissance. Cela voulait dire: La presse tuera l'église.",
+ "8": "Je n'ai point observé, non plus, qu'aux États-Unis on intentât beaucoup de procès politiques, et je me l'explique sans peine. Un procès est toujours, quelle que soit sa nature, une entreprise difficile et coûteuse. Il est aisé d'accuser un homme public dans les journaux, mais ce n'est pas sans de graves motifs qu'on se décide à le citer devant la justice. Pour poursuivre juridiquement un fonctionnaire, il faut donc avoir un juste motif de plainte; et les fonctionnaires ne fournissent guère un semblable motif quand ils craignent d'être poursuivis.",
+ "9": "Le Maine et la Géorgie, placés aux deux extrémités d'un vaste empire, trouvent donc naturellement plus de facilités réelles à former une confédération que la Normandie et la Bretagne, qui ne sont séparées que par un ruisseau.",
+ "10": "«Voilà le ballet, dit Alcide Jolivet à Harry Blount, mais, contrairement à tous les usages, ces barbares le donnent avant le drame!»"
+}

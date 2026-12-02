@@ -1,0 +1,37 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Exemples :
+- Le chat dort sur le canapé depuis ce matin.
+  → Mon chat dort sur un divan, tout au long du matin.
+- Les enfants jouent dans le jardin pendant que leurs parents préparent le repas.
+  → Nos bambins font du bruit au jardin durant la cuisson du ragoût par papa, aidant maman.
+- Il est essentiel de réduire notre consommation d'énergie pour protéger la planète.
+  → Il faut à tout prix amoindrir nos abus, carburant ou courant, pour un futur sain.
+- « Tu viens avec nous ce soir ? » demanda Marie. « Je ne sais pas encore », répondit Pierre.
+  → « Tu sors aussi, la nuit tombant ? » fit Maria. « Pas sûr, pour l'instant », dit Piarra.
+- Ce programme lit un fichier ligne par ligne, puis affiche la somme des montants.
+  → Un script parcourt un listing, rang par rang, puis fournit son total.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Et ne voyez-vous pas que si votre Sylvinet était dans un endroit où on le forçât de travailler, il ne songerait pas tant, et ferait comme l'autre, qui en a pris bravement son parti?",
+ "2": "Enfin un Ras ou Polémarque du Tegraïe vint à Gondar avec son armée, détrôna l'empereur Joas, le fit étrangler et intronisa son successeur.",
+ "3": "Mauvais prêtre, répondit Porthos, qui a pitié des hérétiques!",
+ "4": "Parce qu'il avoit repoussé les calomnies de ses ennemis....",
+ "5": "Cacambo expliquait les bons mots du roi à Candide, et quoique traduits, ils paraissaient toujours des bons mots.",
+ "6": "Il faisait encore bien chaud au fond de ce long tube de métal.",
+ "7": "La vieille fit signe aux deux gentilshommes, comme elle les nommait, de la suivre, et monta l'échelle devant eux. Parvenue à l'étage supérieur, elle posa sa lampe sur un coffre, et Phoebus, en habitué de la maison, ouvrit une porte qui donnait sur un bouge obscur. «Entrez là, mon cher», dit-il à son compagnon. L'homme au manteau obéit sans répondre une parole. La porte retomba sur lui. Il entendit Phoebus la refermer au verrou, et un moment après redescendre l'escalier avec la vieille. La lumière avait disparu.",
+ "8": "La hiérarchie administrative n'existant nulle part, les administrateurs étant élus et irrévocables jusqu'à la fin du mandat, il s'en est suivi l'obligation d'introduire plus ou moins les tribunaux dans l'administration. De là le système des amendes, au moyen desquelles les corps secondaires et leurs représentants sont contraints d'obéir aux lois. On retrouve ce système d'un bout à l'autre de l'Union.",
+ "9": "Unanimement, instantanément, le chant national des États-Unis s'échappa de toutes les poitrines haletantes, et le Yankee doodle, repris en chœur par cinq millions d'exécutants, s'éleva comme une tempête sonore jusqu'aux dernières limites de l'atmosphère.",
+ "10": "Et bientôt ce Jasmin Delouche avec Boujardon et un autre garçon très doux, le fils de l'adjoint qui s'appelait Denis, furent les seuls grands élèves que j'aimasse à fréquenter, parce qu'ils étaient «du temps de Meaulnes»."
+}

@@ -1,0 +1,37 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Exemples :
+- Le chat dort sur le canapé depuis ce matin.
+  → Mon chat dort sur un divan, tout au long du matin.
+- Les enfants jouent dans le jardin pendant que leurs parents préparent le repas.
+  → Nos bambins font du bruit au jardin durant la cuisson du ragoût par papa, aidant maman.
+- Il est essentiel de réduire notre consommation d'énergie pour protéger la planète.
+  → Il faut à tout prix amoindrir nos abus, carburant ou courant, pour un futur sain.
+- « Tu viens avec nous ce soir ? » demanda Marie. « Je ne sais pas encore », répondit Pierre.
+  → « Tu sors aussi, la nuit tombant ? » fit Maria. « Pas sûr, pour l'instant », dit Piarra.
+- Ce programme lit un fichier ligne par ligne, puis affiche la somme des montants.
+  → Un script parcourt un listing, rang par rang, puis fournit son total.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Elle insistait, avec des yeux suppliants, pour qu'il acceptât les bons morceaux.",
+ "2": "Mais Mouret s'écria qu'il n'entendait pas le déranger davantage, que c'était une misère, que les ouvriers sauraient bien trouver le trou.",
+ "3": "Ces tristes spectacles me portèrent à faire une remarque un peu sévère, qui, quoique faite en mauvais amarigna, fut comprise et répétée.",
+ "4": "C’est tout simple, Milady aura porté plainte contre moi avec cette hypocrite douleur qui la rend si intéressante, et ce dernier crime aura fait déborder le vase.",
+ "5": "L'action des forces individuelles se joignant à l'action des forces sociales, on en arrive souvent à faire ce que l'administration la plus concentrée et la plus énergique serait hors d'état d'exécuter (I).",
+ "6": "Je répétai cette expérience si simple un grand nombre de fois sur les lapins et toujours avec le même résultat.",
+ "7": "C'est là que l'enfance de Valentine s'était écoulée, là qu'elle avait commencé à regarder le monde de ses yeux confiants et sages. Elle avait travaillé, cousu, derrière ces fenêtres. Et Frantz était passé pour la voir, lui sourire, dans cette rue de faubourg. Mais maintenant il n'y avait plus rien, rien... La triste soirée durait et Meaulnes savait seulement que quelque part, perdue, durant ce même après-midi, Valentine regardait passer dans son souvenir cette place morne où jamais elle ne viendrait plus.",
+ "8": "« Comment, autrefois ! Est-ce que la terre a diminué, par hasard ?\n— Sans doute, répondit Gauthier Ralph. Je suis de l'avis de Mr. Fogg. La terre a diminué, puisqu'on la parcourt maintenant dix fois plus vite qu'il y a cent ans. Et c'est ce qui, dans le cas dont nous nous occupons, rendra les recherches plus rapides.\n— Et rendra plus facile aussi la fuite du voleur !\n— A vous de jouer, monsieur Stuart ! » dit Phileas Fogg.",
+ "9": "On voit à quelle exagération se laissait entraîner le capitaine Nicholl. Il était seul de son opinion. Aussi personne ne tint compte de ses malencontreuses prophéties. On le laissa donc crier à son aise, et jusqu'à s'époumoner, puisque cela lui convenait. Il se faisait le défenseur d'une cause perdue d'avance; on l'entendait, mais on ne l'écoutait pas, et il n'enleva pas un seul admirateur au président du Gun-Club. Celui-ci, d'ailleurs, ne prit même pas la peine de rétorquer les arguments de son rival.",
+ "10": "Boucher de Perthes les carrières de Moulin-Quignon, près Abbeville, dans le département de la Somme, en France, trouvèrent une mâchoire humaine à quatorze pieds au-dessous de la superficie du sol."
+}

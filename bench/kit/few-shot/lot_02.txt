@@ -1,0 +1,37 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Exemples :
+- Le chat dort sur le canapé depuis ce matin.
+  → Mon chat dort sur un divan, tout au long du matin.
+- Les enfants jouent dans le jardin pendant que leurs parents préparent le repas.
+  → Nos bambins font du bruit au jardin durant la cuisson du ragoût par papa, aidant maman.
+- Il est essentiel de réduire notre consommation d'énergie pour protéger la planète.
+  → Il faut à tout prix amoindrir nos abus, carburant ou courant, pour un futur sain.
+- « Tu viens avec nous ce soir ? » demanda Marie. « Je ne sais pas encore », répondit Pierre.
+  → « Tu sors aussi, la nuit tombant ? » fit Maria. « Pas sûr, pour l'instant », dit Piarra.
+- Ce programme lit un fichier ligne par ligne, puis affiche la somme des montants.
+  → Un script parcourt un listing, rang par rang, puis fournit son total.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Comment te déshabitueras-tu, mon enfant, du Jour de l'An, des étrennes, des beaux joujoux, des bonbons et des baisers ?",
+ "2": "Il fallait attendre, au contraire, tâter ce gaillard-là.",
+ "3": "Nous sommes arrivés à un vaste espace, auquel aboutissent un grand nombre de galeries.",
+ "4": "Ma position? colonel; mon rang? colonel; ma fortune? la solde du colonel.",
+ "5": "Les convives étaient pour la plupart des marchands et des voituriers, tous d’une politesse extrême, qui firent quelques questions à Cacambo avec la discrétion la plus circonspecte, et qui répondirent aux siennes d’une manière à le satisfaire.",
+ "6": "Dans la biologie on peut admettre des points de vue divers qui constituent, en quelque sorte, autant de sous-sciences distinctes.",
+ "7": "—Allons, la mère, dit-il en baisant la main de sa femme, ce n'est rien; va: nous avons fait la paix. Pas vrai, fifille? Plus de pain sec, tu mangeras tout ce que tu voudras. Ah! elle ouvre les yeux. Eh! bien, la mère, mémère, timère, allons donc! Tiens, vois, j'embrasse Eugénie. Elle aime son cousin, elle l'épousera si elle veut, elle lui gardera le petit coffre. Mais vis longtemps, ma pauvre femme. Allons, remue donc! Ecoute, tu auras le plus beau reposoir qui ce soit jamais fait à Saumur.",
+ "8": "«Tenez, lui dit-il, voici les ferrets de diamants que vous êtes venu chercher, et soyez mon témoin que tout ce que la puissance humaine pouvait faire, je l’ai fait.\n— Soyez tranquille, Milord: je dirai ce que j’ai vu; mais Votre Grâce me remet les ferrets sans la boîte?\n— La boîte vous embarrasserait. D’ailleurs la boîte m’est d’autant plus précieuse, qu’elle me reste seule. Vous direz que je la garde.\n— Je ferai votre commission mot à mot, Milord.\n— Et maintenant, reprit Buckingham en regardant fixement le jeune homme, comment m’acquitterai-je jamais envers vous?»",
+ "9": "Les travaux furent repris le même jour. On procéda immédiatement à l'extraction du moule intérieur, afin de dégager l'âme de la pièce; le pic, la pioche, les outils à tarauder fonctionnèrent sans relâche; la terre argileuse et le sable avaient acquis une extrême dureté sous l'action de la chaleur; mais, les machines aidant, on eut raison de ce mélange encore brûlant au contact des parois de fonte; les matériaux extraits furent rapidement enlevés sur des chariots mus à la vapeur, et l'on fit si bien, l'ardeur au travail fut telle, l'intervention de Barbicane si pressante, et ses arguments présentés avec une si grande force sous la forme de dollars, que, le 3 septembre, toute trace du moule avait disparu.",
+ "10": "Pour nous faire honneur, le Dedjadj Conefo nous adjoignit une soixantaine de cavaliers et trois cents hommes de pied, qui marchaient en avant-garde et bouleversaient les villages par leur indiscipline."
+}

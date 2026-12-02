@@ -1,5 +1,8 @@
 import hashlib
+import json
 from collections import Counter
+
+import pytest
 from lipogram import bench
 
 def test_select_bench_is_stratified_and_deterministic():
@@ -18,3 +21,41 @@ BENCH_SHA256 = "366a61f7835665a0fd8255d452e583b9c6b8d89e8f837fcf22b38dd86f887908
 def test_bench_file_is_frozen():
     assert hashlib.sha256(bench.BENCH_FILE.read_bytes()).hexdigest() == BENCH_SHA256
     assert bench.load_bench() == bench.select_bench(bench.eval_rows())
+
+
+def _payload(msg):  # the JSON object is the message's last block
+    return json.loads(msg[msg.rindex("\n\n{") + 2:])
+
+def test_lots_mix_kinds():
+    ls = bench.lots(bench.load_bench())
+    assert len(ls) == 10 and all(len(l) == 10 for l in ls)
+    assert [Counter(r["kind"] for r in l) for l in ls[:5]] == [{"phrases": 6, "paragraphes": 3, "pieges": 1}] * 5
+    assert [Counter(r["kind"] for r in l) for l in ls[5:]] == [{"phrases": 6, "paragraphes": 2, "pieges": 2}] * 5
+
+def test_lot_message_protocols():
+    texts = {"1": "Le chat.", "2": "Ligne un\nLigne deux"}
+    zero, few = bench.lot_message("zero-shot", texts), bench.lot_message("few-shot", texts)
+    assert "Exemples :" not in zero and "Exemples :" in few
+    assert "Tu réponds uniquement par le texte réécrit" not in zero
+    assert _payload(zero) == texts and _payload(few) == texts
+    with pytest.raises(ValueError):
+        bench.lot_message("one-shot", texts)
+
+def test_reask_keeps_original_keys():
+    assert list(_payload(bench.lot_message("zero-shot", {"3": "a", "7": "b"}))) == ["3", "7"]
+
+def test_kit_parse_round_trip(tmp_path):
+    items = bench.load_bench()
+    bench.write_kit(items, tmp_path / "kit")
+    assert len(list((tmp_path / "kit" / "few-shot").glob("lot_*.txt"))) == 10
+    ls, rd = bench.lots(items), tmp_path / "replies"
+    rd.mkdir()
+    ans = lambda lot, keys: {k: f"sortie {lot[int(k) - 1]['id']}\nsuite" for k in keys}
+    all_keys = [str(k) for k in range(1, 11)]
+    (rd / "lot_01.txt").write_text("```json\n" + json.dumps(ans(ls[0], all_keys), ensure_ascii=False) + "\n```")
+    (rd / "lot_02.txt").write_text(json.dumps(ans(ls[1], [k for k in all_keys if k not in ("3", "7")])))
+    (rd / "lot_02_b.txt").write_text("Voici :\n" + json.dumps(ans(ls[1], ["3", "7"])))
+    (rd / "lot_03.txt").write_text("Désolé, je ne peux pas répondre.")
+    outputs, missing = bench.parse_protocol(rd, items)
+    assert len(outputs) == 20 and outputs[ls[1][2]["id"]] == f"sortie {ls[1][2]['id']}\nsuite"
+    assert 1 not in missing and 2 not in missing and missing[3] == all_keys and set(missing) == set(range(3, 11))

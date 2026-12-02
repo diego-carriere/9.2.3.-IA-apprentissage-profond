@@ -1,0 +1,25 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Ma pauvre enfant! dit madame Grandet en prenant la tête d'Eugénie pour l'appuyer contre son sein.",
+ "2": "Les forces directement disponibles d'un Dedjazmatch consistent dans ses diverses bandes de fusiliers, de rondeliers et de cavaliers commandés par ses Chalakas, la plus grande partie de l'armée étant formée de troupes qui n'obéissent qu'à leurs seigneurs respectifs.",
+ "3": "Apprenez, Fréminot, que rien n'est impossible à vos supérieurs!",
+ "4": "Aussi les législateurs des États-Unis ne l'ont-ils pas considéré comme un remède extrême aux grands maux de la société, mais comme un moyen habituel de gouvernement.",
+ "5": "En rendant justice aux travaux d'une infinité d'hommes célèbres qui se sont appliqués à cet art utile et dangereux, il pensoit que ce qu'on savoit jusqu'à présent n'étoit presque rien, en comparaison de ce qui restoit à savoir.",
+ "6": "Quant au chlorate de potasse et à la potasse caustique, Barbicane, craignant des retards imprévus en route, en emporta une quantité suffisante pour renouveler l'oxygène et absorber l'acide carbonique pendant deux mois.",
+ "7": "— Au centre même d'un volcan éteint, me répondit le capitaine, un volcan dont la mer a envahi l'intérieur à la suite de quelque convulsion du sol. Pendant que vous dormiez, monsieur le professeur, le Nautilus a pénétré dans ce lagon par un canal naturel ouvert à dix mètres au-dessous de la surface de l'Océan. C'est ici son port d'attache, un port sûr, commode, mystérieux, abrité de tous les rhumbs du vent ! Trouvez-moi sur les côtes de vos continents ou de vos îles une rade qui vaille ce refuge assuré contre la fureur des ouragans.",
+ "8": "Oh! voici un Cicéron, dit Candide: pour ce grand homme-là, je pense que vous ne vous lassez point de le lire. Je ne le lis jamais, répondit le Vénitien. Que m’importe qu’il ait plaidé pour Rabirius ou pour Cluentius? J’ai bien assez des procès que je juge; je me serais mieux accommodé de ses oeuvres philosophiques; mais quand j’ai vu qu’il doutait de tout, j’ai conclu que j’en savais autant que lui, et que je n’avais besoin de personne pour être ignorant.",
+ "9": "Si sept villes de la Grèce se disputèrent l'honneur d'avoir vu naître Homère, deux États tout entiers menaçaient d'en venir aux mains à propos d'un canon.",
+ "10": "Deux heures après avoir quitté Reykjawik, nous arrivions au bourg de Gufunes, appelé «Aoalkirkja» ou Église principale."
+}
