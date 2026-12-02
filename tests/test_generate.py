@@ -45,3 +45,10 @@ def test_random_model_masked_outputs_are_lipograms(tiny):
     assert len(masked) == 8 and all(is_lipogram(c["text"]) for c in masked)
     assert not all(is_lipogram(c["text"]) for c in free)  # the mask, not luck, removes the « e »
     assert all(isinstance(c["truncated"], bool) for c in masked)
+
+
+@pytest.mark.slow
+def test_random_model_masked_beam_is_lipogram(tiny):
+    model, tok, mask = tiny
+    out = generate(model, tok, "Le soleil se lève sur la mer.", mask, n=1, num_beams=4)
+    assert len(out) == 1 and is_lipogram(out[0]["text"]) and isinstance(out[0]["truncated"], bool)

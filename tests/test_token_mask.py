@@ -3,8 +3,8 @@ import random
 import pytest
 
 from lipogram.rules import is_lipogram
-from lipogram.token_mask import (FRENCH_LETTERS, build_mask, load_or_build_mask, token_bytes, token_is_forbidden,
-                                 trailing_incomplete)
+from lipogram.token_mask import (FRENCH_LETTERS, build_mask, default_allowed_special, load_or_build_mask, token_bytes,
+                                 token_is_forbidden, trailing_incomplete)
 
 FUNCTION_WORDS = ("un au du ma mon son nos vos ou mais donc car ainsi dans sur par pour sans qui dont avant aussi "
                   "plus tout tous sont ont font vont à où là ça il ils nous vous on y a avait savoir").split()
@@ -84,3 +84,9 @@ def test_padding_rows_and_cache(tok_mask, tmp_path):
     assert m[-7:].all() and (m[:len(tok)] == mask).all()
     assert len(list(tmp_path.iterdir())) == 1
     assert (load_or_build_mask(tok, len(tok) + 7, cache_dir=tmp_path) == m).all()
+
+
+def test_eot_id_is_allowed_end_token():
+    from types import SimpleNamespace as NS
+    tok = NS(eos_token_id=0, added_tokens_decoder={7: NS(content="<|eot_id|>"), 8: NS(content="<|eom_id|>")})
+    assert default_allowed_special(tok) == {0, 7}

@@ -48,8 +48,9 @@ def load(model_name: str, dtype: str = "auto", load_in_4bit: bool = False):
 @torch.inference_mode()
 def generate(model, tok, source: str, mask: torch.Tensor | None, n: int = 1, temperature: float = 0.7,
              top_p: float = 0.9, max_new_tokens: int = 256, repetition_penalty: float = 1.0,
-             no_repeat_ngram_size: int = 0, seed: int = 0, fewshot: bool = True) -> list[dict]:
-    """n sampled rewrites of `source`. mask=None disables the constraint (for ablations).
+             no_repeat_ngram_size: int = 0, seed: int = 0, fewshot: bool = True, num_beams: int = 1) -> list[dict]:
+    """n rewrites of `source`: sampled, or the n best of a deterministic beam search if num_beams > 1.
+    mask=None disables the constraint (for ablations).
 
     repetition_penalty / no_repeat_ngram_size default off: HF applies them to the prompt too,
     which would forbid copying e-free n-grams from the source.
@@ -59,7 +60,13 @@ def generate(model, tok, source: str, mask: torch.Tensor | None, n: int = 1, tem
     # shortcut: length cap = 2x source + 32 tokens bounds the cost of degenerate loops; raise if rewrites get cut
     budget = min(max_new_tokens, 2 * len(tok(source).input_ids) + 32)
     torch.manual_seed(seed)
-    out = model.generate(**enc, do_sample=True, temperature=temperature, top_p=top_p, max_new_tokens=budget,
+    if num_beams > 1:
+        assert n <= num_beams, (n, num_beams)
+        # no temperature/top_p: transformers warns when they accompany non-sampling decoding
+        decoding = dict(do_sample=False, num_beams=num_beams)
+    else:
+        decoding = dict(do_sample=True, temperature=temperature, top_p=top_p)
+    out = model.generate(**enc, **decoding, max_new_tokens=budget,
                          repetition_penalty=repetition_penalty, no_repeat_ngram_size=no_repeat_ngram_size,
                          num_return_sequences=n, pad_token_id=tok.pad_token_id or tok.eos_token_id,
                          logits_processor=LogitsProcessorList([ForbiddenTokensProcessor(mask)] if mask is not None else []))

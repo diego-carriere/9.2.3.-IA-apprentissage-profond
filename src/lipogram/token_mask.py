@@ -21,7 +21,7 @@ from transformers.convert_slow_tokenizer import bytes_to_unicode
 from lipogram.rules import FORBIDDEN_CHARS, all_forbidden_chars, has_forbidden, rules_hash
 
 MASK_VERSION = 1
-END_TOKENS = ("<|im_end|>", "<|endoftext|>", "<end_of_turn>", "<eos>", "</s>")
+END_TOKENS = ("<|im_end|>", "<|endoftext|>", "<end_of_turn>", "<eos>", "</s>", "<|eot_id|>")
 _SP_BYTE = re.compile(r"<0x([0-9A-Fa-f]{2})>")
 
 
