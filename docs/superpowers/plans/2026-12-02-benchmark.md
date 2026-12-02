@@ -34,12 +34,12 @@
 
 ---
 
-### Tâche 0 : prérequis, le travail en cours est commité
+### Task 0: prérequis, le travail en cours est commité
 
 - [ ] **Étape 1 :** lancer `git status --short`. Si `src/lipogram/data_build.py`, `src/lipogram/metrics.py`, `docs/decisions.md`, `configs/lexicon_extra.txt`, `scripts/build_data.py` ou les tests apparaissent modifiés, **s'arrêter** et demander à l'utilisateur de les commiter : `metrics.py` (Lexique) change `oov_rate`, et la tâche 7 ajoute la décision 22 dans `decisions.md`. Ne rien commiter à sa place.
 - [ ] **Étape 2 :** `source ../.venv/bin/activate && pytest -q`. Attendu : tous les tests verts, ce qui fixe la base avant tout changement.
 
-### Tâche 1 : beam search dans `generate()` et fin de tour de Llama 3.1
+### Task 1: beam search dans `generate()` et fin de tour de Llama 3.1
 
 **Fichiers :**
 - Modifier : `src/lipogram/generate.py` (`generate`)
@@ -78,7 +78,7 @@ git add src/lipogram/generate.py src/lipogram/token_mask.py tests/test_generate.
 git commit -m "generate: constrained beam search option; allow Llama 3.1 end-of-turn token"
 ```
 
-### Tâche 2 : le jeu figé de 100 textes
+### Task 2: le jeu figé de 100 textes
 
 **Fichiers :**
 - Créer : `src/lipogram/bench.py`, `scripts/bench.py`, `data/eval/bench100.jsonl` (produit par la CLI)
@@ -137,7 +137,7 @@ git add src/lipogram/bench.py scripts/bench.py data/eval/bench100.jsonl tests/te
 git commit -m "bench: frozen 100-text subset of the eval set"
 ```
 
-### Tâche 3 : messages à coller (kit) et lecture des réponses (parse)
+### Task 3: messages à coller (kit) et lecture des réponses (parse)
 
 **Fichiers :**
 - Modifier : `src/lipogram/bench.py`, `scripts/bench.py`
@@ -228,7 +228,7 @@ git add src/lipogram/bench.py scripts/bench.py tests/test_bench.py bench/kit
 git commit -m "bench: paste-ready lot messages and reply parser for frontier models"
 ```
 
-### Tâche 4 : envoi des lots à Claude Opus
+### Task 4: envoi des lots à Claude Opus
 
 **Fichiers :**
 - Modifier : `src/lipogram/bench.py`, `scripts/bench.py`
@@ -271,7 +271,7 @@ git add src/lipogram/bench.py scripts/bench.py tests/test_bench.py
 git commit -m "bench: send lots to Claude Opus via claude -p, one cached reply per lot"
 ```
 
-### Tâche 5 : génération des modèles locaux
+### Task 5: génération des modèles locaux
 
 **Fichiers :**
 - Créer : `configs/bench.yaml`
@@ -344,7 +344,7 @@ git add configs/bench.yaml src/lipogram/bench.py scripts/bench.py tests/test_ben
 git commit -m "bench: resumable local generation (prompt / mask / mask + beam) with run metadata"
 ```
 
-### Tâche 6 : calcul des scores et tableau
+### Task 6: calcul des scores et tableau
 
 **Fichiers :**
 - Modifier : `src/lipogram/bench.py`, `scripts/bench.py`
@@ -413,7 +413,7 @@ git add src/lipogram/bench.py scripts/bench.py tests/test_bench.py
 git commit -m "bench: shared scoring (fixed fluency reference, success_rate) and markdown table"
 ```
 
-### Tâche 7 : guide, référence Gatsby, décision 22
+### Task 7: guide, référence Gatsby, décision 22
 
 **Fichiers :**
 - Créer : `bench/README.md`, `bench/gatsby_reference.md`
@@ -456,7 +456,7 @@ git add bench/README.md bench/gatsby_reference.md docs/decisions.md
 git commit -m "bench: runbook, published Gatsby reference, decision 22"
 ```
 
-### Tâche 8 : vérification de bout en bout et premier lot Claude réel
+### Task 8: vérification de bout en bout et premier lot Claude réel
 
 - [ ] **Étape 1 :** `pytest -q`, puis `pytest -q -m slow tests/test_generate.py tests/test_token_mask.py`. Attendu : tout est vert.
 - [ ] **Étape 2 :** smoke test du parcours frontière.
