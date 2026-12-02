@@ -68,3 +68,37 @@ Chaque entrée : décision, raison, date. Les plus récentes en bas.
     - **`min_sem_sim` = 0,25** : écarte 21 des 30 mauvaises paires (fidélité ≤ 2) pour 1 bonne sur 30. Aucun seuil ne sépare tout : les mauvaises paires restantes sont du charabia dérivé de la cible (mots mélangés ou tronqués, cosinus recentré 0,3–0,5) que `sem_sim` ne peut pas attraper ; elles relèvent de `unknown_words`, `degenerate_reason` et `fluency`.
     - **À confirmer** avec une notation humaine : remplir `outputs/calibration/human_rating.csv` (vierge), puis `calibrate_sem_sim.py --human`.
     - Les `meta.sem_sim` des paires déjà construites sont bruts ; `build_data.py` les refiltrera en échelle recentrée au prochain passage.
+
+## 2026-12-02 — Création des exemples : rétention et consommation de l'abonnement
+
+Constat de départ (2880 sources réécrites, 2408 paires gardées, soit 84 %) : la réflexion représente 94 % des tokens produits par l'enseignant, et le premier passage 81 % du coût (≈ 1870 tokens de réflexion par source). Une réparation coûte ≈ 425 tokens de réflexion par item, sans coût fixe par appel (régression sur 581 appels de réparation : −37 + 425·items). Regrouper les réparations ou agrandir les lots ne fait donc rien gagner. Une fenêtre de 5 h de l'abonnement correspond à ≈ 100 appels, soit ≈ 300 sources.
+
+20. **Journal des réécritures payées** (`data/processed/rewrites.jsonl`, une ligne par source). Le cache est indexé par le texte exact du prompt : toute modification du prompt, du lexique ou des règles de réparation renvoyait donc à l'enseignant tous les lots déjà faits (≈ 50 appels de premier passage du cache appartiennent à d'anciennes versions du prompt, soit une fenêtre de 5 h perdue).
+    - `pairs` saute les sources déjà présentes dans le journal et filtre tout le journal ; `pairs --limit 0` refiltre sans aucun appel.
+    - Reconstruit depuis le cache avec 0 appel : sorties identiques octet par octet.
+
+21. **Lexique 3.83 ajouté à pyspellchecker** (lexique.org, CC BY-SA 4.0, 125 k formes, téléchargé dans `data/raw/`). pyspellchecker ignore le passé simple, l'imparfait du subjonctif et le registre familier (fus, prît, mourût, prof, labo…).
+    - 500 premiers passages sur 2880 (17 %) partaient en réparation uniquement à cause de ces mots ; avec Lexique, il n'en reste que 192.
+    - Rejets `unknown_words` : de 85 à 17. Les mots restants sont surtout inventés (madami, ragalis, goabali).
+    - **+61 paires sans aucun appel.** Les mots inventés restent détectés (musicos, vall, lumi, hannutons), et un test le vérifie.
+    - **Conséquence** : l'`oov_rate` de l'évaluation change, donc les scores ne sont plus comparables avec ceux calculés avant cette date.
+
+22. **Longueur vérifiée dès la réparation, et rattrapage des rejets réparables.** Avant, 236 des 472 rejets (50 %) étaient des réécritures trop courtes (`len_ratio` < 0,7) : l'enseignant compresse, et la boucle de réparation ne regardait pas la longueur.
+    - **Consigne** : `teacher_system()` demande désormais « au moins 80 % de la source ». Cette consigne est réservée à l'enseignant ; elle ne va pas dans `prompts/system.txt`, qui est aussi le prompt de l'élève.
+    - **Réparation** : `needs_repair` considère aussi une longueur hors de `[len_ratio_min, len_ratio_max]`, et le prompt de réparation donne la cible en caractères.
+    - **Rattrapage** : `build_data.py repair` fait un tour de réparation ciblé sur les lignes du journal encore réparables (« e », mot inconnu, longueur).
+    - **Premier tour** : 353 lignes, 31 appels, +211 paires. Mais 49 des 150 paires trop courtes rattrapées l'avaient été en ajoutant du texte à la fin, souvent inventé (« sans jamais un poids lourd »), et 94 paires avaient gagné un « e ».
+    - **Décision (utilisateur)** :
+      - ces 49 paires sont remises dans leur état d'avant ;
+      - la consigne de réparation est durcie : « rends un détail de la source que ta version a omis, jamais un ajout absent de la source » ;
+      - un second tour est lancé : 183 lignes, 19 appels, +89 paires.
+    - **Garde-fou** : même avec la consigne durcie, 8 des 26 paires rattrapées l'étaient par un ajout en fin de phrase, dont environ la moitié inventé. `is_padding` refuse donc toute réparation qui se contente d'ajouter du texte à la fin de l'ancienne version (11 lignes remises dans leur état d'avant). La règle s'applique aussi aux nouvelles sources.
+    - **Bilan** : de 2469 à **2712 paires gardées sur 2880 (94,2 %)**, pour 50 appels (≈ 3,1 $ indicatifs, 240 k tokens de réflexion). Une paire rattrapée coûte ≈ 990 tokens de réflexion, contre ≈ 2600 pour une paire tirée d'une nouvelle source.
+    - **Limite** : la fidélité des réparations de longueur n'est vérifiée que par `sem_sim` et quelques lectures. Un remplissage glissé au milieu de la phrase n'est pas détecté.
+
+23. **Test A/B de la consigne finale de l'enseignant : on garde « Vérifie chaque mot lettre par lettre ».** Hypothèse testée : cette phrase fait faire à la réflexion de l'enseignant ce que `is_lipogram` vérifie gratuitement. Variante : « un correcteur automatique vérifie après toi ». Protocole : `scripts/ab_teacher.py --n 50`, sur les 50 sources suivantes non encore réécrites, longueur et garde-fou de la décision 22 actifs.
+    - VERIFY : 44/50 paires gardées (88 %), 3032 tokens de réflexion par paire gardée, 1,52 $.
+    - NO_VERIFY : 39/50 (78 %), 2373 tokens par paire gardée (−22 %), 1,33 $.
+    - Le taux de réussite du premier coup est le même (21 contre 22) : la variante perd ses paires au filtrage final, pas au premier passage. Le coût par paire gardée est le même (≈ 0,034 $).
+    - **Règle d'adoption non remplie** (au moins −20 % de réflexion par paire gardée **et** au plus −2 points de rétention) : VERIFY est conservée.
+    - **Limite** : 50 sources seulement. Les réponses VERIFY restent en cache et seront réutilisées par le prochain `pairs`.

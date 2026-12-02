@@ -106,6 +106,12 @@ def test_unknown_words_apostrophes_hyphens_and_extra_list():
     assert unknown_words("il fut un bon musicos aujourd'hui") == ["musicos"]
 
 
+def test_lexique_knows_rare_forms_but_not_invented_words():
+    # Lexique 3.83: passé simple, subjonctif imparfait, familiar words (pyspellchecker alone rejected all of these)
+    assert unknown_words("je fus, il prît, qu'il mourût, un prof au labo, un troubadour, un bailli, un taxon") == []
+    assert unknown_words("un hannutons chadival dans la lumi") == ["hannutons", "chadival", "lumi"]
+
+
 class _FakeEmbedder:
     """Maps 'query: a' -> unit vector from a lookup table, so cosines are exact."""
     def __init__(self, vecs):

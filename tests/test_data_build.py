@@ -74,6 +74,36 @@ def test_invented_words_are_repaired_then_rejected(tmp_path):
     assert rejection_reason("Le chat dort sur le canapé.", out[0]["target"], 0.9, FILTER) == "unknown_words"
 
 
+def test_too_short_is_repaired_with_a_length_target_and_thinking_is_counted(tmp_path):
+    class Short(FakeRunner):
+        def __call__(self, system, prompt, model, effort):
+            self.prompts.append(prompt)
+            text = "Un chat dort sur un divan, tout au long du matin." if prompt.startswith("Corrige") else "Mon chat dort."
+            return {"result": json.dumps({"1": text}), "usage": {"output_tokens_details": {"thinking_tokens": 5}}}
+    runner, src = Short(), "Le chat dort sur le canapé depuis ce matin."  # 43 characters
+    teacher = Teacher("m", tmp_path, 10, runner=runner)
+    out = rewrite_batch(teacher, [src], max_repairs=2, len_bounds=(0.7, 1.3))
+    assert out[0]["repairs"] == 1 and rejection_reason(src, out[0]["target"], 0.9, FILTER) is None
+    assert json.loads(runner.prompts[1].split("\n", 1)[1])["1"]["longueur"] == "14 car. : vise 31 à 55"
+    assert teacher.thinking == 10
+    cached = Teacher("m", tmp_path, 0, runner=runner)
+    assert rewrite_batch(cached, [src], max_repairs=2)[0]["repairs"] == 0  # no len_bounds: length not checked
+    assert cached.thinking == 5  # cached answers count too
+
+
+def test_padding_repair_is_refused(tmp_path):
+    class Padder(FakeRunner):
+        def __call__(self, system, prompt, model, effort):
+            text = "Mon chat dort, sans pardon, sans fin." if prompt.startswith("Corrige") else "Mon chat dort."
+            return {"result": json.dumps({"1": text})}
+    out = rewrite_batch(Teacher("m", tmp_path, 10, runner=Padder()), ["Le chat dort sur le canapé depuis ce matin."],
+                        max_repairs=2, len_bounds=(0.7, 1.3))
+    assert out[0] == {"source": "Le chat dort sur le canapé depuis ce matin.", "target": "Mon chat dort.", "repairs": 0}
+    assert db.is_padding("Il fuit.", "Il fuit, puis rit.")
+    assert not db.is_padding(None, "Mon chat dort.")
+    assert not db.is_padding("Un chat dort.", "Mon chat dort au soir.")  # rewritten, not appended to
+
+
 def test_capitalize_like():
     assert db.capitalize_like("Le chat.", "un chat.") == "Un chat."
     assert db.capitalize_like("« Oui ! »", "« oui ! »") == "« Oui ! »"

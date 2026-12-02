@@ -5,6 +5,7 @@ import json
 import random
 import re
 import statistics
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
@@ -54,11 +55,27 @@ CLITICS = set("l d j m n s t c qu jusqu lorsqu puisqu quoiqu il ils elle elles o
               "y en ce le la les".split())
 
 
+LEXIQUE = Path(__file__).resolve().parents[2] / "data" / "raw" / "Lexique383.tsv"
+LEXIQUE_URL = "https://www.lexique.org/databases/Lexique383/Lexique383.tsv"  # Lexique 3.83, CC BY-SA 4.0
+
+
+def _lexique_words() -> list[str]:
+    """The 125 k inflected forms of Lexique 3.83 (passé simple, subjonctif imparfait, familiar words...)."""
+    if not LEXIQUE.exists():
+        LEXIQUE.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(LEXIQUE_URL, headers={"User-Agent": "lipogram-course-project/0.1"})
+        LEXIQUE.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    with LEXIQUE.open(encoding="utf-8") as f:
+        next(f)  # header
+        return [line.split("\t", 1)[0] for line in f]
+
+
 @lru_cache(maxsize=1)
 def _lexicon():
     from spellchecker import SpellChecker
     sp = SpellChecker(language="fr")
-    if LEX_EXTRA.exists():  # real words missing from the pyspellchecker list (frangin, toubib...)
+    sp.word_frequency.load_words(_lexique_words())
+    if LEX_EXTRA.exists():  # real words missing from both lists (frangin, toubib...)
         sp.word_frequency.load_words(w for w in LEX_EXTRA.read_text(encoding="utf-8").split() if not w.startswith("#"))
     return sp
 

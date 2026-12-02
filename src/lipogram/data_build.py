@@ -6,6 +6,7 @@ is ever used (API-key variables are stripped from the subprocess and user settin
 
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -161,6 +162,7 @@ class Teacher:
         self.model, self.effort, self.cache_dir, self.max_calls, self.runner = model, effort, Path(cache_dir), max_calls, runner
         self.calls = 0
         self.indicative_cost = 0.0
+        self.thinking = 0  # thinking tokens of every answer used, cached or new (~94 % of the teacher's output)
         self._lock = threading.Lock()  # ask() is called from several batch threads
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -174,26 +176,38 @@ class Teacher:
     def ask(self, system: str, prompt: str) -> str:
         path = self._path(system, prompt)
         if path.exists():
-            return json.loads(path.read_text(encoding="utf-8"))["result"]
+            out = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            with self._lock:
+                if self.calls >= self.max_calls:
+                    raise BudgetExceeded(f"max_calls={self.max_calls} reached")
+                self.calls += 1
+            out = self.runner(system, prompt, self.model, self.effort)
+            with self._lock:
+                self.indicative_cost += out.get("total_cost_usd") or 0.0
+            path.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")  # written only on success
         with self._lock:
-            if self.calls >= self.max_calls:
-                raise BudgetExceeded(f"max_calls={self.max_calls} reached")
-            self.calls += 1
-        out = self.runner(system, prompt, self.model, self.effort)
-        with self._lock:
-            self.indicative_cost += out.get("total_cost_usd") or 0.0
-        path.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")  # written only on success
+            self.thinking += ((out.get("usage") or {}).get("output_tokens_details") or {}).get("thinking_tokens") or 0
         return out["result"]
 
 
-def teacher_system() -> str:
+VERIFY = "Vérifie chaque mot lettre par lettre : un seul « e » rend la réécriture inutilisable."
+NO_VERIFY = ("Un correcteur automatique vérifie chaque mot après toi et te renverra les fautes : écris directement, "
+             "sans vérifier lettre par lettre.")
+
+
+def teacher_system(verify: bool = True) -> str:
+    """Teacher-only instructions (length, JSON protocol) stay here: prompts/system.txt is also the student's prompt.
+    `verify` is the A/B switch of scripts/ab_teacher.py (first-pass thinking ≈ 81 % of the teacher's cost)."""
     rules = (PROMPTS_DIR / "system.txt").read_text(encoding="utf-8").strip()
     shots = [json.loads(line) for line in (PROMPTS_DIR / "fewshot.jsonl").read_text(encoding="utf-8").splitlines()]
     examples = "\n".join(f"- {s['source']}\n  → {s['target']}" for s in shots)
     return (f"{rules}\n\nExemples :\n{examples}\n\n"
+            "Longueur : au moins 80 % de la source, en caractères. Un lipogramme perd ses petits mots (et, de, le) : "
+            "compense par une précision tirée de la source plutôt que de raccourcir. "
             'Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes '
             "clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte. "
-            "Vérifie chaque mot lettre par lettre : un seul « e » rend la réécriture inutilisable.")
+            + (VERIFY if verify else NO_VERIFY))
 
 
 def parse_json_object(text: str, keys: list[str]) -> dict[str, str]:
@@ -225,8 +239,16 @@ def offending_words(text: str) -> list[str]:
     return [f"{m.group(0)}@{m.start()}" for m in WORD.finditer(text) if bad & set(range(m.start(), m.end()))]
 
 
-def needs_repair(source: str, target: str | None) -> bool:
-    return not target or not is_lipogram(target) or bool(unknown_words(target, source))
+def length_issue(source: str, target: str, len_bounds: tuple[float, float] | None) -> str | None:
+    """« 74 car. : vise 85 à 138 » when len_ratio is outside len_bounds (the filter's bounds), else None."""
+    if len_bounds is None or len_bounds[0] <= len_ratio(source, target) <= len_bounds[1]:
+        return None
+    return f"{len(target)} car. : vise {math.ceil(len_bounds[0] * len(source))} à {math.floor(len_bounds[1] * len(source))}"
+
+
+def needs_repair(source: str, target: str | None, len_bounds: tuple[float, float] | None = None) -> bool:
+    return (not target or not is_lipogram(target) or bool(unknown_words(target, source))
+            or length_issue(source, target, len_bounds) is not None)
 
 
 def capitalize_like(source: str, target: str) -> str:
@@ -237,35 +259,56 @@ def capitalize_like(source: str, target: str) -> str:
     return target[:i] + target[i].upper() + target[i + 1:]
 
 
-def repair_prompt(items: dict[str, tuple[str, str | None]]) -> str:
-    payload = {k: {"source": s, "ta_version": t, "mots_avec_e": offending_words(t) if t else [],
-                   "mots_inexistants": unknown_words(t, s) if t else []}
-               for k, (s, t) in items.items()}
+def repair_prompt(items: dict[str, tuple[str, str | None]], len_bounds: tuple[float, float] | None = None) -> str:
+    payload = {}
+    for k, (s, t) in items.items():
+        payload[k] = {"source": s, "ta_version": t, "mots_avec_e": offending_words(t) if t else [],
+                      "mots_inexistants": unknown_words(t, s) if t else []}
+        if t and (issue := length_issue(s, t, len_bounds)):
+            payload[k]["longueur"] = issue
     return ("Corrige ces réécritures. Remplace les mots listés dans mots_avec_e (mot@position, ils contiennent un « e ») "
             "et dans mots_inexistants (ils n'existent pas en français : utilise un vrai mot courant, quitte à "
-            "reformuler) ; ne change que le nécessaire. Si ta_version est null, réécris la source. Le résultat doit être "
+            "reformuler) ; ne change que le nécessaire. Si longueur est indiquée, atteins la cible (en caractères) : pour "
+            "allonger, rends un détail de la source que ta version a omis, jamais un ajout absent de la source ; pour "
+            "raccourcir, retire une redite. Si ta_version est null, réécris la source. Le résultat doit être "
             "sans aucun « e », en vrais mots français, avec les majuscules de la source (noms propres, débuts de "
             "phrase), fidèle à la source. Réponds par un objet JSON avec les mêmes clés.\n"
             + json.dumps(payload, ensure_ascii=False))
 
 
-def rewrite_batch(teacher: Teacher, sources: list[str], max_repairs: int = 2) -> list[dict]:
-    """Teacher rewrites + up to max_repairs repair rounds for outputs that are missing, contain an « e »,
-    or use words absent from the French lexicon."""
-    system = teacher_system()
+def repair_rounds(teacher: Teacher, system: str, sources: list[str], targets: list[str | None], repairs: list[int],
+                  rounds: int, len_bounds: tuple[float, float] | None = None) -> list[dict]:
+    """Up to `rounds` repair calls for outputs that are missing, contain an « e », use words absent from the
+    French lexicon or (with len_bounds) have a length the filter would reject."""
+    keys = [str(i + 1) for i in range(len(sources))]
+    targets, repairs = list(targets), list(repairs)
+    for _ in range(rounds):
+        todo = {k: (sources[i], targets[i]) for i, k in enumerate(keys) if needs_repair(sources[i], targets[i], len_bounds)}
+        if not todo:
+            break
+        fixed = ask_json(teacher, system, repair_prompt(todo, len_bounds), list(todo))
+        for k, t in fixed.items():
+            i = int(k) - 1
+            t = capitalize_like(sources[i], t)
+            if not is_padding(targets[i], t):
+                targets[i], repairs[i] = t, repairs[i] + 1
+    return [{"source": s, "target": t or "", "repairs": r} for s, t, r in zip(sources, targets, repairs)]
+
+
+def is_padding(old: str | None, new: str) -> bool:
+    """A length repair that only tacks words onto the old version: about half invented filler (« sans pardon »,
+    « un taxon du vivant ») in the 2026-12-02 salvage, so it is refused."""
+    return bool(old) and new != old and new.startswith(old.rstrip(".!?…» "))
+
+
+def rewrite_batch(teacher: Teacher, sources: list[str], max_repairs: int = 2,
+                  len_bounds: tuple[float, float] | None = None, system: str | None = None) -> list[dict]:
+    """Teacher rewrites, then up to max_repairs repair rounds (see repair_rounds)."""
+    system = system or teacher_system()
     keys = [str(i + 1) for i in range(len(sources))]
     got = ask_json(teacher, system, json.dumps(dict(zip(keys, sources)), ensure_ascii=False), keys)
     targets = [capitalize_like(s, got[k]) if k in got else None for s, k in zip(sources, keys)]
-    repairs = [0] * len(sources)
-    for _ in range(max_repairs):
-        todo = {k: (sources[i], targets[i]) for i, k in enumerate(keys) if needs_repair(sources[i], targets[i])}
-        if not todo:
-            break
-        fixed = ask_json(teacher, system, repair_prompt(todo), list(todo))
-        for k, t in fixed.items():
-            i = int(k) - 1
-            targets[i], repairs[i] = capitalize_like(sources[i], t), repairs[i] + 1
-    return [{"source": s, "target": t or "", "repairs": r} for s, t, r in zip(sources, targets, repairs)]
+    return repair_rounds(teacher, system, sources, targets, [0] * len(sources), max_repairs, len_bounds)
 
 
 # ---------------------------------------------------------------- filtering

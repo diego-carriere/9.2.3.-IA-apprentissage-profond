@@ -1,9 +1,11 @@
 """Mode A training data.
 
 python scripts/build_data.py corpus                 # sources -> data/processed/sources.jsonl
-python scripts/build_data.py pairs --limit 50       # teacher rewrites -> data/processed/sft/*.jsonl
+python scripts/build_data.py pairs --limit 50       # teacher rewrites -> data/processed/rewrites.jsonl -> sft/*.jsonl
+python scripts/build_data.py pairs --limit 0        # no teacher call: re-filter the journal into sft/*.jsonl
+python scripts/build_data.py repair                 # one more repair round for fixable rejects (« e », word, length)
 
-`pairs` is resumable: every teacher answer is cached on disk, so re-running never re-asks a batch.
+`pairs` is resumable: sources already in the journal are skipped, and every teacher answer is cached on disk.
 It stops cleanly at teacher.max_calls or on a teacher error (e.g. subscription rate limit).
 """
 
@@ -19,12 +21,17 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lipogram.data_build import (BudgetExceeded, Teacher, TeacherError, clean_corpus, gutenberg_sources,  # noqa: E402
-                                 rejection_reason, rewrite_batch, wikipedia_sources)
+                                 needs_repair, rejection_reason, repair_rounds, rewrite_batch, teacher_system,
+                                 wikipedia_sources)
 from lipogram.metrics import len_ratio, load_embedder, sem_sim  # noqa: E402
 from lipogram.rules import is_lipogram  # noqa: E402
 
 SOURCES = Path("data/processed/sources.jsonl")
 SFT = Path("data/processed/sft")
+# Every rewrite the teacher was paid for, one row per source id. A prompt/lexicon change misses the cache,
+# so done sources are read from here and never sent again.
+JOURNAL = Path("data/processed/rewrites.jsonl")
+JOURNAL_KEYS = ("id", "domain", "split", "attribution")
 
 
 def eval_rows() -> list[dict]:
@@ -47,17 +54,32 @@ def build_corpus(cfg: dict) -> None:
           f"splits {dict(Counter(r['split'] for r in kept))}; domains {dict(Counter(r['domain'] for r in kept))}")
 
 
+def load_journal() -> dict[str, dict]:
+    if not JOURNAL.exists():
+        return {}
+    return {r["id"]: r for r in map(json.loads, JOURNAL.open(encoding="utf-8"))}
+
+
+def make_teacher(t: dict) -> Teacher:
+    return Teacher(t["model"], Path(t["cache_dir"]), t["max_calls"], t.get("effort", "low"))
+
+
+def len_bounds(f: dict) -> tuple[float, float]:
+    return f["len_ratio_min"], f["len_ratio_max"]
+
+
 def build_pairs(cfg: dict, limit: int | None) -> None:
-    t, f = cfg["teacher"], cfg["filter"]
-    sources = [json.loads(line) for line in SOURCES.open(encoding="utf-8")][:limit]
-    teacher = Teacher(t["model"], Path(t["cache_dir"]), t["max_calls"], t.get("effort", "low"))
-    done, stop_reason = [], None
+    t, bounds = cfg["teacher"], len_bounds(cfg["filter"])
+    journal = load_journal()
+    sources = [s for s in [json.loads(line) for line in SOURCES.open(encoding="utf-8")][:limit] if s["id"] not in journal]
+    teacher = make_teacher(t)
+    n_new, stop_reason = 0, None
     batches = [sources[i:i + t["batch_size"]] for i in range(0, len(sources), t["batch_size"])]
     workers = t.get("workers", 1)
-    with ThreadPoolExecutor(workers) as pool:
+    with ThreadPoolExecutor(workers) as pool, JOURNAL.open("a", encoding="utf-8") as jf:
         for w in range(0, len(batches), workers):  # a window of concurrent batches; results kept in order
             window = batches[w:w + workers]
-            futures = [pool.submit(rewrite_batch, teacher, [s["text"] for s in b], t["max_repairs"]) for b in window]
+            futures = [pool.submit(rewrite_batch, teacher, [s["text"] for s in b], t["max_repairs"], bounds) for b in window]
             for b, fut in zip(window, futures):
                 try:
                     outs = fut.result()
@@ -65,12 +87,46 @@ def build_pairs(cfg: dict, limit: int | None) -> None:
                     stop_reason = stop_reason or str(e)
                     continue
                 if stop_reason is None:  # keep a contiguous prefix: nothing after the first failed batch
-                    done += [{**s, **o} for s, o in zip(b, outs)]
+                    rows = [{**{k: s[k] for k in JOURNAL_KEYS}, **o} for s, o in zip(b, outs)]
+                    jf.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+                    jf.flush()
+                    journal.update((r["id"], r) for r in rows)
+                    n_new += len(rows)
             if stop_reason:
                 print(f"stopped at batch {w}: {stop_reason}", file=sys.stderr)
                 break
-            print(f"{len(done)}/{len(sources)} rewritten ({teacher.calls} new teacher calls)", flush=True)
+            print(f"{n_new}/{len(sources)} rewritten ({teacher.calls} new teacher calls)", flush=True)
+    write_sft(list(journal.values()), cfg["filter"], teacher, stop_reason)
 
+
+def repair_journal(cfg: dict) -> None:
+    """One extra repair round for journal rows the filter would reject for a fixable reason (« e », unknown word,
+    length): ~425 thinking tokens per row, several times cheaper than a kept pair from a new source."""
+    t, bounds = cfg["teacher"], len_bounds(cfg["filter"])
+    journal = load_journal()
+    todo = [r for r in journal.values() if needs_repair(r["source"], r["target"], bounds)]
+    teacher, system = make_teacher(t), teacher_system()
+    batches = [todo[i:i + t["batch_size"]] for i in range(0, len(todo), t["batch_size"])]
+    stop_reason = None
+    with ThreadPoolExecutor(t.get("workers", 1)) as pool:
+        futures = [pool.submit(repair_rounds, teacher, system, [r["source"] for r in b], [r["target"] or None for r in b],
+                               [r["repairs"] for r in b], 1, bounds) for b in batches]
+        for b, fut in zip(batches, futures):
+            try:
+                outs = fut.result()
+            except (BudgetExceeded, TeacherError) as e:
+                stop_reason = stop_reason or str(e)
+                continue
+            journal.update((r["id"], {**r, **o}) for r, o in zip(b, outs))
+    tmp = JOURNAL.with_suffix(".tmp")  # replace atomically: the journal is the only copy of paid work
+    tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in journal.values()), encoding="utf-8")
+    tmp.replace(JOURNAL)
+    print(f"{len(todo)} rows sent to repair ({teacher.calls} new teacher calls)", file=sys.stderr)
+    write_sft(list(journal.values()), cfg["filter"], teacher, stop_reason)
+
+
+def write_sft(done: list[dict], f: dict, teacher: Teacher, stop_reason: str | None) -> None:
+    """Filter every journal row into the SFT splits: free to re-run after any filter change."""
     embedder = load_embedder()
     sims = sem_sim([d["source"] for d in done], [d["target"] for d in done], embedder) if done else []
     kept, rejected = {"train": [], "val": [], "test": []}, []
@@ -93,6 +149,7 @@ def build_pairs(cfg: dict, limit: int | None) -> None:
         "needed_repair": len(needed), "repair_success": sum(is_lipogram(d["target"]) for d in needed),
         "new_teacher_calls": teacher.calls,
         "indicative_cost_usd_not_billed": round(teacher.indicative_cost, 4),
+        "thinking_tokens_this_run": teacher.thinking,
         "sem_sim": {"min": min(sims, default=None), "mean": sum(sims) / len(sims) if sims else None},
         "stop_reason": stop_reason,
     }
@@ -102,12 +159,13 @@ def build_pairs(cfg: dict, limit: int | None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["corpus", "pairs"])
+    ap.add_argument("step", choices=["corpus", "pairs", "repair"])
     ap.add_argument("--config", default="configs/data.yaml")
     ap.add_argument("--limit", type=int, default=None)
     args = ap.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    build_corpus(cfg) if args.step == "corpus" else build_pairs(cfg, args.limit)
+    {"corpus": lambda: build_corpus(cfg), "pairs": lambda: build_pairs(cfg, args.limit),
+     "repair": lambda: repair_journal(cfg)}[args.step]()
 
 
 if __name__ == "__main__":
