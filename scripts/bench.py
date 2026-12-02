@@ -1,13 +1,15 @@
-"""Benchmark CLI: python scripts/bench.py {subset,kit,parse}"""
+"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,claude}"""
 
 import argparse
 import hashlib
 import json
 import sys
+from functools import partial
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lipogram import bench  # noqa: E402
+from lipogram.data_build import claude_cli  # noqa: E402
 
 
 def cmd_subset(args):
@@ -42,6 +44,12 @@ def cmd_parse(args):
             print(f"lot {n:02d} : manque {', '.join(keys)} → {name}")
 
 
+def cmd_claude(args):
+    reply_dir = bench.ROOT / "bench/replies/opus-5.5" / args.protocol
+    n = bench.run_claude(bench.load_bench(), args.protocol, reply_dir, partial(claude_cli, timeout=1800), args.lots)
+    print(f"{n} new call(s) -> {reply_dir}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -50,6 +58,10 @@ def main():
     p = sub.add_parser("parse", help="turn pasted replies into bench/outputs/<model>__<protocol>.jsonl")
     p.add_argument("--model", required=True)
     p.set_defaults(func=cmd_parse)
+    p = sub.add_parser("claude", help="send the lots to Claude Opus via `claude -p` (cached per lot)")
+    p.add_argument("--protocol", required=True, choices=bench.PROTOCOLS)
+    p.add_argument("--lots", type=int, nargs="+", help="lot numbers to run (default: all)")
+    p.set_defaults(func=cmd_claude)
     args = ap.parse_args()
     args.func(args)
 

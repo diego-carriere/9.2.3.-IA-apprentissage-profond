@@ -59,3 +59,17 @@ def test_kit_parse_round_trip(tmp_path):
     outputs, missing = bench.parse_protocol(rd, items)
     assert len(outputs) == 20 and outputs[ls[1][2]["id"]] == f"sortie {ls[1][2]['id']}\nsuite"
     assert 1 not in missing and 2 not in missing and missing[3] == all_keys and set(missing) == set(range(3, 11))
+
+
+def test_run_claude_writes_replies_and_caches(tmp_path):
+    items, calls = bench.load_bench(), []
+    def runner(system, prompt, model, effort):
+        calls.append((system, prompt, model, effort))
+        return {"result": '{"1": "x"}', "total_cost_usd": 0.5, "modelUsage": {"claude-opus-5-5": {}}}
+    assert bench.run_claude(items, "few-shot", tmp_path, runner, lot_numbers=[1]) == 1
+    texts = {str(i + 1): r["text"] for i, r in enumerate(bench.lots(items)[0])}
+    assert calls == [(bench.CLAUDE_SYSTEM, bench.lot_message("few-shot", texts), "opus", "max")]
+    assert (tmp_path / "lot_01.txt").read_text() == '{"1": "x"}'
+    log = [json.loads(l) for l in (tmp_path / "calls.jsonl").read_text().splitlines()]
+    assert log[0]["lot"] == 1 and log[0]["total_cost_usd"] == 0.5 and "modelUsage" in log[0]
+    assert bench.run_claude(items, "few-shot", tmp_path, runner, lot_numbers=[1]) == 0   # cached

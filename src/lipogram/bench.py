@@ -3,6 +3,7 @@
 import json
 import random
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 from lipogram.data_build import PROMPTS_DIR, MalformedAnswer, parse_json_object
@@ -13,6 +14,7 @@ BENCH_SEED = 20261202
 KINDS = ["phrases", "paragraphes", "pieges"]
 PROTOCOLS = ("zero-shot", "few-shot")
 N_LOTS = 10
+CLAUDE_SYSTEM = "Tu es un assistant."
 
 _JSON_ONLY = "Tu réponds uniquement par le texte réécrit, sans commentaire ni guillemets ajoutés."
 _RULES = (PROMPTS_DIR / "system.txt").read_text(encoding="utf-8").strip()
@@ -61,12 +63,34 @@ def lot_message(protocol: str, texts: dict[str, str]) -> str:
             + json.dumps(texts, ensure_ascii=False, indent=1))
 
 
+def lot_texts(lot: list[dict]) -> dict[str, str]:
+    return {str(k): r["text"] for k, r in enumerate(lot, 1)}
+
+
 def write_kit(items: list[dict], kit_dir: Path) -> None:
     for protocol in PROTOCOLS:
         (kit_dir / protocol).mkdir(parents=True, exist_ok=True)
         for n, lot in enumerate(lots(items), 1):
-            texts = {str(k): r["text"] for k, r in enumerate(lot, 1)}
-            (kit_dir / protocol / f"lot_{n:02d}.txt").write_text(lot_message(protocol, texts) + "\n", encoding="utf-8")
+            (kit_dir / protocol / f"lot_{n:02d}.txt").write_text(lot_message(protocol, lot_texts(lot)) + "\n", encoding="utf-8")
+
+
+def run_claude(items: list[dict], protocol: str, reply_dir: Path, runner: Callable, lot_numbers: list[int] | None = None,
+               model: str = "opus", effort: str = "max") -> int:
+    """One call per lot, reply saved as lot_XX.txt (an existing file is a cache hit). Returns the number of new calls."""
+    reply_dir.mkdir(parents=True, exist_ok=True)
+    calls = 0
+    for n, lot in enumerate(lots(items), 1):
+        path = reply_dir / f"lot_{n:02d}.txt"
+        if (lot_numbers and n not in lot_numbers) or path.exists():
+            continue
+        out = runner(CLAUDE_SYSTEM, lot_message(protocol, lot_texts(lot)), model, effort)  # TeacherError propagates: lot stays to do
+        path.write_text(out["result"], encoding="utf-8")
+        entry = {"lot": n, "protocol": protocol, "model": model, "effort": effort}
+        entry |= {k: out[k] for k in ("total_cost_usd", "duration_ms", "usage", "modelUsage") if k in out}
+        with (reply_dir / "calls.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        calls += 1
+    return calls
 
 
 def parse_protocol(reply_dir: Path, items: list[dict]) -> tuple[dict[str, str], dict[int, list[str]]]:
