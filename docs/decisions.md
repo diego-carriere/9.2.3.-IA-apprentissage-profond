@@ -76,6 +76,8 @@ Constat de départ (2880 sources réécrites, 2408 paires gardées, soit 84 %) :
 20. **Journal des réécritures payées** (`data/processed/rewrites.jsonl`, une ligne par source). Le cache est indexé par le texte exact du prompt : toute modification du prompt, du lexique ou des règles de réparation renvoyait donc à l'enseignant tous les lots déjà faits (≈ 50 appels de premier passage du cache appartiennent à d'anciennes versions du prompt, soit une fenêtre de 5 h perdue).
     - `pairs` saute les sources déjà présentes dans le journal et filtre tout le journal ; `pairs --limit 0` refiltre sans aucun appel.
     - Reconstruit depuis le cache avec 0 appel : sorties identiques octet par octet.
+    - **Un journal par personne (2026-12-04)** : le journal est la fusion par `id` de tous les `data/processed/rewrites*.jsonl`, versionnés dans git. Chacun écrit dans `rewrites_<nom>.jsonl` (`--journal <nom>`), donc plus de conflit de merge sur un fichier où tout le monde ajoute à la fin. Le format des lignes et `sft/` ne changent pas.
+    - `repair` n'écrase plus le journal : il ajoute les lignes corrigées au fichier de celui qui le lance, sans toucher à celui des autres. Pour un même `id`, la version avec le plus de `repairs` gagne, quel que soit le fichier (à égalité, le dernier fichier par ordre alphabétique).
 
 21. **Lexique 3.83 ajouté à pyspellchecker** (lexique.org, CC BY-SA 4.0, 125 k formes, téléchargé dans `data/raw/`). pyspellchecker ignore le passé simple, l'imparfait du subjonctif et le registre familier (fus, prît, mourût, prof, labo…).
     - 500 premiers passages sur 2880 (17 %) partaient en réparation uniquement à cause de ces mots ; avec Lexique, il n'en reste que 192.

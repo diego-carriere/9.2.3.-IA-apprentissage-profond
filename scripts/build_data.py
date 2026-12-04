@@ -2,10 +2,12 @@
 
 python scripts/build_data.py corpus                 # sources -> data/processed/sources.jsonl
 python scripts/build_data.py pairs --limit 50       # rewrite the next 50 NEW sources -> data/processed/rewrites.jsonl -> sft/*.jsonl
+python scripts/build_data.py pairs --limit 50 --journal alice   # same, but append to data/processed/rewrites_alice.jsonl
 python scripts/build_data.py pairs --limit 0        # no teacher call: re-filter the journal into sft/*.jsonl
 python scripts/build_data.py repair                 # one more repair round for fixable rejects (« e », word, length)
 
-`pairs` is resumable: sources already in the journal are skipped, and every teacher answer is cached on disk.
+The journal is every data/processed/rewrites*.jsonl merged by id: each person writes only to their own file (--journal NAME),
+so git never has two people appending to the same file. `pairs` is resumable: sources already in the journal are skipped, and every teacher answer is cached on disk.
 It stops cleanly at teacher.max_calls or on a teacher error (e.g. subscription rate limit).
 """
 
@@ -28,9 +30,10 @@ from lipogram.rules import is_lipogram  # noqa: E402
 
 SOURCES = Path("data/processed/sources.jsonl")
 SFT = Path("data/processed/sft")
-# Every rewrite the teacher was paid for, one row per source id. A prompt/lexicon change misses the cache,
-# so done sources are read from here and never sent again.
-JOURNAL = Path("data/processed/rewrites.jsonl")
+# Every rewrite the teacher was paid for, one row per source id, spread over rewrites*.jsonl (one file per person).
+# A prompt/lexicon change misses the cache, so done sources are read from here and never sent again.
+PROCESSED = Path("data/processed")
+JOURNAL = PROCESSED / "rewrites.jsonl"  # default write target: the owner's file
 JOURNAL_KEYS = ("id", "domain", "split", "attribution")
 
 
@@ -54,10 +57,19 @@ def build_corpus(cfg: dict) -> None:
           f"splits {dict(Counter(r['split'] for r in kept))}; domains {dict(Counter(r['domain'] for r in kept))}")
 
 
-def load_journal() -> dict[str, dict]:
-    if not JOURNAL.exists():
-        return {}
-    return {r["id"]: r for r in map(json.loads, JOURNAL.open(encoding="utf-8"))}
+def journal_file(name: str | None) -> Path:
+    return PROCESSED / f"rewrites_{name}.jsonl" if name else JOURNAL
+
+
+def load_journal(directory: Path = PROCESSED) -> dict[str, dict]:
+    """Merge every rewrites*.jsonl by id. A repaired row (higher `repairs`) beats the version it replaces, whatever
+    file it sits in; on a tie the later file wins."""
+    journal: dict[str, dict] = {}
+    for f in sorted(directory.glob("rewrites*.jsonl")):
+        for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()):
+            if r["id"] not in journal or r["repairs"] >= journal[r["id"]]["repairs"]:
+                journal[r["id"]] = r
+    return journal
 
 
 def make_teacher(t: dict) -> Teacher:
@@ -68,7 +80,7 @@ def len_bounds(f: dict) -> tuple[float, float]:
     return f["len_ratio_min"], f["len_ratio_max"]
 
 
-def build_pairs(cfg: dict, limit: int | None) -> None:
+def build_pairs(cfg: dict, limit: int | None, out: Path = JOURNAL) -> None:
     t, bounds = cfg["teacher"], len_bounds(cfg["filter"])
     journal = load_journal()
     sources = [s for s in map(json.loads, SOURCES.open(encoding="utf-8")) if s["id"] not in journal][:limit]  # limit = new sources
@@ -76,7 +88,7 @@ def build_pairs(cfg: dict, limit: int | None) -> None:
     n_new, stop_reason = 0, None
     batches = [sources[i:i + t["batch_size"]] for i in range(0, len(sources), t["batch_size"])]
     workers = t.get("workers", 1)
-    with ThreadPoolExecutor(workers) as pool, JOURNAL.open("a", encoding="utf-8") as jf:
+    with ThreadPoolExecutor(workers) as pool, out.open("a", encoding="utf-8") as jf:
         for w in range(0, len(batches), workers):  # a window of concurrent batches; results kept in order
             window = batches[w:w + workers]
             futures = [pool.submit(rewrite_batch, teacher, [s["text"] for s in b], t["max_repairs"], bounds) for b in window]
@@ -99,7 +111,7 @@ def build_pairs(cfg: dict, limit: int | None) -> None:
     write_sft(list(journal.values()), cfg["filter"], teacher, stop_reason)
 
 
-def repair_journal(cfg: dict) -> None:
+def repair_journal(cfg: dict, out: Path = JOURNAL) -> None:
     """One extra repair round for journal rows the filter would reject for a fixable reason (« e », unknown word,
     length): ~425 thinking tokens per row, several times cheaper than a kept pair from a new source."""
     t, bounds = cfg["teacher"], len_bounds(cfg["filter"])
@@ -107,7 +119,7 @@ def repair_journal(cfg: dict) -> None:
     todo = [r for r in journal.values() if needs_repair(r["source"], r["target"], bounds)]
     teacher, system = make_teacher(t), teacher_system()
     batches = [todo[i:i + t["batch_size"]] for i in range(0, len(todo), t["batch_size"])]
-    stop_reason = None
+    stop_reason, fixed = None, []
     with ThreadPoolExecutor(t.get("workers", 1)) as pool:
         futures = [pool.submit(repair_rounds, teacher, system, [r["source"] for r in b], [r["target"] or None for r in b],
                                [r["repairs"] for r in b], 1, bounds) for b in batches]
@@ -117,10 +129,11 @@ def repair_journal(cfg: dict) -> None:
             except (BudgetExceeded, TeacherError) as e:
                 stop_reason = stop_reason or str(e)
                 continue
-            journal.update((r["id"], {**r, **o}) for r, o in zip(b, outs))
-    tmp = JOURNAL.with_suffix(".tmp")  # replace atomically: the journal is the only copy of paid work
-    tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in journal.values()), encoding="utf-8")
-    tmp.replace(JOURNAL)
+            fixed += [{**r, **o} for r, o in zip(b, outs) if o["repairs"] > r["repairs"]]
+    # Appended to our own file, never to the file the row came from: other people's files stay untouched.
+    with out.open("a", encoding="utf-8") as jf:
+        jf.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in fixed))
+    journal.update((r["id"], r) for r in fixed)
     print(f"{len(todo)} rows sent to repair ({teacher.calls} new teacher calls)", file=sys.stderr)
     write_sft(list(journal.values()), cfg["filter"], teacher, stop_reason)
 
@@ -162,10 +175,12 @@ def main() -> None:
     ap.add_argument("step", choices=["corpus", "pairs", "repair"])
     ap.add_argument("--config", default="configs/data.yaml")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--journal", help="your name: write to data/processed/rewrites_<name>.jsonl instead of rewrites.jsonl")
     args = ap.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    {"corpus": lambda: build_corpus(cfg), "pairs": lambda: build_pairs(cfg, args.limit),
-     "repair": lambda: repair_journal(cfg)}[args.step]()
+    out = journal_file(args.journal)
+    {"corpus": lambda: build_corpus(cfg), "pairs": lambda: build_pairs(cfg, args.limit, out),
+     "repair": lambda: repair_journal(cfg, out)}[args.step]()
 
 
 if __name__ == "__main__":
