@@ -22,7 +22,7 @@
 - Graine du tirage des 100 : `20261202`. Graine de génération : `seed` (0) + position du texte dans `bench100.jsonl`.
 - Génération : T = 0,7, top_p = 0,9, `max_new_tokens` = 384, `repetition_penalty` = 1,0, `no_repeat_ngram_size` = 0. Beam search : 4 faisceaux, sans échantillonnage.
 - Référence `fluency` : `croissantllm/CroissantLLMBase`. Seuil de succès : `filter.min_sem_sim` de `configs/data.yaml` (0,25).
-- Claude : `--model opus --effort high`, prompt système `"Tu es un assistant."`, timeout 1800 s.
+- Claude : `--model opus --effort high`, prompt système `"Tu es un assistant."`, timeout 5400 s.
 
 ## Points de vigilance
 
@@ -239,7 +239,7 @@ git commit -m "bench: paste-ready lot messages and reply parser for frontier mod
 - Produit :
   - `CLAUDE_SYSTEM = "Tu es un assistant."` ;
   - `run_claude(items: list[dict], protocol: str, reply_dir: Path, runner: Callable, lot_numbers: list[int] | None = None, model: str = "opus", effort: str = "high") -> int` : renvoie le nombre de nouveaux appels.
-  - CLI : `claude --protocol <zero-shot|few-shot> [--lots 1 2 …]`, avec `runner=functools.partial(claude_cli, timeout=1800)` et `reply_dir = bench/replies/opus-5.5/<protocole>`.
+  - CLI : `claude --protocol <zero-shot|few-shot> [--lots 1 2 …]`, avec `runner=functools.partial(claude_cli, timeout=5400)` et `reply_dir = bench/replies/opus-5.5/<protocole>`.
 
 - [ ] **Étape 1 : écrire le test qui échoue**
 
@@ -251,7 +251,7 @@ def test_run_claude_writes_replies_and_caches(tmp_path):
         return {"result": '{"1": "x"}', "total_cost_usd": 0.5, "modelUsage": {"claude-opus-5-5": {}}}
     assert bench.run_claude(items, "few-shot", tmp_path, runner, lot_numbers=[1]) == 1
     texts = {str(i + 1): r["text"] for i, r in enumerate(bench.lots(items)[0])}
-    assert calls == [(bench.CLAUDE_SYSTEM, bench.lot_message("few-shot", texts), "opus", "max")]
+    assert calls == [(bench.CLAUDE_SYSTEM, bench.lot_message("few-shot", texts), "opus", "high")]
     assert (tmp_path / "lot_01.txt").read_text() == '{"1": "x"}'
     log = [json.loads(l) for l in (tmp_path / "calls.jsonl").read_text().splitlines()]
     assert log[0]["lot"] == 1 and log[0]["total_cost_usd"] == 0.5 and "modelUsage" in log[0]
@@ -442,7 +442,7 @@ git commit -m "bench: shared scoring (fixed fluency reference, success_rate) and
 - [ ] **Étape 3 : `docs/decisions.md`.** Nouvelle section `## 2026-12-02 — Benchmark`, entrée **22**, avec :
   - la composition 60 / 25 / 15 et la graine 20261202 ;
   - le hash (16 premiers caractères du sha256 de `bench100.jsonl`) ;
-  - les variantes locales et le protocole frontière (lots de 10, zero-shot / few-shot, nouvelle conversation par lot, réflexion maximale) ;
+  - les variantes locales et le protocole frontière (lots de 10, zero-shot / few-shot, nouvelle conversation par lot, réflexion maximale disponible, Claude en `--effort high`) ;
   - la référence `fluency` CroissantLLM (neutre envers les 4 familles) et la définition de `success_rate` ;
   - **le choix du modèle de base (décisions 1 et 12) est suspendu jusqu'aux résultats** ;
   - les limites :

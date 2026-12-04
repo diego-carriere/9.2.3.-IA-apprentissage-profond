@@ -110,7 +110,7 @@ Constat de départ (2880 sources réécrites, 2408 paires gardées, soit 84 %) :
 24. **Benchmark sans fine-tuning : 4 modèles locaux et 3 modèles frontière sur 100 textes.** Détail dans `docs/superpowers/specs/2026-12-02-benchmark-design.md`, guide dans `bench/README.md`.
     - **Jeu de 100** : 60 phrases, 25 paragraphes, 15 pièges, tirés de `data/eval/` avec la graine 20261202. Figé dans `data/eval/bench100.jsonl`, sha256 (16 premiers caractères) `366a61f7835665a0`, vérifié par `tests/test_bench.py`.
     - **Modèles locaux** (même prompt few-shot, PC GPU 8 Go, 4-bit nf4) : `prompt` (sans masque), `masque` (masque de tokens) et `masque-beam` (masque + beam search à 4 faisceaux), 1 sortie par texte.
-    - **Modèles frontière** (Claude Opus 5.5, GPT-6.1 Sol, Gemini 3.1 Pro) : lots de 10 textes, zero-shot et few-shot, nouvelle conversation par lot, réflexion maximale disponible. Réponses brutes collées, jamais retouchées.
+    - **Modèles frontière** (Claude Opus 5.5, GPT-6.1 Sol, Gemini 3.1 Pro) : lots de 10 textes, zero-shot et few-shot, nouvelle conversation par lot, réflexion maximale disponible (Claude Opus en `--effort high`). Réponses brutes collées, jamais retouchées.
     - **Notation commune** : `fluency` sous `croissantllm/CroissantLLMBase`, qui n'appartient à aucune des 4 familles candidates (neutre). `success_rate` = part des 100 textes dont la sortie est un lipogramme, non dégénérée, avec `sem_sim` ≥ 0,25 (`min_sem_sim`, décision 19). Une sortie vide ou manquante est un échec.
     - **Le choix du modèle de base à fine-tuner (décisions 1 et 12) est suspendu jusqu'aux résultats.**
     - **Limites** :

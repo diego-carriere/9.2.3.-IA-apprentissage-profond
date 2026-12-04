@@ -33,7 +33,7 @@ Puis :
 
 ## Claude
 
-Les réponses sont demandées à Opus par `claude -p` (`--model opus --effort high`, à garder : baisser l'effort rendrait Claude non comparable à GPT et Gemini). Chaque lot est mis en cache dans `bench/replies/opus-5.5/<protocole>/lot_XX.txt`, un lot déjà présent n'est pas redemandé.
+Les réponses sont demandées à Opus par `claude -p` (`--model opus --effort high`, à garder pour tous les lots, pour qu'ils restent comparables). Chaque lot est mis en cache dans `bench/replies/opus-5.5/<protocole>/lot_XX.txt`, un lot déjà présent n'est pas redemandé.
 
 ```bash
 python scripts/bench.py claude --protocol zero-shot --lots 1
