@@ -146,3 +146,36 @@ def test_baseline_outputs():
 
 def test_forbidden_word_share():
     assert bench.forbidden_word_share([{"text": "Le chat dort"}]) == pytest.approx(1 / 3)
+
+
+def test_bootstrap_ci():
+    vals = [0.0] * 40 + [1.0] * 60
+    lo, hi = bench.bootstrap_ci(vals)
+    assert lo <= 0.6 <= hi and hi - lo < 0.25
+    assert bench.bootstrap_ci(vals) == (lo, hi)                       # déterministe
+    assert bench.bootstrap_ci([0.3] * 10) == pytest.approx((0.3, 0.3))
+    assert all(math.isnan(x) for x in bench.bootstrap_ci([]))
+
+
+def test_aggregate_has_ci():
+    items = bench.load_bench()[:20]
+    outs = {it["id"]: {"output": "Un chat dort sur un divan."} for it in items[:12]}
+    agg = bench.aggregate(bench.score_items(items, outs, lambda s, o: [0.9] * len(o), lambda t: [-2.0] * len(t)), 0.25)
+    lo, hi = agg["success_rate_ci"]
+    assert lo <= agg["success_rate"] <= hi and len(agg["sem_sim_mean_ci"]) == 2
+
+
+def test_render_table_shows_ci():
+    agg = {"success_rate": 0.5, "success_rate_ci": [0.4, 0.6], "lipogram_rate": 1.0, "sem_sim_mean": 0.4,
+           "sem_sim_mean_ci": [0.35, 0.45], "fluency_mean": -2.0, "oov_rate_mean": 0.01, "len_in_range": 0.9,
+           "degenerate_rate": 0.0}
+    sc = {"ref": "r", "overall": agg, "by_kind": {k: agg for k in bench.KINDS}}
+    assert "0.500 [0.400–0.600]" in bench.render_table({"m__v": sc}, {})
+
+
+def test_render_table_tolerates_old_scores():
+    agg = {"success_rate": 0.5, "lipogram_rate": 1.0, "sem_sim_mean": 0.4, "fluency_mean": -2.0,
+           "oov_rate_mean": 0.01, "len_in_range": 0.9, "degenerate_rate": 0.0}
+    sc = {"ref": "r", "overall": agg, "by_kind": {k: agg for k in bench.KINDS}}
+    md = bench.render_table({"m__v": sc}, {})
+    assert "| m / v | 0.500 |" in md                                    # pas d'intervalle, pas de plantage
