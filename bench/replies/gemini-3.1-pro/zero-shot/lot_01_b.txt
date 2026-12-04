@@ -1,0 +1,12 @@
+{
+"1": "La voilà qui insistait, d'un air suppliant, pour qu'il prît maints bons bouts.",
+"2": "Mais Mourat cria qu'il n'allait plus lui ravir un instant, qu'il s'agissait d'un banal tracas, qu'on saurait sans mal, parmi nos artisans, voir la position du trou.",
+"3": "Voir tant d'afflictions m'inspira un propos un brin dur qui, quoiqu'il fût dit dans un mauvais amarigna, fut compris, puis transmis.",
+"4": "Tout paraît clair, Milady m'aura poursuivi sous un faux chagrin qui lui vaut un si vif attrait, puis mon forfait final aura franchi un cap fatal.",
+"5": "L'action du pouvoir d'un individu s'unissant à l'action du pouvoir social, on finit parfois par fournir un travail qu'un corps administratif, si compact, si actif fût-il, n'aurait jamais pu accomplir (I).",
+"6": "J'accomplis à tant d'occasions ma manipulation sans complication sur nos lapins, produisant toujours un bilan constant.",
+"7": "Là avait grandi Valantina, qui, d'un air confiant, doux, avait appris à voir tout ici-bas. Sa main avait fourni son travail, cousu, à l'abri du châssis. Puis Frantz avait paru pour la voir, lui offrir un air ravi, sur un trottoir du faubourg. Mais aujourd'hui, tout avait disparu, disparu... Un soir chagrin durait, puis Miaulnas savait tout au plus qu'ici ou là, à l'abandon, durant la fin du jour d'alors, Valantina voyait fuir dans sa vision d'antan un parvis gris où jamais plus son pas n'irait.",
+"8": "« Quoi, jadis ! Tout ici-bas a-t-il raccourci, par hasard ?\n— Pour sûr, opina Gauthiar Ralph. J'ai l'avis qu'a Mr. Fogg. Tout ici-bas a raccourci, puisqu'on parcourt nos horizons aujourd'hui d'un train 10 fois plus vif qu'il y a 100 ans. Aussi voilà qui, dans la situation dont nous nous occupons, garantira un pourchas plus prompt.\n— Puis garantira aussi, sans mal, la disparition du larron !\n— À vous la main, Mr. Stuart ! » dit Philias Fogg.",
+"9": "On voit jusqu'où montait l'abus du commandant Nicholl. Il n'avait pas d'appui pour son opinion. Aussi nul n'accorda foi à son pronostic inopportun. On lui laissa donc tout loisir pour rugir, jusqu'à tarir sa voix, puisqu'il s'y plaisait. Il s'affichait champion d'un parti battu avant l'action ; on saisissait son cri, mais on n'y attachait aucun poids, puis il n'arracha pas un partisan au patron du Gun-Club. Lui, au surplus, n'opposa pas un mot aux raisons du rival.",
+"10": "Bouchar du Parthas, aux puits du Moulin-Quignon, non loin d'Abbavilla, dans la Somma, circonscription qu'a la Franca, mit au jour un os buccal humain à 4,5 m sous l'horizon du sol."
+}
