@@ -1,4 +1,4 @@
-"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,claude,gen,score,table}"""
+"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,baselines,claude,gen,score,table}"""
 
 import argparse
 import hashlib
@@ -50,6 +50,18 @@ def cmd_parse(args):
             texts = {k: lots[n - 1][int(k) - 1]["text"] for k in keys}
             (reply_dir / name).write_text(bench.lot_message(protocol, texts) + "\n", encoding="utf-8")
             print(f"lot {n:02d} : manque {', '.join(keys)} → {name}")
+
+
+def cmd_baselines(args):
+    items = bench.load_bench()
+    out_dir = bench.ROOT / "bench/outputs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, outputs in bench.baseline_outputs(items).items():
+        out = out_dir / f"{name}.jsonl"
+        out.write_text("".join(json.dumps({"id": i, "output": o}, ensure_ascii=False) + "\n" for i, o in outputs.items()),
+                       encoding="utf-8")
+        print(f"{len(outputs)} outputs -> {out}")
+    print(f"part des mots avec un caractère interdit : {100 * bench.forbidden_word_share(items):.1f} %")
 
 
 def cmd_claude(args):
@@ -122,6 +134,7 @@ def main():
     p = sub.add_parser("parse", help="turn pasted replies into bench/outputs/<model>__<protocol>.jsonl")
     p.add_argument("--model", required=True)
     p.set_defaults(func=cmd_parse)
+    sub.add_parser("baselines", help="write the original / e-delete reference outputs").set_defaults(func=cmd_baselines)
     p = sub.add_parser("claude", help="send the lots to Claude Opus via `claude -p` (cached per lot)")
     p.add_argument("--protocol", required=True, choices=bench.PROTOCOLS)
     p.add_argument("--lots", type=int, nargs="+", help="lot numbers to run (default: all)")

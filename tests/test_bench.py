@@ -5,6 +5,7 @@ from collections import Counter
 
 import pytest
 from lipogram import bench
+from lipogram.rules import is_lipogram
 
 def test_select_bench_is_stratified_and_deterministic():
     rows = bench.eval_rows()
@@ -132,3 +133,16 @@ def test_render_table_has_three_tables_and_appendix():
     assert "mistral-7b / masque" in md and "opus-5.5 / few-shot" in md and "—" in md
     assert md.count("| opus-5.5 / few-shot |") == 2                    # tables 1 and 2, not the local-only table 3
     assert md.rstrip().endswith("## Gatsby") and "croissantllm/CroissantLLMBase" in md
+
+
+def test_baseline_outputs():
+    items = bench.load_bench()
+    out = bench.baseline_outputs(items)
+    assert set(out) == {"original__copie", "e-delete__suppression"}
+    assert out["original__copie"] == {it["id"]: it["text"] for it in items}
+    assert all(is_lipogram(t) for t in out["e-delete__suppression"].values())
+    assert list(out["e-delete__suppression"]) == [it["id"] for it in items]
+
+
+def test_forbidden_word_share():
+    assert bench.forbidden_word_share([{"text": "Le chat dort"}]) == pytest.approx(1 / 3)

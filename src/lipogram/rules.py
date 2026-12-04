@@ -37,6 +37,12 @@ def has_forbidden(text: str, forbidden: frozenset[str] = FORBIDDEN_CHARS) -> boo
     return any(_char_forbidden(c, forbidden) for c in unicodedata.normalize("NFC", text))
 
 
+def strip_forbidden(text: str, forbidden: frozenset[str] = FORBIDDEN_CHARS) -> str:
+    """The NFC text with every forbidden character removed (the E-Delete baseline)."""
+    nfc, drop = unicodedata.normalize("NFC", text), set(forbidden_positions(text, forbidden))
+    return "".join(c for i, c in enumerate(nfc) if i not in drop)
+
+
 def is_lipogram(text: str, forbidden: frozenset[str] = FORBIDDEN_CHARS) -> bool:
     return not has_forbidden(text, forbidden)
 

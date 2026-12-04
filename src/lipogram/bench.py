@@ -2,6 +2,7 @@
 
 import json
 import random
+import re
 import statistics
 import sys
 import time
@@ -10,7 +11,7 @@ from pathlib import Path
 
 from lipogram.data_build import PROMPTS_DIR, MalformedAnswer, parse_json_object
 from lipogram.metrics import degenerate_reason, len_ratio, oov_rate, score_rows
-from lipogram.rules import is_lipogram
+from lipogram.rules import has_forbidden, is_lipogram, strip_forbidden
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_FILE = ROOT / "data/eval/bench100.jsonl"
@@ -47,6 +48,17 @@ def select_bench(rows: list[dict], seed: int = BENCH_SEED) -> list[dict]:
 
 def load_bench(path: Path = BENCH_FILE) -> list[dict]:
     return load_jsonl(path)
+
+
+def baseline_outputs(items: list[dict]) -> dict[str, dict[str, str]]:
+    """Reference rows scored like any model: the source itself, and the source with its forbidden chars deleted."""
+    return {"original__copie": {it["id"]: it["text"] for it in items},
+            "e-delete__suppression": {it["id"]: strip_forbidden(it["text"]) for it in items}}
+
+
+def forbidden_word_share(items: list[dict]) -> float:
+    words = [w for it in items for w in re.findall(r"[^\W\d_]+", it["text"])]
+    return sum(map(has_forbidden, words)) / len(words)
 
 
 def lots(items: list[dict]) -> list[list[dict]]:
