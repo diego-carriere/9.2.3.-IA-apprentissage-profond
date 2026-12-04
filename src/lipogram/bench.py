@@ -2,12 +2,15 @@
 
 import json
 import random
+import statistics
 import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
 
 from lipogram.data_build import PROMPTS_DIR, MalformedAnswer, parse_json_object
+from lipogram.metrics import degenerate_reason, len_ratio, oov_rate, score_rows
+from lipogram.rules import is_lipogram
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_FILE = ROOT / "data/eval/bench100.jsonl"
@@ -139,3 +142,54 @@ def run_gen(items: list[dict], out_path: Path, gen_one: Callable[[int, dict], di
             f.flush()
             print(f"[{i + 1}/{len(items[:limit])}] {seconds[-1]:.1f}s  {res['text'][:80]!r}", flush=True)
     return seconds
+
+
+def score_items(items: list[dict], outputs: dict[str, dict], sim_fn: Callable[[list[str], list[str]], list[float]],
+                flu_fn: Callable[[list[str]], list[float]]) -> list[dict]:
+    """One row per item; a missing or blank output is a failure (is_lipogram("") is True, so it is forced to False)."""
+    if unknown := set(outputs) - {it["id"] for it in items}:
+        raise ValueError(f"ids not in the benchmark: {sorted(unknown)[:5]}")
+    nan = float("nan")
+    rows = [{"id": it["id"], "kind": it["kind"], "source": it["text"], "output": "", "lipogram": False, "sem_sim": 0.0,
+             "fluency": nan, "oov_rate": nan, "len_ratio": 0.0,
+             "degenerate": "empty" if it["id"] in outputs else "missing"} for it in items]
+    live = [(r, outputs[r["id"]]) for r in rows if outputs.get(r["id"], {}).get("output", "").strip()]
+    if live:
+        texts = [o["output"] for _, o in live]
+        sims, flus = sim_fn([r["source"] for r, _ in live], texts), flu_fn(texts)
+        for (r, o), sim, flu in zip(live, sims, flus):
+            r |= {"output": o["output"], "lipogram": is_lipogram(o["output"]), "sem_sim": sim, "fluency": flu,
+                  "oov_rate": oov_rate(o["output"], r["source"]), "len_ratio": len_ratio(r["source"], o["output"]),
+                  "degenerate": degenerate_reason(r["source"], o["output"], o.get("truncated", False))}
+    return rows
+
+
+def aggregate(rows: list[dict], min_sem_sim: float) -> dict:
+    ok = (r["lipogram"] and r["degenerate"] is None and r["sem_sim"] >= min_sem_sim for r in rows)
+    return score_rows(rows) | {"lipogram_rate": statistics.fmean(r["lipogram"] for r in rows), "success_rate": statistics.fmean(ok)}
+
+
+_OVERALL = ["success_rate", "lipogram_rate", "sem_sim_mean", "fluency_mean", "oov_rate_mean", "len_in_range", "degenerate_rate"]
+_BY_KIND = ["lipogram_rate", "sem_sim_mean"]
+_COST = ["% vocab interdit", "s/texte", "VRAM max (Go)"]
+
+
+def _fmt(v) -> str:
+    return "—" if v is None or v != v else f"{v:.3f}"
+
+
+def _table(header: list[str], rows: list[list[str]]) -> str:
+    return "\n".join(f"| {' | '.join(r)} |" for r in [header, ["---"] * len(header), *rows])
+
+
+def render_table(scores: dict[str, dict], metas: dict[str, dict], appendix: str = "") -> str:
+    names = sorted(scores)
+    label = lambda n: n.replace("__", " / ")  # noqa: E731
+    refs = ", ".join(sorted({s["ref"] for s in scores.values()}))
+    t1 = _table(["modèle / variante", *_OVERALL], [[label(n), *(_fmt(scores[n]["overall"][k]) for k in _OVERALL)] for n in names])
+    t2 = _table(["modèle / variante", *(f"{k} {m}" for k in KINDS for m in _BY_KIND)],
+                [[label(n), *(_fmt(scores[n]["by_kind"][k][m]) for k in KINDS for m in _BY_KIND)] for n in names])
+    t3 = _table(["modèle / variante", *_COST], [[label(n), _fmt(None if (f := metas[n].get("mask_forbidden_frac")) is None else 100 * f),
+                                                 _fmt(metas[n].get("sec_per_text")), _fmt(metas[n].get("peak_vram_gb"))]
+                                                for n in sorted(metas)])
+    return f"Référence fluency : {refs}\n\n{t1}\n\n{t2}\n\n{t3}\n\n{appendix}\n"

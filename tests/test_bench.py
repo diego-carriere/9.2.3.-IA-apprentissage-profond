@@ -1,5 +1,6 @@
 import hashlib
 import json
+import math
 from collections import Counter
 
 import pytest
@@ -103,3 +104,31 @@ def test_run_gen_keeps_valid_lines_and_unicode_separators(tmp_path):
     assert seen == [2, 3]
     assert [json.loads(l)["output"] for l in out.read_text(encoding="utf-8").split("\n")[:-1]] == [sep, "b", "n", "n"]
     assert [r["id"] for r in bench.load_jsonl(out)] == [r["id"] for r in items]
+
+
+def test_score_counts_missing_and_empty_as_failure():
+    items = bench.load_bench()[:3]
+    outs = {items[0]["id"]: {"output": "Un chat dort sur un divan."}, items[1]["id"]: {"output": "  "}}
+    rows = bench.score_items(items, outs, lambda s, o: [0.9] * len(o), lambda t: [-2.0] * len(t))
+    assert [r["lipogram"] for r in rows] == [True, False, False]
+    assert [r["degenerate"] for r in rows][1:] == ["empty", "missing"] and rows[2]["sem_sim"] == 0.0
+    assert math.isnan(rows[1]["fluency"])
+    agg = bench.aggregate(rows, 0.25)
+    assert agg["lipogram_rate"] == agg["success_rate"] == 1 / 3
+
+
+def test_score_rejects_unknown_ids():
+    with pytest.raises(ValueError):
+        bench.score_items(bench.load_bench()[:3], {"nope": {"output": "x"}}, lambda s, o: [], lambda t: [])
+
+
+def test_render_table_has_three_tables_and_appendix():
+    agg = {"success_rate": 0.5, "lipogram_rate": 1.0, "sem_sim_mean": 0.4, "fluency_mean": float("nan"),
+           "oov_rate_mean": 0.01, "len_in_range": 0.9, "degenerate_rate": 0.0}
+    sc = {"ref": "croissantllm/CroissantLLMBase", "overall": agg, "by_kind": {k: agg for k in ("phrases", "paragraphes", "pieges")}}
+    md = bench.render_table({"mistral-7b__masque": sc, "opus-5.5__few-shot": sc},
+                            {"mistral-7b__masque": {"mask_forbidden_frac": 0.3, "sec_per_text": 4.2, "peak_vram_gb": None}},
+                            appendix="## Gatsby")
+    assert "mistral-7b / masque" in md and "opus-5.5 / few-shot" in md and "—" in md
+    assert md.count("| opus-5.5 / few-shot |") == 2                    # tables 1 and 2, not the local-only table 3
+    assert md.rstrip().endswith("## Gatsby") and "croissantllm/CroissantLLMBase" in md

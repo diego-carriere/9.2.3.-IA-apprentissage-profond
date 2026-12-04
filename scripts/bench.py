@@ -1,4 +1,4 @@
-"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,claude,gen}"""
+"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,claude,gen,score,table}"""
 
 import argparse
 import hashlib
@@ -11,11 +11,13 @@ from pathlib import Path
 
 import torch
 import yaml
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lipogram import bench  # noqa: E402
 from lipogram.data_build import claude_cli  # noqa: E402
 from lipogram.generate import generate, load  # noqa: E402
+from lipogram.metrics import EMBEDDER, fluency, load_embedder, sem_sim  # noqa: E402
 
 
 def cmd_subset(args):
@@ -76,6 +78,42 @@ def cmd_gen(args):
     print(f"{len(secs)} new text(s), {meta['n_done']} done -> {out}")
 
 
+def cmd_score(args):
+    root = bench.ROOT
+    cfg = yaml.safe_load((root / "configs/bench.yaml").read_text(encoding="utf-8"))
+    min_sim = yaml.safe_load((root / "configs/data.yaml").read_text(encoding="utf-8"))["filter"]["min_sem_sim"]
+    ref = args.ref or cfg["reference_lm"]
+    files = sorted((root / "bench/outputs").glob("*.jsonl"))
+    if not files:
+        sys.exit("no bench/outputs/*.jsonl to score")
+    tok = AutoTokenizer.from_pretrained(ref)
+    tok.pad_token = tok.pad_token or tok.eos_token
+    kw = {"dtype": torch.bfloat16, "device_map": {"": 0}} if torch.cuda.is_available() else {"dtype": torch.bfloat16}
+    model = AutoModelForCausalLM.from_pretrained(ref, **kw).eval()
+    embedder = load_embedder(EMBEDDER)
+    items = bench.load_bench()
+    out_dir = root / "bench/scores"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for f in files:
+        outputs = {r["id"]: r for r in bench.load_jsonl(f)}
+        rows = bench.score_items(items, outputs, lambda s, o: sem_sim(s, o, embedder), lambda t: fluency(t, model, tok))
+        res = {"ref": ref, "overall": bench.aggregate(rows, min_sim),
+               "by_kind": {k: bench.aggregate([r for r in rows if r["kind"] == k], min_sim) for k in bench.KINDS}}
+        (out_dir / f"{f.stem}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+        (out_dir / f"{f.stem}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{f.stem}: {len(outputs)}/{len(items)} outputs, success_rate {res['overall']['success_rate']:.3f}")
+
+
+def cmd_table(args):
+    root = bench.ROOT / "bench"
+    scores = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((root / "scores").glob("*.json"))}
+    metas = {f.name.removesuffix(".meta.json"): json.loads(f.read_text(encoding="utf-8")) for f in sorted((root / "outputs").glob("*.meta.json"))}
+    gatsby = root / "gatsby_reference.md"
+    md = bench.render_table(scores, metas, gatsby.read_text(encoding="utf-8") if gatsby.exists() else "")
+    (root / "table.md").write_text(md, encoding="utf-8")
+    print(f"{len(scores)} run(s) -> {root / 'table.md'}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -93,6 +131,10 @@ def main():
     p.add_argument("--variant", required=True)
     p.add_argument("--limit", type=int)
     p.set_defaults(func=cmd_gen)
+    p = sub.add_parser("score", help="score every bench/outputs/*.jsonl -> bench/scores/")
+    p.add_argument("--ref", help="fluency reference LM (default: reference_lm of configs/bench.yaml)")
+    p.set_defaults(func=cmd_score)
+    sub.add_parser("table", help="write bench/table.md from bench/scores").set_defaults(func=cmd_table)
     args = ap.parse_args()
     args.func(args)
 
