@@ -47,7 +47,7 @@ Hypothèse : « Opus 5.5 Sonnet » dans le rendu désigne Claude Opus 5.5. À co
 ## Contraintes
 
 - Ce PC : CPU, 6 Go de RAM. On n'y fait que le développement et les tests de fumée avec Qwen3-0.6B. Les vraies exécutions se font sur le PC GPU (8 Go, 4-bit nf4 via bitsandbytes, comme `configs/baseline.yaml`).
-- Pas d'API payante. Claude passe par `claude -p` sur l'abonnement, dont le quota est partagé avec l'enseignant. Une fenêtre de 5 h vaut environ 100 appels Sonnet en effort bas ; un appel Opus en effort max sur 10 textes coûtera bien plus. *(mon choix)* On lance d'abord 1 lot pour mesurer, puis on étale les 20 appels sur plusieurs fenêtres, chaque lot étant mis en cache. On ne baisse jamais l'effort sans demander à l'utilisateur : cela rendrait Claude non comparable à GPT et Gemini. GPT et Gemini passent par le chat web.
+- Pas d'API payante. Claude passe par `claude -p` sur l'abonnement, dont le quota est partagé avec l'enseignant. Une fenêtre de 5 h vaut environ 100 appels Sonnet en effort bas ; un appel Opus en effort high sur 10 textes coûtera bien plus. *(mon choix)* On lance d'abord 1 lot pour mesurer, puis on étale les 20 appels sur plusieurs fenêtres, chaque lot étant mis en cache. On ne baisse jamais l'effort sans demander à l'utilisateur : cela rendrait Claude non comparable à GPT et Gemini. GPT et Gemini passent par le chat web.
 - Le jeu d'éval est figé et haché (`tests/test_eval_set.py`) : on n'y touche pas, on ajoute un fichier à côté.
 - Le dépôt est fait de scripts testés (pytest) ; on n'utilise pas de notebook.
 
@@ -73,7 +73,7 @@ Hypothèse : « Opus 5.5 Sonnet » dans le rendu désigne Claude Opus 5.5. À co
 - Il y a 2 protocoles : zero-shot (`system.txt` seul) et few-shot (`system.txt` + les 5 exemples de `fewshot.jsonl`). Cela fait 20 messages par modèle.
 - Chaque message est complet et prêt à coller : consignes, éventuels exemples, puis un objet JSON `{"1": texte, …, "10": texte}`. La réponse attendue est un objet JSON avec les mêmes clés. Le format s'inspire de `teacher_system()` dans `src/lipogram/data_build.py`, sans les consignes propres à l'enseignant (longueur ≥ 80 %, vérification). La consigne « réponds uniquement par le texte réécrit » de `system.txt` est remplacée par la consigne JSON.
 - Réflexion : le maximum disponible.
-  - Claude : `--model opus --effort max` via `claude_cli` (`data_build.py`). Le message complet est envoyé comme prompt, avec un prompt système neutre, comme dans le chat web.
+  - Claude : `--model opus --effort high` via `claude_cli` (`data_build.py`). Le message complet est envoyé comme prompt, avec un prompt système neutre, comme dans le chat web.
   - GPT et Gemini : le mode de réflexion le plus élevé disponible gratuitement. On note pour chacun le nom exact du modèle affiché, le mode de réflexion et la date. **Limite à écrire dans le rapport** : le niveau de réflexion de GPT n'est pas contrôlé.
 
 **Format commun** : `bench/outputs/<modèle>__<variante>.jsonl`, une ligne `{"id", "output"}` (plus `truncated` pour les modèles locaux).

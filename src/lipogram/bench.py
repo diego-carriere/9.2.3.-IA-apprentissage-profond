@@ -91,7 +91,7 @@ def write_kit(items: list[dict], kit_dir: Path) -> None:
 
 
 def run_claude(items: list[dict], protocol: str, reply_dir: Path, runner: Callable, lot_numbers: list[int] | None = None,
-               model: str = "opus", effort: str = "max") -> int:
+               model: str = "opus", effort: str = "high") -> int:
     """One call per lot, reply saved as lot_XX.txt (an existing file is a cache hit). Returns the number of new calls."""
     reply_dir.mkdir(parents=True, exist_ok=True)
     calls = 0

@@ -22,7 +22,7 @@
 - Graine du tirage des 100 : `20261202`. Graine de génération : `seed` (0) + position du texte dans `bench100.jsonl`.
 - Génération : T = 0,7, top_p = 0,9, `max_new_tokens` = 384, `repetition_penalty` = 1,0, `no_repeat_ngram_size` = 0. Beam search : 4 faisceaux, sans échantillonnage.
 - Référence `fluency` : `croissantllm/CroissantLLMBase`. Seuil de succès : `filter.min_sem_sim` de `configs/data.yaml` (0,25).
-- Claude : `--model opus --effort max`, prompt système `"Tu es un assistant."`, timeout 1800 s.
+- Claude : `--model opus --effort high`, prompt système `"Tu es un assistant."`, timeout 1800 s.
 
 ## Points de vigilance
 
@@ -238,7 +238,7 @@ git commit -m "bench: paste-ready lot messages and reply parser for frontier mod
 - Consomme : `lots`, `lot_message` (tâche 3) ; `lipogram.data_build.claude_cli(system, prompt, model, effort="low", timeout=900) -> dict`.
 - Produit :
   - `CLAUDE_SYSTEM = "Tu es un assistant."` ;
-  - `run_claude(items: list[dict], protocol: str, reply_dir: Path, runner: Callable, lot_numbers: list[int] | None = None, model: str = "opus", effort: str = "max") -> int` : renvoie le nombre de nouveaux appels.
+  - `run_claude(items: list[dict], protocol: str, reply_dir: Path, runner: Callable, lot_numbers: list[int] | None = None, model: str = "opus", effort: str = "high") -> int` : renvoie le nombre de nouveaux appels.
   - CLI : `claude --protocol <zero-shot|few-shot> [--lots 1 2 …]`, avec `runner=functools.partial(claude_cli, timeout=1800)` et `reply_dir = bench/replies/opus-5.5/<protocole>`.
 
 - [ ] **Étape 1 : écrire le test qui échoue**
@@ -432,7 +432,7 @@ git commit -m "bench: shared scoring (fixed fluency reference, success_rate) and
     - ne jamais retoucher une réponse.
   - **Claude :**
     - lancer `claude --protocol zero-shot --lots 1`, vérifier le coût dans `calls.jsonl`, puis les autres lots par fenêtres de 5 h ;
-    - garder `--effort max`.
+    - garder `--effort high`.
   - **PC GPU :**
     - `pip install -r requirements.txt` plus bitsandbytes ;
     - `huggingface-cli login` et licence Llama 3.1 acceptée ;
