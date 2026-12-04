@@ -42,7 +42,7 @@ def load(model_name: str, dtype: str = "auto", load_in_4bit: bool = False):
         kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                            bnb_4bit_compute_dtype=torch.bfloat16)
     model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs).eval()
-    return model, tok, load_or_build_mask(tok, model.config.vocab_size)
+    return model, tok, load_or_build_mask(tok, model.config.get_text_config().vocab_size)
 
 
 @torch.inference_mode()
