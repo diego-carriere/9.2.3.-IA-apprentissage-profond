@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lipogram import bench  # noqa: E402
 from lipogram.data_build import claude_cli  # noqa: E402
 from lipogram.generate import generate, load  # noqa: E402
-from lipogram.metrics import EMBEDDER, fluency, load_embedder, sem_sim  # noqa: E402
+from lipogram.metrics import EMBEDDER, fluency, grammar_per_100w, load_embedder, load_grammar_tool, sem_sim  # noqa: E402
 
 
 def cmd_subset(args):
@@ -98,6 +98,15 @@ def cmd_score(args):
     files = sorted((root / "bench/outputs").glob("*.jsonl"))
     if not files:
         sys.exit("no bench/outputs/*.jsonl to score")
+    by_file = {f: {r["id"]: r for r in bench.load_jsonl(f)} for f in files}
+    # LanguageTool (Java, ~1 GB) runs and closes before the LM loads: both at once do not fit in 6 GB of RAM
+    texts = sorted({o["output"] for outs in by_file.values() for o in outs.values() if o.get("output", "").strip()})
+    tool = load_grammar_tool()
+    try:
+        gm = dict(zip(texts, grammar_per_100w(texts, tool)))
+    finally:
+        tool.close()
+    print(f"grammar: {len(texts)} distinct outputs checked")
     tok = AutoTokenizer.from_pretrained(ref)
     tok.pad_token = tok.pad_token or tok.eos_token
     kw = {"dtype": torch.bfloat16, "device_map": {"": 0}} if torch.cuda.is_available() else {"dtype": torch.bfloat16}
@@ -106,9 +115,9 @@ def cmd_score(args):
     items = bench.load_bench()
     out_dir = root / "bench/scores"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for f in files:
-        outputs = {r["id"]: r for r in bench.load_jsonl(f)}
-        rows = bench.score_items(items, outputs, lambda s, o: sem_sim(s, o, embedder), lambda t: fluency(t, model, tok))
+    for f, outputs in by_file.items():
+        rows = bench.score_items(items, outputs, lambda s, o: sem_sim(s, o, embedder), lambda t: fluency(t, model, tok),
+                                 lambda t: [gm[x] for x in t])
         res = {"ref": ref, "overall": bench.aggregate(rows, min_sim),
                "by_kind": {k: bench.aggregate([r for r in rows if r["kind"] == k], min_sim) for k in bench.KINDS}}
         (out_dir / f"{f.stem}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")

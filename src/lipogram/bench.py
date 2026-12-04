@@ -157,20 +157,21 @@ def run_gen(items: list[dict], out_path: Path, gen_one: Callable[[int, dict], di
 
 
 def score_items(items: list[dict], outputs: dict[str, dict], sim_fn: Callable[[list[str], list[str]], list[float]],
-                flu_fn: Callable[[list[str]], list[float]]) -> list[dict]:
+                flu_fn: Callable[[list[str]], list[float]], gm_fn: Callable[[list[str]], list[float]] | None = None) -> list[dict]:
     """One row per item; a missing or blank output is a failure (is_lipogram("") is True, so it is forced to False)."""
     if unknown := set(outputs) - {it["id"] for it in items}:
         raise ValueError(f"ids not in the benchmark: {sorted(unknown)[:5]}")
     nan = float("nan")
     rows = [{"id": it["id"], "kind": it["kind"], "source": it["text"], "output": "", "lipogram": False, "sem_sim": 0.0,
-             "fluency": nan, "oov_rate": nan, "len_ratio": 0.0,
+             "fluency": nan, "oov_rate": nan, "gm_100w": nan, "len_ratio": 0.0,
              "degenerate": "empty" if it["id"] in outputs else "missing"} for it in items]
     live = [(r, outputs[r["id"]]) for r in rows if outputs.get(r["id"], {}).get("output", "").strip()]
     if live:
         texts = [o["output"] for _, o in live]
         sims, flus = sim_fn([r["source"] for r, _ in live], texts), flu_fn(texts)
-        for (r, o), sim, flu in zip(live, sims, flus):
-            r |= {"output": o["output"], "lipogram": is_lipogram(o["output"]), "sem_sim": sim, "fluency": flu,
+        gms = gm_fn(texts) if gm_fn else [nan] * len(texts)
+        for (r, o), sim, flu, gm in zip(live, sims, flus, gms):
+            r |= {"output": o["output"], "lipogram": is_lipogram(o["output"]), "sem_sim": sim, "fluency": flu, "gm_100w": gm,
                   "oov_rate": oov_rate(o["output"], r["source"]), "len_ratio": len_ratio(r["source"], o["output"]),
                   "degenerate": degenerate_reason(r["source"], o["output"], o.get("truncated", False))}
     return rows
@@ -192,7 +193,8 @@ def aggregate(rows: list[dict], min_sem_sim: float) -> dict:
                                "sem_sim_mean_ci": list(bootstrap_ci([r["sem_sim"] for r in rows]))}
 
 
-_OVERALL = ["success_rate", "lipogram_rate", "sem_sim_mean", "fluency_mean", "oov_rate_mean", "len_in_range", "degenerate_rate"]
+_OVERALL = ["success_rate", "lipogram_rate", "sem_sim_mean", "fluency_mean", "oov_rate_mean", "gm_100w_mean", "len_in_range",
+            "degenerate_rate"]
 _BY_KIND = ["lipogram_rate", "sem_sim_mean"]
 _COST = ["% vocab interdit", "s/texte", "VRAM max (Go)"]
 

@@ -3,7 +3,7 @@ import math
 import pytest
 import torch
 
-from lipogram.metrics import (degenerate_reason, export_human_csv, fluency, len_ratio, oov_rate, score_rows,
+from lipogram.metrics import (degenerate_reason, export_human_csv, fluency, grammar_per_100w, len_ratio, oov_rate, score_rows,
                               sem_sim, summary, unknown_words)
 from lipogram.rerank import best_of_n, composite, length_score
 
@@ -126,3 +126,14 @@ def test_sem_sim_recentred():
     emb = _FakeEmbedder({"a": [1.0, 0.0], "same": [1.0, 0.0], "mid": [c, s], "far": [0.0, 1.0]})
     got = sem_sim(["a"] * 3, ["same", "mid", "far"], emb, floor=0.5)
     assert got == pytest.approx([1.0, 0.6, 0.0], abs=1e-6)  # (0.8-0.5)/0.5 = 0.6; cosine 0 clipped to 0
+
+
+class _FakeTool:
+    def check(self, text):
+        return ["m"] * text.count("!")
+
+
+def test_grammar_per_100w():
+    got = grammar_per_100w(["Un chat dort sur un divan !!!", "", "a ! ?"], _FakeTool())
+    assert got[0] == pytest.approx(50.0)                 # 3 erreurs / 6 mots d'au moins 2 lettres
+    assert math.isnan(got[1]) and math.isnan(got[2])

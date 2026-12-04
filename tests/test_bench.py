@@ -179,3 +179,20 @@ def test_render_table_tolerates_old_scores():
     sc = {"ref": "r", "overall": agg, "by_kind": {k: agg for k in bench.KINDS}}
     md = bench.render_table({"m__v": sc}, {})
     assert "| m / v | 0.500 |" in md                                    # pas d'intervalle, pas de plantage
+
+
+def test_score_items_grammar_only_live_outputs():
+    items = bench.load_bench()[:3]
+    outs = {items[0]["id"]: {"output": "Un chat dort."}, items[1]["id"]: {"output": "  "}}
+    seen = []
+    gm = lambda t: (seen.extend(t), [2.5] * len(t))[1]
+    rows = bench.score_items(items, outs, lambda s, o: [0.9] * len(o), lambda t: [-2.0] * len(t), gm)
+    assert seen == ["Un chat dort."] and rows[0]["gm_100w"] == 2.5
+    assert math.isnan(rows[1]["gm_100w"]) and math.isnan(rows[2]["gm_100w"])
+    assert bench.aggregate(rows, 0.25)["gm_100w_mean"] == 2.5
+
+
+def test_score_items_without_grammar_unchanged():
+    items = bench.load_bench()[:1]
+    rows = bench.score_items(items, {items[0]["id"]: {"output": "Un chat."}}, lambda s, o: [0.9], lambda t: [-2.0])
+    assert math.isnan(rows[0]["gm_100w"])
