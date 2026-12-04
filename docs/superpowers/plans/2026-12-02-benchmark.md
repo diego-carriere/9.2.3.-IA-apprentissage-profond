@@ -413,7 +413,7 @@ git add src/lipogram/bench.py scripts/bench.py tests/test_bench.py
 git commit -m "bench: shared scoring (fixed fluency reference, success_rate) and markdown table"
 ```
 
-### Task 7: guide, référence Gatsby, décision 22
+### Task 7: guide, référence Gatsby, décision 24
 
 **Fichiers :**
 - Créer : `bench/README.md`, `bench/gatsby_reference.md`
@@ -453,7 +453,7 @@ git commit -m "bench: shared scoring (fixed fluency reference, success_rate) and
 
 ```bash
 git add bench/README.md bench/gatsby_reference.md docs/decisions.md
-git commit -m "bench: runbook, published Gatsby reference, decision 22"
+git commit -m "bench: runbook, published Gatsby reference, decision 24"
 ```
 
 ### Task 8: vérification de bout en bout et premier lot Claude réel
