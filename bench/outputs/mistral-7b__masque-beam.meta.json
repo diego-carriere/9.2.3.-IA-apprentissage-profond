@@ -1,0 +1,9 @@
+{
+  "hf": "mistralai/Mistral-7B-Instruct-v0.3",
+  "variant": "masque-beam",
+  "sec_per_text": 58.52089323511704,
+  "peak_vram_gb": 6.611291885375977,
+  "mask_forbidden_frac": 0.40985107421875,
+  "date": "2026-12-04T16:49:30",
+  "n_done": 100
+}
