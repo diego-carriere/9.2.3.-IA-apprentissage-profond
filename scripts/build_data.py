@@ -1,7 +1,7 @@
 """Mode A training data.
 
 python scripts/build_data.py corpus                 # sources -> data/processed/sources.jsonl
-python scripts/build_data.py pairs --limit 50       # teacher rewrites -> data/processed/rewrites.jsonl -> sft/*.jsonl
+python scripts/build_data.py pairs --limit 50       # rewrite the next 50 NEW sources -> data/processed/rewrites.jsonl -> sft/*.jsonl
 python scripts/build_data.py pairs --limit 0        # no teacher call: re-filter the journal into sft/*.jsonl
 python scripts/build_data.py repair                 # one more repair round for fixable rejects (« e », word, length)
 
@@ -71,7 +71,7 @@ def len_bounds(f: dict) -> tuple[float, float]:
 def build_pairs(cfg: dict, limit: int | None) -> None:
     t, bounds = cfg["teacher"], len_bounds(cfg["filter"])
     journal = load_journal()
-    sources = [s for s in [json.loads(line) for line in SOURCES.open(encoding="utf-8")][:limit] if s["id"] not in journal]
+    sources = [s for s in map(json.loads, SOURCES.open(encoding="utf-8")) if s["id"] not in journal][:limit]  # limit = new sources
     teacher = make_teacher(t)
     n_new, stop_reason = 0, None
     batches = [sources[i:i + t["batch_size"]] for i in range(0, len(sources), t["batch_size"])]
