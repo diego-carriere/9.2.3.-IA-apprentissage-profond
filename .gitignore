@@ -5,7 +5,9 @@ __pycache__/
 models/*
 !models/.gitkeep
 data/raw/
-data/processed/
+data/processed/*
+!data/processed/sources.jsonl
+!data/processed/rewrites.jsonl
 data/cache/
 outputs/
 !bench/outputs/
