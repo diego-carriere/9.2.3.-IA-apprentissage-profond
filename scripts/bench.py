@@ -54,7 +54,7 @@ def cmd_parse(args):
 
 def cmd_claude(args):
     reply_dir = bench.ROOT / "bench/replies/opus-5.5" / args.protocol
-    n = bench.run_claude(bench.load_bench(), args.protocol, reply_dir, partial(claude_cli, timeout=1800), args.lots)
+    n = bench.run_claude(bench.load_bench(), args.protocol, reply_dir, partial(claude_cli, timeout=5400), args.lots)
     print(f"{n} new call(s) -> {reply_dir}")
 
 

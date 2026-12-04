@@ -69,7 +69,7 @@ def test_run_claude_writes_replies_and_caches(tmp_path):
         return {"result": '{"1": "x"}', "total_cost_usd": 0.5, "modelUsage": {"claude-opus-5-5": {}}}
     assert bench.run_claude(items, "few-shot", tmp_path, runner, lot_numbers=[1]) == 1
     texts = {str(i + 1): r["text"] for i, r in enumerate(bench.lots(items)[0])}
-    assert calls == [(bench.CLAUDE_SYSTEM, bench.lot_message("few-shot", texts), "opus", "max")]
+    assert calls == [(bench.CLAUDE_SYSTEM, bench.lot_message("few-shot", texts), "opus", "high")]
     assert (tmp_path / "lot_01.txt").read_text() == '{"1": "x"}'
     log = [json.loads(l) for l in (tmp_path / "calls.jsonl").read_text().splitlines()]
     assert log[0]["lot"] == 1 and log[0]["total_cost_usd"] == 0.5 and "modelUsage" in log[0]
