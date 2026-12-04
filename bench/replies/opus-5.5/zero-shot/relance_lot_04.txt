@@ -1,0 +1,25 @@
+Tu réécris des textes français en lipogramme : ta réponse ne doit contenir AUCUNE lettre « e », ni majuscule, ni accentuée (é, è, ê, ë), ni dans « œ ».
+Tu conserves le sens, le registre, les majuscules (débuts de phrase, noms propres) et une longueur comparable. N'invente jamais de mot : chaque mot doit exister en français ; mieux vaut reformuler.
+
+Astuces de contournement :
+- Articles : remplace le, les, une, des par un, la, mon, ma, nos, vos, son, sa, ou tourne autrement la phrase.
+- Évite les mots finissant par -e, -es, -ent, -er, -ez : préfère « ils ont, ils font, ils vont, ils sont », le singulier, « nous », ou un verbe en -ir (finir, choisir, agir).
+- « et », « de », « que », « avec » sont interdits : utilise une virgule, « puis », « ainsi », « aussi », « mais », « or », « du », « qui », « dont », « muni d'un ».
+- Cherche des synonymes sans « e » : maison → logis, enfant → bambin, regarder → voir, très → fort, beaucoup → un tas, souvent → parfois, rapide → prompt.
+- Noms propres contenant un « e » (ou é, è, ê, ë) : garde le nom, change seulement chaque e/é/è/ê/ë en une autre voyelle (a, i, o, u) pour qu'il reste reconnaissable : Marie → Maria, Pierre → Piarra, Chédeville → Chadavilla, Cattell → Cattall. Ne le remplace jamais par un autre nom.
+- Nombres : écris-les en chiffres (16, 1987) plutôt qu'en lettres.
+
+Tu reçois un objet JSON {"1": texte, "2": texte, ...}. Réponds UNIQUEMENT par un objet JSON avec les mêmes clés, chaque valeur étant la réécriture du texte correspondant. Aucun autre texte.
+
+{
+ "1": "Puis mon effroi d'enfant s'est dissipé, et une étrange curiosité m'a repris de continuer la lecture de mon mur.",
+ "2": "Bêtes et gens semblaient heureux de reprendre cette intimité que fait naître une aventure commune.",
+ "3": "Mais les Éthiopiens sont peu exacts dans leurs évaluations, lorsque le nombre de leurs troupes dépasse une dizaine de mille hommes.",
+ "4": "« C'est à huit heures et demie que vous comparaîtrez devant le juge Obadiah. »",
+ "5": "Cunégonde ne savait pas qu’elle était enlaidie, personne ne l’en avait avertie: elle fit souvenir Candide de ses promesses avec un ton si absolu, que le bon Candide n’osa pas la refuser.",
+ "6": "Je me borne ici à signaler et à définir le principe de l'expérimentation comparative; il sera développé à propos des cas particuliers dans le cours de cet ouvrage.",
+ "7": "Mais elle hâta le pas et, sans répondre, prit une allée transversale. D'autres promeneurs couraient, jouaient à travers les avenues, chacun errant à sa guise, conduit seulement par sa libre fantaisie. Le jeune homme se reprocha vivement ce qu'il appelait sa balourdise, sa grossièreté, sa sottise. Il errait au hasard, persuadé qu'il ne reverrait plus cette gracieuse créature, lorsqu'il l'aperçut soudain venant à sa rencontre et forcée de passer près de lui dans l'étroit sentier. Elle écartait de ses deux mains nues les plis de son grand manteau. Elle avait des souliers noirs très découverts. Ses chevilles étaient si fines qu'elles pliaient par instants et qu'on craignait de les voir se briser.",
+ "8": "« Et voilà, ajouta William Hitch, voilà pourquoi la jalousie du Congrès s'est exercée contre nous ! pourquoi les soldats de l'Union ont foulé le sol de l'Utah ! pourquoi notre chef, le prophète Brigham Young, a été emprisonné au mépris de toute justice ! Céderons-nous à la force ? Jamais ! Chassés du Vermont, chassés de l'Illinois, chassés de l'Ohio, chassés du Missouri, chassés de l'Utah, nous retrouverons encore quelque territoire indépendant où nous planterons notre tente... Et vous, mon fidèle, ajouta l'elder en fixant sur son unique auditeur des regards courroucés, planterez-vous la vôtre à l'ombre de notre drapeau ?\n— Non », répondit bravement Passepartout, qui s'enfuit à son tour, laissant l'énergumène prêcher dans le désert.",
+ "9": "Aussi, la décision à peine connue, les députés texiens et floridiens arrivèrent à Baltimore par le plus court; à partir de ce moment, le président Barbicane et les membres influents du Gun-Club furent assiégés jour et nuit de réclamations formidables. Si sept villes de la Grèce se disputèrent l'honneur d'avoir vu naître Homère, deux États tout entiers menaçaient d'en venir aux mains à propos d'un canon.",
+ "10": "Mais, en réalité, le « Pacific rail-road » se divise en deux parties distinctes : « Central Pacific » entre San Francisco et Ogden, et « Union Pacific » entre Ogden et Omaha."
+}
