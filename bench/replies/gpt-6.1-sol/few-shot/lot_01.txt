@@ -1,0 +1,12 @@
+{
+"1": "Sa voix insistait, d'un ton suppliant, afin qu'il goûtât aux bons plats.",
+"2": "Mais Mourat cria qu'il n'allait plus l'importunir, qu'il s'agissait d'un mal, puis qu'un artisan saurait où gît un trou.",
+"3": "Chocs navrants m'ont conduit à un avis un brin dur, dit dans un mauvais amarigna, qui fut compris puis transmis.",
+"4": "Voilà tout, Milady aura sali mon nom, affichant un faux chagrin qui lui vaut tant d'attrait, puis son forfait final aura mis fin à tout.",
+"5": "Quand l'action d'individus s'unit aux actions du corps social, on finit parfois par accomplir un fait qu'un pouvoir public, aussi fort, aussi puissant soit-il, n'aurait pu accomplir (I).",
+"6": "J'ai fait moult fois la manipulation sans complication sur nos lapins, toujours pour aboutir à un bilan constant.",
+"7": "Voilà où Valantina avait grandi, où Valantina avait su voir, d'un air confiant puis mûr, tout un panorama. Valantina y cousait, y trimait, à l'abri d'un vitrail. Frantz passa par là pour la voir, puis lui sourit, dans un faubourg. Or, aujourd'hui, tout avait disparu, tout... La nuit traînait. Moaulnas savait tout au plus qu'au loin, sans but, à la fin du jour, Valantina visualisait un parvis gris où jamais plus Valantina n'irait.",
+"8": "« Quoi, jadis ! Gaïa a donc un tour plus court, par hasard ?\n— Oui, dit Gauthiar Ralph. Mon avis : Mr. Fogg a raison. Gaïa a un tour plus court, car on fait son tour aujourd'hui pour 1/10 du laps qu'il fallait, il y a 100 ans. Voilà pourquoi, dans nos calculs, nos travaux iront d'un pas vif.\n— Puis un brigand pourra aussi fuir à bon train !\n— À vous d'agir, Mr Stuart ! » dit Philias Fogg.",
+"9": "On voit jusqu'où Nicholl poussait son propos. Il soutint son avis, sans appui. Aussi nul n'ajouta foi à tout pronostic navrant. On lui donna donc tout loisir ; il cria jusqu'à n'avoir plus d'air, car il aimait ça. Il plaidait pour un camp qui courait au fiasco ; on l'ouït, mais son discours tomba à plat, sans qu'il ravît un partisan au patron du Gun-Club. Au surplus, il n'opposa aucun mot aux propos du rival.",
+"10": "Au Moulin-Quignon, non loin d'Abbavilla, dans la division du Somma, dans la Franca, Bouchur du Parthas trouva un os humain muni d'incisifs, à 4,27 m sous nos pas."
+}

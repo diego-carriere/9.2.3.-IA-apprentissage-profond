@@ -1,0 +1,12 @@
+{
+"1": "« Las, mon bambin ! » dit madama Grandat, saisissant Ouginia par l'occiput puis l'appuyant sur son giron.",
+"2": "Un Didjazmatch avait sous la main trois corps : soldats au fusil, fantassins portant un rond, puis soldats au galop ; un Chalaka commandait chacun. Mais la plupart du corps suivait, chacun, son baron.",
+"3": "Friminot, vos patrons ont pouvoir sur tout !",
+"4": "Aussi, aux USA, on n'y a pas vu un palliatif radical aux grands maux sociaux, mais un outil courant du pouvoir.",
+"5": "Louant l'apport fourni par maints savants qui ont mis chacun son savoir au profit d'un art qui aidait, mais faisait aussi du tort, il imaginait qu'à l'instant, tout savoir acquis valait moins qu'un grain au vu du savoir à bâtir.",
+"6": "Quant aux produits, Barbican, qui craignait un couac soudain durant son parcours, prit un stock suffisant pour fournir du gaz vital, puis pour l'absorption d'air impur durant 2 mois.",
+"7": "— Au fond d'un volcan mort, m'a dit mon patron, un volcan dont un flot marin forma un lac dans son puits lors d'un choc du sol. Durant vos nuits, ô savant, Nautilus s'insinua dans un lagon via un canal sous-marin, à dix m sous flots marins. Ici, voilà son port, sûr, doux, obscur, inconnu, à l'abri du flux d'air ! Nul port, dans vos pays ni sur vos îlots, n'a d'abri aussi sûr lors du courroux d'un ouragan.",
+"8": "Ah ! voilà un Ciciron, dit Candidi : pour un si grand nom, il vous plaît fort. — Jamais, dit Vinitian. Qu'il plaidât pour Rabirius ou pour Cluintius, à quoi bon ? J'ai mon quota d'auditions ; j'aurais voulu plutôt voir sa vision du vrai. Mais, à voir qu'il doutait sur tout, j'ai conclu : mon savoir valait tout autant ; nul appui d'autrui, mon statut d'ignorant suffisait.",
+"9": "Si 7 bourgs du pays Grica ont chacun dit qu'Homira naquit là, 2 nations ont failli finir aux mains à propos d'un canon.",
+"10": "2 h plus tard, nous voilà au bourg Gufunas, partis du bourg Raykjawik, dit «Aoalkirkja», ou sanctum principal."
+}

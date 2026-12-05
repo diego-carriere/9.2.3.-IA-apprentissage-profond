@@ -1,0 +1,12 @@
+{
+"1": "Puis mon trac tomba ; un vif goût d'inconnu m'attira dans un roman mural.",
+"2": "Animaux, humains, tous ont l'air ravis d'un accord, au sortir d'un raid commun.",
+"3": "Mais, au pays d'Athiopia, tout calcul manquait d'aplomb lorsqu'un corps passait 10 000 soldats.",
+"4": "« À 8 h 30, il faudra comparoir au tribunal du magistrat Obadiah. »",
+"5": "Cunagonda ignorait son air laid ; nul n'avait dit mot. D'un ton dur, Cunagonda invoqua son mot, si fort qu'il s'inclina.",
+"6": "Ici, j'indiquai puis formulai la base du calcul comparatif ; un ajout plus fourni suivra, au fil du manuscrit, lors d'un cas distinct.",
+"7": "Mais, d'un pas vif, sans un mot, la voilà qui bifurqua dans un layon. Un flot d'individus courait, folâtrait dans tout parc, chacun allant à son goût, mû par son instinct. Un gars s'accusa d'avoir agi sans tact, lourd, brutal, sot. Il allait au hasard, sûr qu'il n'allait plus voir l'apparition du parc, quand soudain il la vit qui arrivait droit à lui, à un pas, par un fin layon. À 2 mains, sans gants, la voilà qui ouvrait son grand habit. La voilà qui portait 2 mocassins noirs, fort bas. Son articulation du bas ployait parfois, au point d'un choc fatal.",
+"8": "« Voilà, dit William Hitch, voilà pourquoi, au Congris, on nous jalousa ! pourquoi l'Union foula l'Utah ! pourquoi Brigham Young, gourou du clan, subit la prison sans nul droit ! Subirons-nous la loi du plus fort ? Jamais ! Bannis du Varmont, bannis d'Illinois, bannis d'Ohio, bannis du Missouri, bannis d'Utah, nous irons au loin, jusqu'à un sol à part où bâtir un camp... Puis toi, mon loyal, dit-il, fixant son vis-à-vis d'un air furibond, iras-tu bâtir ton abri sous nos fanions ?\n— Non », dit Passapartout d'un ton hardi, puis il partit à son tour, laissant William Hitch à son discours dans un coin.",
+"9": "Aussi, sitôt l'avis public, un clan issu du Taxas puis du Florida arriva à Baltimora par un raccourci ; alors, Barbicani, patron du Gun-Club, puis tout son noyau dur, ont subi jour puis nuit un flot d'objurgations sans fin. Si 7 polis d'Hallas ont voulu voir surgir Homira, 2 États ont failli partir au pugilat à propos d'un canon.",
+"10": "Or, au fond, la « Pacific rail-road » a 2 tronçons : « Cantral Pacific », San Francisco–Ogdan, puis « Union Pacific », Ogdan–Omaha."
+}

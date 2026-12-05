@@ -1,0 +1,12 @@
+{
+"1": "Ma foi, non, dit-il, j'irai pas ; vos amis ont autant d'atouts.",
+"2": "Oui, nous arrivions au 20 mars, jour pour jour.",
+"3": "Aussi, à mon tour, j'aurai l'accord quant à nos rapports communs.",
+"4": "Mon patron a tout d'un saint !",
+"5": "On n'y put bâtir qu'un pouvoir moral.",
+"6": "Donc, la manipulation sur 2 animaux d'un taxon commun n'aboutit pas toujours à la situation sans variation.",
+"7": "La voilà qui fuit sous un arc ; Charlas la suit ; à son apparition, Augania fila au bas du colimaçon, puis poussa un battant ; puis, sans trop savoir où son pas la conduisait, Augania surgit là où vit Nanon, dans un coin obscur du couloir ; là, Charlas la rattrapa, lui prit la main, l'attira à lui, la saisit par son flanc, puis l'y blottit tout doux. Augania capitula ; chacun, alors, offrit puis prit un bisou pur, doux, mais aussi total.",
+"8": "— Ton logis nourrit la suspicion, Trivilla, dit-il ; la situation vous surprit ?\n— Oui, Majasta, j'ignorais tout. Quoi qu'il advînt, ton logis pourrait nourrir du soupçon partout ; mais la part qu'habita M. d’Artagnan a bon air. Car, à son avis, il n'y a pas un vassal plus loyal à Sa Majasta, ni un partisan plus convaincu du cardinal.\n— Or, d’Artagnan n'a-t-il pas un jour fait du mal à Jussac lors d'un pugilat, non loin du logis Carmas-Dachaussas ? dit-il, fixant un cardinal qui rougit du courroux.\n— Puis, au matin suivant, Barnajoux. Oui, Majasta, oui, voilà tout, Sa Majasta sait tout.\n— Allons, faisons un choix, dit-il.\n— Ça vaut pour Sa Majasta, plus pour lui, moins pour moi, dit-il. À mon avis, il faut punir.\n— Quant à moi, non, dit Trivilla. Mais Sa Majasta a un tribunal ; chacun dira son mot.\n— Voilà, dit-il, tout ira au tribunal : à lui d'agir, il dira son mot.",
+"9": "Un fin lacis joignait 2 hauts fûts colossaux ; un oisillon captif s'y agitait, poussant un cri plaintif. Qui avait ourdi un lacis ? Pas un humain, mais un animal du cru, au poison fatal, gros du gabarit d'un abricot, aux huit bras longs. L'animal laid, alors qu'il allait bondir sur son butin, dut soudain fuir, puis grimpa sur un haut bras du fût, car un rival imposant arrivait pour l'assaillir à son tour.",
+"10": "Cours franchi, un char fonça au grand trot dans un lacis tortu, du faubourg Saint-Marcau à la Citi, où tout sinuait, bifurquait à la façon d'un nid fourmillant."
+}

@@ -1,0 +1,12 @@
+{
+"1": "La voilà qui insistait, d'un air suppliant, pour qu'il prît nos bons plats.",
+"2": "Mais Mourat cria qu'il n'irait pas plus loin, qu'il s'agissait d'un gâchis, puis qu'un lot d'artisans saurait où gît un trou.",
+"3": "Noirs instants m'ont conduit à un mot un brin dur, qui, dit dans un amarigna fort mauvais, fut compris puis dit par chacun.",
+"4": "Voilà tout : Milady aura soumis un rapport m'accusant, sous un faux chagrin qui lui vaut un air charmant, puis son forfait final aura tout mis à bas.",
+"5": "Quand l'action d'un individu s'unit aux pouvoirs sociaux, on aboutit parfois à accomplir un fait qu'un pouvoir administratif, aussi uni, aussi puissant soit-il, n'aurait pu accomplir (I).",
+"6": "J'ai agi sur nos lapins à maints instants, toujours pour un bilan constant.",
+"7": "Voilà où Valantina avait grandi, là où sa vision s'ouvrit au grand jour. Là, Valantina avait cousu dans son logis. Puis Frantz avait fait un tour dans son faubourg, pour la voir, lui offrir un salut. Mais aujourd'hui, tout avait disparu, tout... L'affliction du soir durait, mais Maaulnas savait tout au plus qu'au loin, durant la part du jour qui suit midi, Valantina gardait la vision d'un parvis noir où jamais plus son pas n'irait.",
+"8": "« Quoi, jadis ! L'horizon a-t-il donc fondu, par hasard ?\n— Oui, dit Gauthiar Ralph. Mon avis suit Mr. Fogg. L'horizon a fondu, puisqu'un parcours qui durait 10 ans il y a 100 ans s'accomplit sur 1 an. Voilà pourquoi, dans nos travaux, tout ira bon train.\n— Un bandit pourra aussi fuir sans mal !\n— À vous d'agir, Mr. Stuart ! » dit Philaas Fogg.",
+"9": "On voit Nicholl grossir tout. Son avis n'avait aucun appui. Aussi nul n'accorda foi aux pronostics mauvais. On l'a donc vu, criant à son goût, jusqu'à n'avoir plus d'air, car il y trouvait son profit. Il plaidait pour un camp sans salut ; il parlait, mais nul n'y croyait, sans ravir un partisan au grand patron du Gun-Club. Au surplus, son rival n'obtint aucun mot du patron.",
+"10": "Bouchir di Pirthis, à Moulin-Quignon, non loin d'Abbivilli, dans la Somma, sur sol français, mit au jour un os humain participant à la mastication, à 4,27 m sous l'horizon du sol."
+}

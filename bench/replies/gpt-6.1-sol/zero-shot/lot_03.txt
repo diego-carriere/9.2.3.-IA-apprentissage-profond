@@ -1,0 +1,12 @@
+{
+"1": "Au matin, un grand rond purpurin grandissait dans l'azur pâli, là-bas, à Sainta-Catharina.",
+"2": "Grimpons ! fit mon tonton, d'un ton vif.",
+"3": "Un instant durant, j'ai vu fuir au loin tout poids du sol, puis j'ai connu la paix, saisi d'admiration, sous un doux halo du vrai qui jamais n'aura fin.",
+"4": "Va pour un joli bardot, dit Porthos ; à bon droit, car j'ai vu maint grand hidalgo castillan dont tout son clan allait sur bardots.",
+"5": "La prison marqua Galilio d'un choc si fort qu'il fut au bord d'abolir son fonds...",
+"6": "Puis Hivilius, savant du cosmos à Dantzig, rabaissa son plafond à 2 600 ; mais Riccioli, son pair, fixa 7 000.",
+"7": "Quand il montrait du bon vouloir, il aurait vu son adoration dans un salut profond. Alors, il s'assouplissait, lui parlait à la façon d'un papa, lui disait qu'à son goût, son imagination allait trop loin. Diou, disait-il, n'aimait pas qu'on l'honorât ainsi, sur un coup d'impulsion. Son minois s'illuminait alors, joli, tout frais, rosissant. Puis, son choix fut d'agir sans faux pas. Puis, dans un coin obscur, sa foi la plaquait au sol ; son corps glissait, quasi assis à ras du sol, murmurant un flot brûlant ; puis, quand tout mot mourait, son oraison suivait son cours, dans un vif sursaut du corps, dans un cri pour un doux frôlis divin qui frôlait son front sans jamais y choir.",
+"8": "« Vois-tu un bac ? dit Michal Strogoff, scrutant tout autour par un tic machinal, prompt.\n—Au jour naissant, mon ami, dit Nadia. Un brouillard fort, là-bas, on n'y voit aucun flot.\n—Mais ça rugit ? dit Michal Strogoff. »",
+"9": "Un grand appui du savoir issu du voir : la suspicion, qui garantit à la raison un champ d'action sans carcan, d'où naît un savoir, grand atout pour tout savant du corps humain, tout soignant. N'accordons aux constats, aux avis qu'un poids si un fait fournit son appui. Un oui trop fort contraint la raison dans son calcul à lui ; son champ d'action faiblit, l'impulsion lui fait faux bond, sauf pour qui sait s'affranchir d'un avis, sachant l'illusion qu'il nourrit.",
+"10": "La mission prit fin à souhait, puis, dans son pli initial, Amirica transmit à Uuropa un propos fort bon, si mal compris : « Louons Diou dans l'azur, paix aux humains au bon fond sur nos sols. »"
+}

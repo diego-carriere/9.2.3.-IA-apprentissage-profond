@@ -1,0 +1,12 @@
+{
+"1": "Ah, mon poussin ! dit Grandat, puis prit Augunia, la blottissant dans son giron.",
+"2": "L'armada d'un Dadjazmatch inclut moult corps : soldats au fusil, soldats portant un pavois, puis dragons, chacun sous un Chalaka ; la plupart du bataillon suit son baron.",
+"3": "Friminot, vos patrons ont tout pouvoir !",
+"4": "Aussi, aux Utas-Unis, on n'a pas vu là un palliatif radical aux grands maux du corps social, mais un outil courant du pouvoir.",
+"5": "Saluant l'apport d'un tas d'individus connus qui ont agi dans un art qui sauvait, mais tuait aussi, il croyait qu'aujourd'hui, tout savoir acquis n'avait pas grand poids vis-à-vis du savoir qui manquait.",
+"6": "Quant à KClO₃ ainsi qu'à KOH, Barbicana, craignant un souci soudain durant son parcours, prit un stock suffisant pour fournir O₂ puis saisir CO₂ durant 2 mois.",
+"7": "— Au noyau d'un volcan mort, m'a dit mon commandant, un volcan dont un flot salin gagna tout son bassin lors d'un choc du sol. Alors qu'un profond oubli vous gagnait, savant, Nautilus a franchi un canal du volcan à dix m sous un miroir marin. Voilà son port, un port sûr, parfait, obscur, à l'abri sous tous azimuts ! Nul port, parmi vos pays ou vos îlots, n'a d'abri aussi sûr lors d'un ouragan !",
+"8": "Oh ! voici un Cicaron, dit Candidu : pour un si grand savant, à mon avis, son discours doit vous ravir à tout instant. — Moi, jamais, dit Vanitian : Cicaron, non ! Pourquoi plaida-t-il pour Rabirius ou pour Cluintius ? J'ai un tas d'accusations sur mon banc ; j'aurais plutôt voulu son travail sur la foi ou la raison ; mais, voyant un savant qui niait tout, j'ai conclu : mon savoir valait son savoir ; on finit ignorant sans appui d'autrui.",
+"9": "Si 7 bourgs du pays Graca ont tous dit avoir vu surgir Homara, 2 nations ont failli finir aux mains autour d'un canon.",
+"10": "2 h plus tard, Raykjawik au loin, nous arrivions au bourg qu'on nommait Gufunas, dit «Aoalkirkja» ou «grand logis du divin»."
+}

@@ -1,0 +1,12 @@
+{
+"1": "Oui, voilà vos propos, non ?",
+"2": "Ainsi, quand un officiant baptisait un bambin, il lui nouait au cou un cordon aux trois tons du trio divin.",
+"3": "« 1, mon ami ! » dit un Mormon, bras hauts ; 1 suffit !",
+"4": "Si un discours paraît fort long à parcourir d'un coup, on pourra y voir 6 parts.",
+"5": "Au pic du mont Stona's-Hill, un fil courait sur maints mâts durant 3,2 km, puis aboutissait à un puissant bloc Bunzan via un dispositif à contacts.",
+"6": "Bon ! nos journaux pro-Florida font chorus : vous voilà fort hardis, vantant un bras marin à Galviston, au nord du 29° N.",
+"7": "J'admirais tout ça sans bruit. Aucun mot n'affluait pour mon choc. J'imaginais voir, sur Uranus ou Naptuna, maint fait dont mon savoir d'humain n'avait pas notion. À tout frisson inconnu, il fallait un mot original, mais mon imagination n'avait aucun mot. J'y fixais mon iris, j'y cogitais, j'admirais, saisi d'un fort frisson.",
+"8": "D'aucuns font fi d'un savoir distinct du moi puis du corps. Il faut alors un soin assidu pour mon propos n° 2, puis voir qu'un avis — nos circuits gris, joints au moi, ont un poids dans nos cogitations — n'a aucun appui positif ; il naît du fait qu'ils n'ont jamais connu un soi sans corps, puis qu'à maint instant, son corps a nui à son action. À l'instar d'un individu qui, tout bambin, aurait 2 poids aux talons, croirait qu'un poids formait son corps, qu'il lui faut pour son pas.",
+"9": "On lit 10 ou 12 dispositions, d'un ton voisin, mot à mot dans Dautaronoma, Axoda puis Lavitiqua.",
+"10": "« Au plus tôt, au Louvra, dit-il, au Louvra aussitôt, puis allons voir un roi avant qu'un cardinal l'ait mis au courant ; nous lui dirons tout, à propos du fait du jour d'avant, puis ils iront flanc à flanc. »"
+}

@@ -1,0 +1,12 @@
+{
+"1": "Grandat subit un choc à voir son doux amour pâlir, sa chair jadis d'or.",
+"2": "Montants du fanal puis du timon sont dans un flanc, au ras du bord.",
+"3": "Or tout fait non proscrit vaut autorisation.",
+"4": "Aussitôt Candidu conduisit Pangloss dans l'abri d'un croyant, lui donna un quignon ; puis, quand Pangloss fut ragaillardi : « Alors ! » dit-il, « Cunagonda ? »",
+"5": "À mon avis, l'art du soin n'a pas son point final à l'hôpital, loin du discours courant ; il y naît.",
+"6": "Barbicani, crayon à la main, griffonnait calculs, plans, croquis sur un bloc, alors qu'un fusil hors d'action gisait au sol.",
+"7": "À mon avis, la notion avait 2 pans. D'abord, il montrait un souci du divin vis-à-vis d'un art tout frais : l'art du plomb. Puis, il disait un choc, puis l'admiration du divin vis-à-vis d'un art brillant conçu par Gutunburg. Discours oral, manuscrit, voix du divin : tout s'alarmait du mot sorti du plomb ; on aurait dit un piaf qui voit Lagion, qui part au vol dans un grand fracas. Cri d'un voyant qui put ouïr mugir un flot d'humains sans joug, puis vit la raison sapant la foi, l'avis public balayant tout canon, puis tout pays bousculant Roma. Avis du savant qui voit la raison du public fuir du pouvoir pontifical, sous l'art du plomb. Frisson du soldat qui voit un tronc d'airain, puis dit : « La tour va choir. » Tout annonçait qu'un pouvoir allait avoir raison d'un rival. Ainsi : l'art du plomb abattra Roma.",
+"8": "Actions du parti au tribunal : un total bas aux Atats-Unis, fait normal. Un cas au tribunal, motif ou pas, a un lourd coût : jours, travail, gros frais. Un journal sait salir un haut commis, mais sans motif sûr, nul n'agit au tribunal sur lui. Pour agir au tribunal sur un commis public, il faut donc un motif sûr ; or nos commis publics sont moins prompts à fournir un motif, vu qu'un cas pourrait surgir au tribunal.",
+"9": "Maina puis la Gaorgia, aux 2 bouts d'un grand pays, ont donc, par pur instinct, plus d'atouts pour bâtir un bloc commun qu'un duo voisin, Normandia puis Bratagna, dont un ru fait la division.",
+"10": "« Voilà un show, dit Alcidi Jolivat à Harry Blount, mais, loin du canon, nos Huns font ça avant l'action ! »"
+}

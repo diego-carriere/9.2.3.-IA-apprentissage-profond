@@ -1,0 +1,12 @@
+{
+"1": "Ma foi, non, dit-il, pas moi ; vos amis ont autant d'attrait qu'autrui.",
+"2": "Oui, nous voilà au 20 mars, jour pour jour.",
+"3": "Aussi, à mon tour, mon souhait : un accord pour nos rapports communs.",
+"4": "Mon patron, plus droit qu'aucun ici-bas !",
+"5": "On n'y put jamais bâtir qu'un pouvoir moral.",
+"6": "On aurait donc fort tort si l'on croyait qu'un travail sur 2 animaux d'un taxon commun suffit à garantir un dispositif sans variation.",
+"7": "Augania fila sous l'arc ; Charlas la suivit. Augania gagna un coin au bas du colimaçon, puis ouvrit un battant. Puis, sans savoir où courir, Augania aboutit non loin du logis où Nanon vivait, au point obscur du corridor ; là, Charlas lui prit la main, l'attira à lui, la saisit au flanc, puis la tint tout doux. Augania abandonna tout combat ; alors surgit un flot : doux bisous, purs, doux, mais profonds.",
+"8": "— La maison suscitait un soupçon, Truvilla, dit un roi ; pas au courant ?\n— Oui, mon roi, j'ignorais tout. Or, un soupçon pourrait courir partout ; mais aucun soupçon n'a cours dans la part du logis où vit d'Artagnan ; car, mon roi, à voir son propos, nul n'a plus d'amour pour Sa Majasta, ni plus d'admiration pour M. cardinal.\n— D'Artagnan n'a-t-il pas battu Jussac un jour, lors d'un conflit, non loin du logis Carmas-Dachaussas ? dit un roi, fixant cardinal, qui rougit, furibond.\n— Puis, au matin suivant : Barnajoux. Oui, mon roi, oui, tout à fait ; bravo, mon roi, pour tant d'à-propos.\n— Allons, qu'allons-nous donc choisir ? dit un roi.\n— À vous, mon roi, plus qu'à moi, dit cardinal. J'y vois un forfait.\n— Moi, non, dit Truvilla. Mais Sa Majasta a un tribunal, qui dira oui ou non.\n— Voilà, dit un roi, portons l'accusation aux magistrats ; ils diront oui ou non.",
+"9": "Un lacis à maillons joints liait 2 magnolias colossaux ; là, un oisillon, un fil bloquant son vol, luttait, poussant un cri plaintif. L'artisan du lacis n'avait pas l'air humain : il s'agissait d'un animal du pays, au poison puissant, gros du format d'un marron, aux longs bras. L'animal, lors du bond sur son butin, avait dû fuir, puis choisir un abri sur un haut bras du magnolia, car un rival puissant allait l'assaillir à son tour.",
+"10": "Grand cours franchi, un chariot fila au grand trot dans un lacis urbain du faubourg Saint-Marcau puis du district Cita, un fouillis aux grands zigzags, à la façon d'un nid à fourmis."
+}

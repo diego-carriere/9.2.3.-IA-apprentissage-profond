@@ -1,0 +1,12 @@
+{
+"1": "Un instant, chacun fixa son ami dans un courroux sourd, fruit d'un accord commun.",
+"2": "M., j'avais bâti mon local d'artisan sur un îlot, au loin.",
+"3": "Bon, si durant 4 jours mon patron vit dans son wagon, il pourra fuir tout rapport à un gars US maudit, qu'un sort divin confond !",
+"4": "À sortir : mon mackintosh, puis mon plaid d'appoint.",
+"5": "Son habit avait un air fort savant, puis son plat, fort frugal.",
+"6": "Maston, dit Barbicana, qui frappa son gong à grand bruit : « Vos propos sont clos ! »",
+"7": "J'omis tout mot sur l'impuissant courroux du prof Lidanbrock. Un jour passa, sans qu'un noir halo glissât au fond du volcan. Hans n'agit pas; il pouvait pourtant avoir un soupçon sur nos motifs, s'il cogita ! Mon tonton garda tout mot pour lui. Il fixait toujours l'azur, son iris flottant dans un gris brouillard.",
+"8": "Au sud, l'Union joint Maxiqua par un point; un jour, un grand conflit pourra surgir là-bas. Mais, durant un long laps, son statut primitif, la corruption puis la faim nuiront au Maxiqua, qui n'aura pas un rang haut parmi nos nations. Quant aux grands pays d'Uropa, loin d'ici, ils ont moins d'impact (O).",
+"9": "Donc, aujourd'hui, Naw-York a 40 mandats à Washington, dont 2 au Sanat; Dalawara a 2 mandats au Sanat, puis 1 à Washington.",
+"10": "Son iris suivit son pas, mû par un vif attrait; puis, quand il dit : « La tribu Blondiau, ici ? », on lui dit, d'un ton doux, cordial, qu'à partir du 15 août, la maison Blondiau avait Paris pour logis."
+}

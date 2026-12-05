@@ -1,0 +1,12 @@
+{
+"1": "Jour naissant, un grand rond cramoisi gagnait du champ dans un azur pâli, au flanc du bourg Sainta-Catharina.",
+"2": "Grimpons ! fit mon tonton, haussant tout son corps.",
+"3": "Au bout d'un instant, j'ai vu fuir au loin tout poids du sol, puis j'ai connu la paix, saisi d'admiration, au contact du halo doux d'un savoir sans fin.",
+"4": "Va pour un joli bardot, dit Porthos; j'ai vu maint grand baron d'Aspagna dont chacun avait son bardot.",
+"5": "La prison frappa Galilaa si fort qu'il faillit rôtir tout son stock...",
+"6": "Puis Havilius, un savant du cosmos à Dantzig, rabaissa tout pic à 2 600; mais son pair Riccioli porta tout pic à 7 000.",
+"7": "Quand il avait un mot doux pour lui, un salut aurait jailli, front au sol. Alors, il adoptait un ton doux, lui parlait du ton d'un papa, lui disait : « Ton imagination va trop loin. » Diou, disait-il, n'aimait pas qu'on l'adorât ainsi, par impulsion, sur un coup du sort. Son ris lui donnait un air doux, un air rougi, un air tout frais. Puis un mot jaillissait : « J'agirai sans tort. » Puis, dans un coin noir, sa foi la plaquait au sol; son corps n'allait plus droit, glissait, quasi assis au sol, balbutiant un flot brûlant; quand sa voix tombait, son oraison allait plus loin, dans un sursaut total, tout son corps vibrant, un cri pour un bisou divin qui passait sur son front, sans y choir.",
+"8": "« Un bac ? fit Michal Strogoff, scrutant à bâbord puis à tribord, par pur instinct.\n—Au jour naissant, frangin, dit Nadia. Un brouillard lourd s'abat sur un flot, tout y disparaît.\n—Mais un flot mugit ? » fit Michal Strogoff.",
+"9": "Un grand fond du savoir : un soupçon actif, qui garantit à la raison son allant, son pouvoir d'agir. Ainsi naît un tas d'atouts fort importants pour tout savant du vivant, du corps humain ou du soin. Nos constats, nos avis n'ont droit à la foi qu'à la fin d'un bilan fait par l'action. Si l'on croit trop, la raison subit un joug, puis s'appauvrit sous son calcul; son pouvoir d'agir faiblit, sa passion aussi. Or, tout individu qui sait fuir un faux savoir sans bilan, pur abus du savoir, jouit d'un pouvoir d'agir, d'un mordant.",
+"10": "La mission aboutit à bon port, puis, par son avis initial, la nation d'Amariqua, pays naissant, lançait à Uropa un propos fort clair, fort mal compris : « Louons Diou là-haut, paix aux humains qui ont bon vouloir, ici-bas. »"
+}

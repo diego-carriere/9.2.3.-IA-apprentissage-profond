@@ -1,0 +1,12 @@
+{
+"1": "Grandat subit un choc : un blanc soudain gagnait sa carnation, jadis d'un ton safran.",
+"2": "Ainsi, caissons du fanal puis abri du marin ont disparu dans un flanc, jusqu'au ras du bord.",
+"3": "Or tout fait non proscrit vaut autorisation.",
+"4": "À l'instant, Candido conduisit son ami dans un hangar où vivait un gars qui baptisait 2 fois; là, il lui donna du pain. Pangloss ragaillardi, Candido lui dit : «Alors! Cunigonda?»",
+"5": "À mon avis, l'art du soin n'a pas son but à l'hôpital, nonobstant l'avis courant; or, il y naît.",
+"6": "Barbicanu, crayon à la main, traçait calculs puis croquis savants sur un bloc, tandis qu'un fusil sans munition gisait au sol.",
+"7": "À nos avis, un point avait 2 pans. D'abord, avis du pouvoir divin. Tout pouvoir divin frissonna au contact d'un outil original : Gutunborg. Oral, manuscrit, mot dit, mot à la main : tout frissonna au contact du mot produit par l'outil. Un choc à l'instar d'un piaf saisi d'un frisson quand il voit Ligion couvrir l'azur d'un vol infini. Cri d'un voyant : il voit à l'horizon un flot humain jaillir hors du joug. Il voit la raison brisant la foi, l'opinion ravir son rang à la foi, un flot humain qui combat Roma. Avis d'un savant qui voit la raison d'un humain sortir hors du joug divin. Frisson du soldat qui voit l'outil d'airain puis dit : «La tour va choir.» Tout annonçait la fin d'un pouvoir, au profit d'un rival. Conclusion : l'outil à mots abattra tout pouvoir divin.",
+"8": "Aux USA, il n'y a pas un grand flot d'actions visant un parti ou un pouvoir; la raison m'apparaît sans mal. Tout cas au tribunal a un coût lourd, tout motif confondu, puis un gros travail. Un journal imputa sans mal un tort à un haut magistrat, mais nul n'agit sans motif lourd pour saisir un tribunal. Pour agir au tribunal quant à un magistrat public, il faut un motif clair; or un magistrat public n'a nul motif à fournir s'il craint l'action.",
+"9": "Maini puis Gaorgia, aux 2 bouts d'un grand pays, ont donc plus d'atouts pour bâtir un bloc commun qu'un duo tout voisin, Normandia-Britagna, à un bras marin l'un d'autrui.",
+"10": "«Voilà un bal, dit Alcidi Jolivat à Harry Blount, mais, hors du commun, nos clans brutaux font voir un bal avant l'action!»"
+}

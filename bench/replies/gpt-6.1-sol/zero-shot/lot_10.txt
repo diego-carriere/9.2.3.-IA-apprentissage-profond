@@ -1,0 +1,12 @@
+{
+"1": "Voilà donc vos propos, non ?",
+"2": "Voilà : lorsqu'un officiant baptisait un bambin, il lui nouait au cou un cordon à trois tons, qui figurait la Trinita.",
+"3": "« 1, mon ami ! cria Mormon, bras brandis là-haut, 1, ça suffit ! »",
+"4": "Si l'allocution paraît d'un format trop grand pour un parcours d'un trait, on pourra y voir six parts.",
+"5": "Au haut du mont Stona's-Hill, un fil courait sur maints mâts sur 3 km, puis aboutissait via un contact à un puissant accu Bunzan.",
+"6": "Bon ! Nos journaux loyaux aux habitants d'Florida : vos propos sur Galviston au nord du 29° n'ont aucun poids !",
+"7": "Tout ça, moi, j'admirais, sans voix. Mots trop courts pour mon frisson. Moi, j'imaginais voir, dans un cosmos lointain, sur Uranus ou Naptuna, maints faits inconnus dont mon corps d'humain d'ici-bas ignorait tout. À tout frisson inconnu, il fallait un mot, mais mon imagination n'avait aucun mot. J'y voyais, cogitais, admirais, ahuri par un vif choc.",
+"8": "Si d'aucuns font fi du distinguo moi/corps, scrutons mon 2° propos. On y voit surtout : l'avis qui voit mon moi s'unir aux tissus du ciboulot pour bâtir nos notions n'a aucun fond positif, mais naît du fait qu'ils n'ont jamais connu un jour sans corps, puis du constat qu'un corps a nui à maints travaux humains. Tout ça vaut autant qu'un individu qui, du jour où il naquit, avait un poids aux talons, aurait pris ça pour un bout du corps, puis aurait cru ça vital pour sa locomotion.",
+"9": "On lit 10 ou 12 lois qui ont un air commun, mot à mot dans Dauturonoma, Axoda puis Lavitiqua.",
+"10": "« Allons, au Louvra, dit-il, au Louvra sans tard, puis voyons son roi avant qu'un cardinal l'ait mis au courant ; nous lui dirons tout à propos du fait du jour d'avant, puis tout ira d'un bloc. »"
+}

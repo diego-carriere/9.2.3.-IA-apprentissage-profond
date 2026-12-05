@@ -1,0 +1,12 @@
+{
+"1": "Tous, durant un instant, ont, sans mot, trahi un courroux sourd, issu d'un forfait commun.",
+"2": "Prof, j'avais bâti mon local sur un îlot à part, dans un bassin marin sans fin.",
+"3": "Bon, si durant 4 jours mon patron n'a pas fait un pas hors du wagon, on pourra avoir foi : aucun hasard n'unira mon patron au maudit Ricain. Maudit soit-il par un sort divin !",
+"4": "Mon mackintosh, puis mon plaid, du haut jusqu'à moi !",
+"5": "Son habit avait un air fort savant, son plat fort frugal.",
+"6": "Maston, dit Barbican, frappant sur son gong à grand fracas : « Tu n'as plus droit au mot ! »",
+"7": "Aucun mot pour l'impuissant courroux du prof Lidanbrock. Un jour passa, sans qu'un noir profil prît corps au fond du volcan. Hans n'a pas fait un pas; il pouvait pourtant savoir pourquoi nous stoppions là, s'il avait un avis ! Mon tonton n'a pas dit un mot, pas un mot pour moi. Son iris baignait dans un halo gris, flou, tandis qu'il fixait l'azur.",
+"8": "Au sud, un point unit l'Union à Maxiqua; là surgiront un jour d'importants conflits. Mais, durant un long laps, un savoir fort primitif, la corruption, la faim vont bannir Maxiqua du haut rang parmi nos nations. Quant aux pays d'Uropa, trop loin, ils n'ont pas grand poids (O).",
+"9": "Aujourd'hui, Naw-York a 40 mandats au corps du bas, mais 2 au corps du haut; Dalawara a 2 au corps du haut, mais 1 au corps du bas.",
+"10": "Un vif attrait la poussa à voir l'arrivant. Quand il lui dit : « Blondiau sont-ils ici ? », la voix, d'un ton doux, cordial, lui apprit : « Blondiau sont à Paris à partir du 15 août. »"
+}
