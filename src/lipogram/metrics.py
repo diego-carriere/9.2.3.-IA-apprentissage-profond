@@ -33,8 +33,9 @@ def load_embedder(name: str = EMBEDDER, device: str | None = None):
 
 
 def sem_sim_raw(sources: list[str], outputs: list[str], embedder) -> list[float]:
-    """Cosine similarity source <-> output (e5 expects the 'query: ' prefix for symmetric tasks)."""
-    enc = lambda xs: embedder.encode([f"query: {x}" for x in xs], normalize_embeddings=True, convert_to_tensor=True)
+    """Cosine similarity source <-> output (e5 expects the 'query: ' prefix for symmetric tasks; other models get none)."""
+    prefix = "query: " if "e5" in getattr(embedder, "lipogram_name", EMBEDDER) else ""
+    enc = lambda xs: embedder.encode([prefix + x for x in xs], normalize_embeddings=True, convert_to_tensor=True)
     return (enc(sources) * enc(outputs)).sum(-1).tolist()
 
 
