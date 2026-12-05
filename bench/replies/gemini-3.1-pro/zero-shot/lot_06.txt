@@ -1,0 +1,12 @@
+{
+"1": "Chacun fixa son vis-à-vis un instant, sans un mot, dans un sourd courroux dû à la collusion.",
+"2": "Mon savant, j'avais bâti mon local artisanal sur un îlot sans habitant, au mitan du grand flot marin.",
+"3": "Soit, si durant 4 jours mon patron n'a pas franchi l'huis du wagon, on a foi qu'un hasard n'aboutira pas à un vis-à-vis du maudit Amaricain, qu'un Tout-Puissant punira !",
+"4": "Il vous faudra sortir plus bas mon mackintosh, puis mon plaid pour partir.",
+"5": "Son habit fut d'un goût fort savant ; son plat, fort frugal.",
+"6": "Maston, dit Barbicano faisant rugir son gong dans un grand fracas, j'ai mis fin à vos discours !",
+"7": "J'ai dû bannir tout portrait du vain courroux du savant Lidanbrock. Tout un jour passa, mais aucun profil obscur n'a grandi au fond du volcan. Hans n'a pas fait un pas ; pourtant il a dû vouloir savoir pourquoi nous tardions ainsi, s'il avait un souci ! Lidanbrock n'a pas dit un mot pour moi. Son iris, toujours pointant là-haut, s'abîmait dans un brouillard gris.",
+"8": "Au sud, l'Union aboutit par un point au pays du Maxiqua ; d'où jailliront un jour, a priori, maints grands conflits. Mais, durant un long laps, un statut balbutiant pour la civilisation, la corruption du corps social, puis la privation, raviront au Maxiqua un haut rang parmi nos nations. Quant aux pouvoirs d'Auropa, un grand lointain fait qu'ils sont fort anodins (O).",
+"9": "Du fait d'un compromis, aujourd'hui, la juridiction du Naw-York a au forum national 40 tribuns, puis tout au plus 2 pairs ; la juridiction du Dalawara, 2 pairs, puis tout au plus 1 tribun.",
+"10": "Son vis-à-vis scrutait son apparition d'un air vigilant, puis lorsqu'il s'informa : « si Miss Blondiau sont ici », il lui apprit d'un ton doux, cordial, qu'à partir du 15 août, nos Blondiau sont à Paris."
+}

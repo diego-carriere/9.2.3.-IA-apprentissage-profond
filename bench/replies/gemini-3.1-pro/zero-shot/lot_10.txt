@@ -1,0 +1,12 @@
+{
+"1": "Voilà tout à fait vos propos, pas vrai ?",
+"2": "La tradition naît du fait qu'un officiant, baptisant un bambin, munit son cou d'un cordon à 3 coloris, par allusion à la Trinita.",
+"3": "« 1, mon ami ! riposta un Mormon, bras brandis à l'azur, 1, puis ça suffisait ! »",
+"4": "Si mon discours paraît trop long pour tout parcourir d'un trait, on pourra y voir 6 divisions.",
+"5": "Aboutissant au point culminant du Stona's-Hill, un fil, courant sur maints mâts durant 3,2 km, ralliait un puissant dispositif Bunzan, transitant par un contact coupant son courant.",
+"6": "Bon ! rabâchait tout journal acquis aux Floridians, vous voilà fort plaisants quant au lagon Galvaston, sis au nord du 29°.",
+"7": "Tout un flot d'attraits m'apparaissait ; j'y assistais sans un mot. Tout mot manquait pour offrir un portrait du frisson qui m'habitait. J'imaginais voir, sur un corps astral lointain, Uranus ou Naptuna, maint fait inouï dont ma condition « d'ici-bas » n'avait nul soupçon. À tout frisson inconnu il fallait maint mot original, mais mon imagination n'y suffisait pas. J'avisais, j'analysais, j'admirais, pris d'un ahurissant choc, mi-ravi, mi-craintif.",
+"8": "Or, s'il y a un quidam niant avoir un savoir distinct touchant la raison puis son corps, il n'y a pour moi qu'à lui fournir un avis : approfondir d'un grand soin tout point inclus dans ma Maditation n° 2, puis saisir qu'un avis suivant quoi tout tissu crânial agit conjoint à la raison pour bâtir nos cogitations n'a nul appui positif, s'appuyant tout au plus sur un pur fait : il n'a jamais connu la situation d'un individu sans corps, puis à maints instants son corps lui nuisait dans son action ; ainsi tout va à l'instar d'un individu qui, vu qu'à partir du jour natal il aurait subi maint carcan aux talons, croirait qu'un carcan fait portion du corps qu'il a, puis qu'un carcan lui soit vital pour franchir un pas.",
+"9": "Suit un lot comptant 10 ou 12 dispositions d'un acabit commun, pris mot à mot au Dautoronoma, à l'Axoda puis au Lavitiqua.",
+"10": "« Hâtons-nous, au Louvra, dit-il, au Louvra sans nul sursis, puis tâchons d'aboutir jusqu'au roi avant qu'un cardinal l'ait instruit ; nous lui dirons tout ça dans la continuation du cas du jour d'avant, puis tous 2 finiront admis d'un coup. »"
+}
