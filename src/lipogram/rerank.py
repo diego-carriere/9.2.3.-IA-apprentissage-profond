@@ -2,6 +2,7 @@
 
 import math
 
+from lipogram.metrics import degenerate_reason, fluency, len_ratio, oov_rate, sem_sim
 from lipogram.rules import is_lipogram
 
 DEFAULT_WEIGHTS = {"sem_sim": 0.5, "fluency": 0.3, "length": 0.2}
@@ -29,3 +30,16 @@ def best_of_n(candidates: list[dict], weights: dict = DEFAULT_WEIGHTS, strict: b
     pool = lipo or candidates
     pool = [c for c in pool if c["degenerate"] is None] or pool
     return max(pool, key=lambda c: composite(c, weights))
+
+
+def candidate_rows(item: dict, cands: list[dict], model, tok, embedder, floor: float | None = None) -> list[dict]:
+    """Score generate()'s candidates for best_of_n. fluency is under the generating model; floor recentres sem_sim
+    for an embedder other than the calibrated e5 (None = configs/sem_sim_calib.json)."""
+    outs = [c["text"] for c in cands]
+    sims = sem_sim([item["text"]] * len(outs), outs, embedder, floor)
+    flus = fluency(outs, model, tok, batch_size=4)  # full-vocab float32 log_softmax: 16 x 128k+ tokens won't fit next to a bf16 8B
+    return [{"id": item["id"], "kind": item.get("kind", ""), "source": item["text"], "output": c["text"],
+             "sem_sim": s, "fluency": f, "len_ratio": len_ratio(item["text"], c["text"]),
+             "oov_rate": oov_rate(c["text"], item["text"]),
+             "degenerate": degenerate_reason(item["text"], c["text"], c["truncated"])}
+            for c, s, f in zip(cands, sims, flus)]

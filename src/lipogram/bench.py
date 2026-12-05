@@ -2,6 +2,7 @@
 
 import json
 import random
+import re
 import statistics
 import sys
 import time
@@ -10,7 +11,7 @@ from pathlib import Path
 
 from lipogram.data_build import PROMPTS_DIR, MalformedAnswer, parse_json_object
 from lipogram.metrics import degenerate_reason, len_ratio, oov_rate, score_rows
-from lipogram.rules import is_lipogram
+from lipogram.rules import has_forbidden, is_lipogram, strip_forbidden
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_FILE = ROOT / "data/eval/bench100.jsonl"
@@ -47,6 +48,17 @@ def select_bench(rows: list[dict], seed: int = BENCH_SEED) -> list[dict]:
 
 def load_bench(path: Path = BENCH_FILE) -> list[dict]:
     return load_jsonl(path)
+
+
+def baseline_outputs(items: list[dict]) -> dict[str, dict[str, str]]:
+    """Reference rows scored like any model: the source itself, and the source with its forbidden chars deleted."""
+    return {"original__copie": {it["id"]: it["text"] for it in items},
+            "e-delete__suppression": {it["id"]: strip_forbidden(it["text"]) for it in items}}
+
+
+def forbidden_word_share(items: list[dict]) -> float:
+    words = [w for it in items for w in re.findall(r"[^\W\d_]+", it["text"])]
+    return sum(map(has_forbidden, words)) / len(words)
 
 
 def lots(items: list[dict]) -> list[list[dict]]:
@@ -145,37 +157,56 @@ def run_gen(items: list[dict], out_path: Path, gen_one: Callable[[int, dict], di
 
 
 def score_items(items: list[dict], outputs: dict[str, dict], sim_fn: Callable[[list[str], list[str]], list[float]],
-                flu_fn: Callable[[list[str]], list[float]]) -> list[dict]:
+                flu_fn: Callable[[list[str]], list[float]], gm_fn: Callable[[list[str]], list[float]] | None = None) -> list[dict]:
     """One row per item; a missing or blank output is a failure (is_lipogram("") is True, so it is forced to False)."""
     if unknown := set(outputs) - {it["id"] for it in items}:
         raise ValueError(f"ids not in the benchmark: {sorted(unknown)[:5]}")
     nan = float("nan")
     rows = [{"id": it["id"], "kind": it["kind"], "source": it["text"], "output": "", "lipogram": False, "sem_sim": 0.0,
-             "fluency": nan, "oov_rate": nan, "len_ratio": 0.0,
+             "fluency": nan, "oov_rate": nan, "gm_100w": nan, "len_ratio": 0.0,
              "degenerate": "empty" if it["id"] in outputs else "missing"} for it in items]
     live = [(r, outputs[r["id"]]) for r in rows if outputs.get(r["id"], {}).get("output", "").strip()]
     if live:
         texts = [o["output"] for _, o in live]
         sims, flus = sim_fn([r["source"] for r, _ in live], texts), flu_fn(texts)
-        for (r, o), sim, flu in zip(live, sims, flus):
-            r |= {"output": o["output"], "lipogram": is_lipogram(o["output"]), "sem_sim": sim, "fluency": flu,
+        gms = gm_fn(texts) if gm_fn else [nan] * len(texts)
+        for (r, o), sim, flu, gm in zip(live, sims, flus, gms):
+            r |= {"output": o["output"], "lipogram": is_lipogram(o["output"]), "sem_sim": sim, "fluency": flu, "gm_100w": gm,
                   "oov_rate": oov_rate(o["output"], r["source"]), "len_ratio": len_ratio(r["source"], o["output"]),
                   "degenerate": degenerate_reason(r["source"], o["output"], o.get("truncated", False))}
     return rows
 
 
+def bootstrap_ci(values: list[float], n: int = 1000, seed: int = 0) -> tuple[float, float]:
+    """95 % percentile bootstrap interval of the mean (nan, nan if empty)."""
+    if not values:
+        return float("nan"), float("nan")
+    rnd = random.Random(seed)
+    means = sorted(statistics.fmean(rnd.choices(values, k=len(values))) for _ in range(n))
+    return means[int(0.025 * (n - 1))], means[int(0.975 * (n - 1))]
+
+
 def aggregate(rows: list[dict], min_sem_sim: float) -> dict:
-    ok = (r["lipogram"] and r["degenerate"] is None and r["sem_sim"] >= min_sem_sim for r in rows)
-    return score_rows(rows) | {"lipogram_rate": statistics.fmean(r["lipogram"] for r in rows), "success_rate": statistics.fmean(ok)}
+    ok = [float(r["lipogram"] and r["degenerate"] is None and r["sem_sim"] >= min_sem_sim) for r in rows]
+    return score_rows(rows) | {"lipogram_rate": statistics.fmean(r["lipogram"] for r in rows), "success_rate": statistics.fmean(ok),
+                               "success_rate_ci": list(bootstrap_ci(ok)),
+                               "sem_sim_mean_ci": list(bootstrap_ci([r["sem_sim"] for r in rows]))}
 
 
-_OVERALL = ["success_rate", "lipogram_rate", "sem_sim_mean", "fluency_mean", "oov_rate_mean", "len_in_range", "degenerate_rate"]
+_OVERALL = ["success_rate", "lipogram_rate", "sem_sim_mean", "fluency_mean", "oov_rate_mean", "gm_100w_mean", "len_in_range",
+            "degenerate_rate"]
 _BY_KIND = ["lipogram_rate", "sem_sim_mean"]
 _COST = ["% vocab interdit", "s/texte", "VRAM max (Go)"]
 
 
 def _fmt(v) -> str:
     return "—" if v is None or v != v else f"{v:.3f}"
+
+
+def _cell(agg: dict, k: str) -> str:
+    """Value, with its bootstrap interval when the scores have one (older score files have none)."""
+    ci = agg.get(f"{k}_ci")
+    return _fmt(agg.get(k)) if ci is None or agg.get(k) is None else f"{agg[k]:.3f} [{ci[0]:.3f}–{ci[1]:.3f}]"
 
 
 def _table(header: list[str], rows: list[list[str]]) -> str:
@@ -186,9 +217,9 @@ def render_table(scores: dict[str, dict], metas: dict[str, dict], appendix: str 
     names = sorted(scores)
     label = lambda n: n.replace("__", " / ")  # noqa: E731
     refs = ", ".join(sorted({s["ref"] for s in scores.values()}))
-    t1 = _table(["modèle / variante", *_OVERALL], [[label(n), *(_fmt(scores[n]["overall"][k]) for k in _OVERALL)] for n in names])
+    t1 = _table(["modèle / variante", *_OVERALL], [[label(n), *(_cell(scores[n]["overall"], k) for k in _OVERALL)] for n in names])
     t2 = _table(["modèle / variante", *(f"{k} {m}" for k in KINDS for m in _BY_KIND)],
-                [[label(n), *(_fmt(scores[n]["by_kind"][k][m]) for k in KINDS for m in _BY_KIND)] for n in names])
+                [[label(n), *(_fmt(scores[n]["by_kind"][k].get(m)) for k in KINDS for m in _BY_KIND)] for n in names])
     t3 = _table(["modèle / variante", *_COST], [[label(n), _fmt(None if (f := metas[n].get("mask_forbidden_frac")) is None else 100 * f),
                                                  _fmt(metas[n].get("sec_per_text")), _fmt(metas[n].get("peak_vram_gb"))]
                                                 for n in sorted(metas)])

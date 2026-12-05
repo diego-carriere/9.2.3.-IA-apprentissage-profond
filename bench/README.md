@@ -47,11 +47,11 @@ Vérifier le coût et le modèle réellement utilisé dans `bench/replies/opus-5
    ```bash
    python3 -m venv ../.venv-bench && source ../.venv-bench/bin/activate
    # PyTorch avec CUDA : commande de https://pytorch.org/get-started/locally/ (choisir la version CUDA compatible avec `nvidia-smi`)
-   pip install -r requirements-bench.txt accelerate bitsandbytes
+   pip install -r requirements-bench.txt accelerate
    python scripts/bench.py --help      # vérifie que tout s'importe
    python -c "import torch; print(torch.cuda.is_available())"   # doit afficher True
    ```
-   `bitsandbytes` (4-bit nf4) et `accelerate` (`device_map`) ne sont pas dans `requirements-bench.txt`, qui sert aussi aux étapes chat web sans GPU.
+   `accelerate` (`device_map`) n'est pas dans `requirements-bench.txt`, qui sert aussi aux étapes chat web sans GPU. Les modèles se chargent en **bf16**, sans quantification (décision 25 : le PC GPU a 20 Go ; un 7–8 Md pèse environ 16 Go).
 2. **Hugging Face** : `hf auth login` (la commande `huggingface-cli login` n'existe plus avec `huggingface_hub` 2.x). Contrôlé le 2026-12-04 avec l'API Hugging Face : les quatre modèles existent, et **seul `meta-llama/Llama-3.1-8B-Instruct` est à accès restreint** (licence à accepter sur sa page, avec le compte qui a fait `hf auth login`, approbation manuelle possible).
 3. **Contrôle préalable**, pour chaque modèle (`mistral-7b`, `llama-3.1-8b`, `gemma-4-e4b`, `qwen-3.5-4b`) × variante (`prompt`, `masque`, `masque-beam`) :
    ```bash
@@ -61,9 +61,19 @@ Vérifier le coût et le modèle réellement utilisé dans `bench/replies/opus-5
 4. **Génération complète** (reprend où elle s'est arrêtée) : même commande sans `--limit`, pour chacun des couples. Les lancer **l'un après l'autre** sur un même GPU : `peak_vram_gb` et `sec_per_text` des fiches `.meta.json` seraient faussés en parallèle.
 5. **Résultats** : commiter `bench/outputs/<modèle>__*.jsonl` et `bench/outputs/<modèle>__*.meta.json`, puis pousser sur `main` (`git pull --rebase origin main` avant). Les scores sont calculés ensuite par le propriétaire :
    ```bash
-   python scripts/bench.py score      # charge la référence fluency croissantllm/CroissantLLMBase (1,3 Md)
+   python scripts/bench.py baselines  # lignes de référence original / e-delete (décision 25)
+   python scripts/bench.py score      # LanguageTool, puis la référence fluency croissantllm/CroissantLLMBase (1,3 Md)
    python scripts/bench.py table
    git add bench/scores bench/table.md
    ```
-   `score` n'a pas besoin de GPU (le Lexique se télécharge seul dans `data/raw/`). Si la RAM du propriétaire ne suffit pas pour CroissantLLM, un PC GPU fait cette étape.
+   `score` n'a pas besoin de GPU (le Lexique se télécharge seul dans `data/raw/`). Il demande **Java ≥ 17** pour LanguageTool (environ 260 Mo téléchargés au premier lancement), qui tourne et se ferme avant le chargement de CroissantLLM. Si la RAM du propriétaire ne suffit pas pour CroissantLLM, un PC GPU fait cette étape.
 6. **Mémoire saturée** : ne rien changer seul. Si `masque-beam` sature la VRAM d'un modèle, prévenir le propriétaire : le passage à `num_beams: 2` dans `configs/bench.yaml` doit s'appliquer aux **quatre** modèles pour rester comparable, et se note dans `docs/decisions.md`.
+
+## Ablation (après le choix de la base, décision 25)
+
+Une fois la base choisie et le fine-tuning fait, décommenter dans `configs/bench.yaml` les entrées `<base>-zs` (même `hf` que la base, `fewshot: false`) et `sft` (adaptateur, `fewshot: false`). Les six variantes `prompt`, `masque`, `masque-beam`, `masque-beam20`, `masque-best16` et `masque-beam20-best16` sont **obligatoires** sur ces trois entrées : la base (avec exemples), `<base>-zs` et `sft`. Elles sont facultatives sur les autres modèles candidats.
+
+- Effet du fine-tuning : `<base>-zs` contre `sft`, à variante égale (même prompt, sans exemples). Effet des exemples : `<base>` contre `<base>-zs`. Effet du masque : `prompt` contre `masque`. Effet du décodage : les variantes entre elles.
+- `masque-beam20` reprend le décodage de l'article Gatsby : 20 faisceaux, sans trigramme de tokens répété **dans la sortie** (`no_repeat_output`, compatible avec la décision 6). `masque-best16` choisit le meilleur de 16 candidats avec `select_embedder` (MiniLM multilingue), jamais avec e5 qui sert à noter.
+- **Mémoire saturée** sur un modèle de 7–8 Md (20 faisceaux ou 16 séquences ajoutent jusqu'à environ 4 Go de cache ; la `fluency` des candidats se calcule par lots de 4) : passer `num_beams` à 16 puis 12, et pour `masque-beam20-best16` descendre `n` avec lui (`n` ≤ `num_beams`, sinon `generate` s'arrête) ; pour `masque-best16`, passer `n` à 8. Le changement vaut pour les trois entrées de l'ablation. La valeur réelle se note dans le `meta` et dans `docs/decisions.md`.
+- Commandes et vérifications : comme le point 3 ci-dessus (`gen --limit 1`, puis la génération complète).

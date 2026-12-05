@@ -1,5 +1,7 @@
 # Référence publiée : Gatsby without the 'E' (anglais, non comparable)
 
+Extraction complète des choix de l'article : `docs/gatsby_paper.md`.
+
 Balasubramanian et al., *Gatsby without the 'E': Creating Lipograms with LLMs*, IJCNLP-AACL 2025, [arXiv 2505.20501v2](https://arxiv.org/html/2505.20501v2). Tableau 2 recopié tel quel (légende : « Evaluation metrics on source and lipogram translation text produced from different generative approaches. »). Ordre des colonnes de la page : e%, CS, OOV, GM, RD.
 
 | Model | e% | CS | OOV | GM | RD |

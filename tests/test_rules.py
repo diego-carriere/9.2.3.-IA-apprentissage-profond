@@ -3,7 +3,7 @@ import unicodedata
 import pytest
 
 from lipogram.rules import (FORBIDDEN_CHARS, all_forbidden_chars, count_forbidden, forbidden_positions,
-                            has_forbidden, is_lipogram, load_forbidden)
+                            has_forbidden, is_lipogram, load_forbidden, strip_forbidden)
 
 
 @pytest.mark.parametrize("text", ["", "123, 456 !", "Un chat noir dormait sur un tapis.",
@@ -43,3 +43,10 @@ def test_config_file_matches_default():
 def test_all_forbidden_chars_covers_set():
     chars = set(all_forbidden_chars())
     assert FORBIDDEN_CHARS <= chars and "a" not in chars and "à" not in chars
+
+
+def test_strip_forbidden():
+    assert strip_forbidden("Été") == "t"
+    assert strip_forbidden("Un chat noir.") == "Un chat noir."
+    assert strip_forbidden(unicodedata.normalize("NFD", "élève")) == "lv"
+    assert strip_forbidden("cœur ŒUVRE") == "cur UVR"

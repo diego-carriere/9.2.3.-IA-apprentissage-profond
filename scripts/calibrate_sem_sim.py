@@ -1,4 +1,4 @@
-"""Calibrate sem_sim: python scripts/calibrate_sem_sim.py [--export-human] [--human outputs/calibration/human_rating.csv]
+"""Calibrate sem_sim: python scripts/calibrate_sem_sim.py [--export-human] [--human outputs/calibration/human_rating.csv] [--embedder NAME]
 
 Default: floor = mean raw cosine of unrelated pairs (same domain, similar length) -> configs/sem_sim_calib.json,
 then a report: teacher pairs vs synthetic negatives (AUC).
@@ -50,11 +50,22 @@ def teacher_pairs() -> list[tuple[str, str]]:
     return [(r["source"], r["target"]) for r in rows]
 
 
-def calibrate(embedder) -> None:
-    rnd = random.Random(0)
+def unrelated_raw(embedder, rnd: random.Random) -> tuple[list[tuple[str, str]], list[float]]:
+    """N_FLOOR unrelated pairs (same domain, similar length) and their raw cosines."""
     sources = [json.loads(line) for line in (ROOT / "data/processed/sources.jsonl").read_text(encoding="utf-8").splitlines()]
     un = unrelated_pairs(sources, N_FLOOR, rnd)
-    raw = sem_sim_raw([a for a, _ in un], [b for _, b in un], embedder)
+    return un, sem_sim_raw([a for a, _ in un], [b for _, b in un], embedder)
+
+
+def floor_only(name: str) -> None:
+    """Floor of another embedder (e.g. the best-of-n selection one): printed, configs/sem_sim_calib.json untouched."""
+    _, raw = unrelated_raw(load_embedder(name, "cpu"), random.Random(0))
+    print(f"{name}: floor = {st.fmean(raw):.4f} (n={len(raw)}, sd={st.pstdev(raw):.4f}) -- not written to {CALIB.name}")
+
+
+def calibrate(embedder) -> None:
+    rnd = random.Random(0)
+    un, raw = unrelated_raw(embedder, rnd)
     floor = st.fmean(raw)
     CALIB.write_text(json.dumps({"embedder": EMBEDDER, "floor": round(floor, 4), "n": len(raw), "seed": 0,
                                  "unrelated_sd": round(st.pstdev(raw), 4)}, indent=2) + "\n", encoding="utf-8")
@@ -101,7 +112,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--export-human", action="store_true")
     ap.add_argument("--human", type=Path)
+    ap.add_argument("--embedder", help="only print the floor of this other embedder (best-of-n selection)")
     args = ap.parse_args()
+    if args.embedder and args.embedder != EMBEDDER:
+        return floor_only(args.embedder)
     embedder = load_embedder(EMBEDDER, "cpu")
     if args.export_human:
         export_human()

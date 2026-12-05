@@ -1,4 +1,4 @@
-"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,claude,gen,score,table}"""
+"""Benchmark CLI: python scripts/bench.py {subset,kit,parse,baselines,claude,gen,score,table}"""
 
 import argparse
 import hashlib
@@ -17,7 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lipogram import bench  # noqa: E402
 from lipogram.data_build import claude_cli  # noqa: E402
 from lipogram.generate import generate, load  # noqa: E402
-from lipogram.metrics import EMBEDDER, fluency, load_embedder, sem_sim  # noqa: E402
+from lipogram.rerank import best_of_n, candidate_rows  # noqa: E402
+from lipogram.metrics import EMBEDDER, fluency, grammar_per_100w, load_embedder, load_grammar_tool, sem_sim  # noqa: E402
 
 
 def cmd_subset(args):
@@ -52,6 +53,18 @@ def cmd_parse(args):
             print(f"lot {n:02d} : manque {', '.join(keys)} → {name}")
 
 
+def cmd_baselines(args):
+    items = bench.load_bench()
+    out_dir = bench.ROOT / "bench/outputs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, outputs in bench.baseline_outputs(items).items():
+        out = out_dir / f"{name}.jsonl"
+        out.write_text("".join(json.dumps({"id": i, "output": o}, ensure_ascii=False) + "\n" for i, o in outputs.items()),
+                       encoding="utf-8")
+        print(f"{len(outputs)} outputs -> {out}")
+    print(f"part des mots avec un caractère interdit : {100 * bench.forbidden_word_share(items):.1f} %")
+
+
 def cmd_claude(args):
     reply_dir = bench.ROOT / "bench/replies/opus-5.5" / args.protocol
     n = bench.run_claude(bench.load_bench(), args.protocol, reply_dir, partial(claude_cli, timeout=1800), args.lots)
@@ -63,16 +76,27 @@ def cmd_gen(args):
     spec, variant = cfg["local_models"][args.model], cfg["variants"][args.variant]
     model, tok, mask = load(spec["hf"], spec["dtype"], spec["load_in_4bit"])
     use_mask = mask if variant["mask"] else None
+    fewshot, n, no_repeat = spec.get("fewshot", True), variant.get("n", 1), variant.get("no_repeat_output", 0)
+    sel = cfg["select_embedder"] if n > 1 else None
+    if sel:  # best-of-n: chosen with another embedder than e5 (which scores) and the generating model's fluency
+        sel_embedder = load_embedder(sel["name"])
+        tok.pad_token = tok.pad_token or tok.eos_token  # fluency pads; Mistral and Llama 3.1 have no pad token
 
     def gen_one(i, item):
-        return generate(model, tok, item["text"], use_mask, n=1, num_beams=variant["num_beams"], seed=cfg["seed"] + i,
-                        **cfg["generation"])[0]
+        cands = generate(model, tok, item["text"], use_mask, n=n, num_beams=variant["num_beams"], seed=cfg["seed"] + i,
+                         fewshot=fewshot, no_repeat_output=no_repeat, **cfg["generation"])
+        if not sel:
+            return cands[0]
+        best = best_of_n(candidate_rows(item, cands, model, tok, sel_embedder, floor=sel["floor"]), strict=use_mask is not None)
+        return {"text": best["output"], "truncated": best["degenerate"] == "truncated"}
 
     out = bench.ROOT / "bench/outputs" / f"{args.model}__{args.variant}.jsonl"
     secs = bench.run_gen(bench.load_bench(), out, gen_one, args.limit)
     meta = {"hf": spec["hf"], "variant": args.variant, "sec_per_text": statistics.fmean(secs) if secs else None,
             "peak_vram_gb": torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else None,
             "mask_forbidden_frac": mask.float().mean().item(), "date": datetime.now().isoformat(timespec="seconds"),
+            "n": n, "num_beams": variant["num_beams"], "no_repeat_output": no_repeat, "fewshot": fewshot,
+            "select_embedder": sel["name"] if sel else None,
             "n_done": len(bench.load_jsonl(out))}
     out.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     print(f"{len(secs)} new text(s), {meta['n_done']} done -> {out}")
@@ -86,6 +110,15 @@ def cmd_score(args):
     files = sorted((root / "bench/outputs").glob("*.jsonl"))
     if not files:
         sys.exit("no bench/outputs/*.jsonl to score")
+    by_file = {f: {r["id"]: r for r in bench.load_jsonl(f)} for f in files}
+    # LanguageTool (Java, ~1 GB) runs and closes before the LM loads: both at once do not fit in 6 GB of RAM
+    texts = sorted({o["output"] for outs in by_file.values() for o in outs.values() if o.get("output", "").strip()})
+    tool = load_grammar_tool()
+    try:
+        gm = dict(zip(texts, grammar_per_100w(texts, tool)))
+    finally:
+        tool.close()
+    print(f"grammar: {len(texts)} distinct outputs checked")
     tok = AutoTokenizer.from_pretrained(ref)
     tok.pad_token = tok.pad_token or tok.eos_token
     kw = {"dtype": torch.bfloat16, "device_map": {"": 0}} if torch.cuda.is_available() else {"dtype": torch.bfloat16}
@@ -94,9 +127,9 @@ def cmd_score(args):
     items = bench.load_bench()
     out_dir = root / "bench/scores"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for f in files:
-        outputs = {r["id"]: r for r in bench.load_jsonl(f)}
-        rows = bench.score_items(items, outputs, lambda s, o: sem_sim(s, o, embedder), lambda t: fluency(t, model, tok))
+    for f, outputs in by_file.items():
+        rows = bench.score_items(items, outputs, lambda s, o: sem_sim(s, o, embedder), lambda t: fluency(t, model, tok),
+                                 lambda t: [gm[x] for x in t])
         res = {"ref": ref, "overall": bench.aggregate(rows, min_sim),
                "by_kind": {k: bench.aggregate([r for r in rows if r["kind"] == k], min_sim) for k in bench.KINDS}}
         (out_dir / f"{f.stem}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
@@ -122,6 +155,7 @@ def main():
     p = sub.add_parser("parse", help="turn pasted replies into bench/outputs/<model>__<protocol>.jsonl")
     p.add_argument("--model", required=True)
     p.set_defaults(func=cmd_parse)
+    sub.add_parser("baselines", help="write the original / e-delete reference outputs").set_defaults(func=cmd_baselines)
     p = sub.add_parser("claude", help="send the lots to Claude Opus via `claude -p` (cached per lot)")
     p.add_argument("--protocol", required=True, choices=bench.PROTOCOLS)
     p.add_argument("--lots", type=int, nargs="+", help="lot numbers to run (default: all)")

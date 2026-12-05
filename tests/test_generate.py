@@ -2,8 +2,9 @@ import json
 
 import pytest
 import torch
+from transformers import NoRepeatNGramLogitsProcessor
 
-from lipogram.generate import PROMPTS_DIR, ForbiddenTokensProcessor, build_messages, generate
+from lipogram.generate import PROMPTS_DIR, ForbiddenTokensProcessor, OutputNoRepeatNGram, build_messages, generate
 from lipogram.rules import is_lipogram
 from lipogram.token_mask import load_or_build_mask
 
@@ -52,3 +53,25 @@ def test_random_model_masked_beam_is_lipogram(tiny):
     model, tok, mask = tiny
     out = generate(model, tok, "Le soleil se lève sur la mer.", mask, n=1, num_beams=4)
     assert len(out) == 1 and is_lipogram(out[0]["text"]) and isinstance(out[0]["truncated"], bool)
+
+
+def test_output_no_repeat_ignores_prompt():
+    ids = torch.tensor([[5, 6, 7, 1, 5, 6]])                                   # prompt [5,6,7,1], sortie [5,6]
+    assert not torch.isinf(OutputNoRepeatNGram(3, prompt_len=4)(ids, torch.zeros(1, 10))[0, 7])
+    assert torch.isinf(NoRepeatNGramLogitsProcessor(3)(ids, torch.zeros(1, 10))[0, 7])  # transformers voit le prompt
+
+
+def test_output_no_repeat_bans_generated_trigram():
+    out = OutputNoRepeatNGram(3, prompt_len=2)(torch.tensor([[9, 9, 5, 6, 7, 5, 6]]), torch.zeros(1, 10))
+    assert torch.isinf(out[0, 7]) and torch.isinf(out).sum() == 1
+
+
+@pytest.mark.slow
+def test_random_model_beam_no_repeat_output_is_wired(tiny, monkeypatch):
+    model, tok, mask = tiny
+    seen = []                                       # nombre de tokens générés vus par le processeur à chaque étape
+    monkeypatch.setattr(OutputNoRepeatNGram, "__call__",
+                        lambda self, ids, s: (seen.append(ids.shape[1] - self.prompt_len), s)[1])
+    out = generate(model, tok, "Le soleil se lève sur la mer.", mask, n=2, num_beams=4, no_repeat_output=3)
+    assert len(out) == 2 and all(is_lipogram(c["text"]) for c in out)
+    assert seen and min(seen) == 0                  # branché, et prompt_len = longueur exacte du prompt

@@ -33,8 +33,9 @@ def load_embedder(name: str = EMBEDDER, device: str | None = None):
 
 
 def sem_sim_raw(sources: list[str], outputs: list[str], embedder) -> list[float]:
-    """Cosine similarity source <-> output (e5 expects the 'query: ' prefix for symmetric tasks)."""
-    enc = lambda xs: embedder.encode([f"query: {x}" for x in xs], normalize_embeddings=True, convert_to_tensor=True)
+    """Cosine similarity source <-> output (e5 expects the 'query: ' prefix for symmetric tasks; other models get none)."""
+    prefix = "query: " if "e5" in getattr(embedder, "lipogram_name", EMBEDDER) else ""
+    enc = lambda xs: embedder.encode([prefix + x for x in xs], normalize_embeddings=True, convert_to_tensor=True)
     return (enc(sources) * enc(outputs)).sum(-1).tolist()
 
 
@@ -101,6 +102,31 @@ def oov_rate(text: str, source: str = "") -> float:
     return len(unknown_words(text, source)) / len(words) if words else float("nan")
 
 
+# Gutenberg typography (spaces before « ; : ! ? », dialogue dashes, « coeur » vs « cœur », which a lipogram
+# cannot write anyway) and multi-word spelling (oov_rate's job): not grammar. Found on bench100's sources.
+GRAMMAR_DISABLED_RULES = {"FRENCH_WHITESPACE"}
+GRAMMAR_DISABLED_CATEGORIES = {"CAT_TYPOGRAPHIE", "MULTITOKEN_SPELLING"}
+
+
+def load_grammar_tool():
+    """Local LanguageTool server for French (needs Java >= 17; downloads ~260 MB on first use). Close it after use."""
+    import language_tool_python
+    tool = language_tool_python.LanguageTool("fr")
+    tool.disabled_rules = set(GRAMMAR_DISABLED_RULES)
+    tool.disabled_categories = set(GRAMMAR_DISABLED_CATEGORIES)
+    tool.disable_spellchecking()  # after: the disabled_categories setter replaces the set; spelling is oov_rate's job
+    return tool
+
+
+def grammar_per_100w(texts: list[str], tool) -> list[float]:
+    """LanguageTool matches per 100 words (words of 2+ letters); NaN when a text has no such word."""
+    out = []
+    for t in texts:
+        n = sum(len(w) > 1 for w in LEX_PART.findall(t))
+        out.append(100 * len(tool.check(t)) / n if n else float("nan"))
+    return out
+
+
 def len_ratio(source: str, output: str) -> float:
     return len(output) / max(len(source), 1)
 
@@ -152,7 +178,7 @@ def score_rows(rows: list[dict]) -> dict:
         "lipogram_rate": statistics.fmean(is_lipogram(r["output"]) for r in rows),
         "degenerate_rate": statistics.fmean(r["degenerate"] is not None for r in rows),
         "len_in_range": statistics.fmean(0.7 <= r["len_ratio"] <= 1.3 for r in rows),
-        **{f"{k}_{s}": v for k in ("sem_sim", "len_ratio", "fluency", "oov_rate") if k in rows[0]
+        **{f"{k}_{s}": v for k in ("sem_sim", "len_ratio", "fluency", "oov_rate", "gm_100w") if k in rows[0]
            for s, v in summary([r[k] for r in rows]).items()},
     }
 

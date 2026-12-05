@@ -5,6 +5,7 @@ from collections import Counter
 
 import pytest
 from lipogram import bench
+from lipogram.rules import is_lipogram
 
 def test_select_bench_is_stratified_and_deterministic():
     rows = bench.eval_rows()
@@ -132,3 +133,66 @@ def test_render_table_has_three_tables_and_appendix():
     assert "mistral-7b / masque" in md and "opus-5.5 / few-shot" in md and "—" in md
     assert md.count("| opus-5.5 / few-shot |") == 2                    # tables 1 and 2, not the local-only table 3
     assert md.rstrip().endswith("## Gatsby") and "croissantllm/CroissantLLMBase" in md
+
+
+def test_baseline_outputs():
+    items = bench.load_bench()
+    out = bench.baseline_outputs(items)
+    assert set(out) == {"original__copie", "e-delete__suppression"}
+    assert out["original__copie"] == {it["id"]: it["text"] for it in items}
+    assert all(is_lipogram(t) for t in out["e-delete__suppression"].values())
+    assert list(out["e-delete__suppression"]) == [it["id"] for it in items]
+
+
+def test_forbidden_word_share():
+    assert bench.forbidden_word_share([{"text": "Le chat dort"}]) == pytest.approx(1 / 3)
+
+
+def test_bootstrap_ci():
+    vals = [0.0] * 40 + [1.0] * 60
+    lo, hi = bench.bootstrap_ci(vals)
+    assert lo <= 0.6 <= hi and hi - lo < 0.25
+    assert bench.bootstrap_ci(vals) == (lo, hi)                       # déterministe
+    assert bench.bootstrap_ci([0.3] * 10) == pytest.approx((0.3, 0.3))
+    assert all(math.isnan(x) for x in bench.bootstrap_ci([]))
+
+
+def test_aggregate_has_ci():
+    items = bench.load_bench()[:20]
+    outs = {it["id"]: {"output": "Un chat dort sur un divan."} for it in items[:12]}
+    agg = bench.aggregate(bench.score_items(items, outs, lambda s, o: [0.9] * len(o), lambda t: [-2.0] * len(t)), 0.25)
+    lo, hi = agg["success_rate_ci"]
+    assert lo <= agg["success_rate"] <= hi and len(agg["sem_sim_mean_ci"]) == 2
+
+
+def test_render_table_shows_ci():
+    agg = {"success_rate": 0.5, "success_rate_ci": [0.4, 0.6], "lipogram_rate": 1.0, "sem_sim_mean": 0.4,
+           "sem_sim_mean_ci": [0.35, 0.45], "fluency_mean": -2.0, "oov_rate_mean": 0.01, "len_in_range": 0.9,
+           "degenerate_rate": 0.0}
+    sc = {"ref": "r", "overall": agg, "by_kind": {k: agg for k in bench.KINDS}}
+    assert "0.500 [0.400–0.600]" in bench.render_table({"m__v": sc}, {})
+
+
+def test_render_table_tolerates_old_scores():
+    agg = {"success_rate": 0.5, "lipogram_rate": 1.0, "sem_sim_mean": 0.4, "fluency_mean": -2.0,
+           "oov_rate_mean": 0.01, "len_in_range": 0.9, "degenerate_rate": 0.0}
+    sc = {"ref": "r", "overall": agg, "by_kind": {k: agg for k in bench.KINDS}}
+    md = bench.render_table({"m__v": sc}, {})
+    assert "| m / v | 0.500 |" in md                                    # pas d'intervalle, pas de plantage
+
+
+def test_score_items_grammar_only_live_outputs():
+    items = bench.load_bench()[:3]
+    outs = {items[0]["id"]: {"output": "Un chat dort."}, items[1]["id"]: {"output": "  "}}
+    seen = []
+    gm = lambda t: (seen.extend(t), [2.5] * len(t))[1]
+    rows = bench.score_items(items, outs, lambda s, o: [0.9] * len(o), lambda t: [-2.0] * len(t), gm)
+    assert seen == ["Un chat dort."] and rows[0]["gm_100w"] == 2.5
+    assert math.isnan(rows[1]["gm_100w"]) and math.isnan(rows[2]["gm_100w"])
+    assert bench.aggregate(rows, 0.25)["gm_100w_mean"] == 2.5
+
+
+def test_score_items_without_grammar_unchanged():
+    items = bench.load_bench()[:1]
+    rows = bench.score_items(items, {items[0]["id"]: {"output": "Un chat."}}, lambda s, o: [0.9], lambda t: [-2.0])
+    assert math.isnan(rows[0]["gm_100w"])
