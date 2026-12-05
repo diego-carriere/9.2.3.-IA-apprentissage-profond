@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lipogram import bench  # noqa: E402
 from lipogram.data_build import claude_cli  # noqa: E402
 from lipogram.generate import generate, load  # noqa: E402
+from lipogram.rerank import best_of_n, candidate_rows  # noqa: E402
 from lipogram.metrics import EMBEDDER, fluency, grammar_per_100w, load_embedder, load_grammar_tool, sem_sim  # noqa: E402
 
 
@@ -75,16 +76,27 @@ def cmd_gen(args):
     spec, variant = cfg["local_models"][args.model], cfg["variants"][args.variant]
     model, tok, mask = load(spec["hf"], spec["dtype"], spec["load_in_4bit"])
     use_mask = mask if variant["mask"] else None
+    fewshot, n, no_repeat = spec.get("fewshot", True), variant.get("n", 1), variant.get("no_repeat_output", 0)
+    sel = cfg["select_embedder"] if n > 1 else None
+    if sel:  # best-of-n: chosen with another embedder than e5 (which scores) and the generating model's fluency
+        sel_embedder = load_embedder(sel["name"])
+        tok.pad_token = tok.pad_token or tok.eos_token  # fluency pads; Mistral and Llama 3.1 have no pad token
 
     def gen_one(i, item):
-        return generate(model, tok, item["text"], use_mask, n=1, num_beams=variant["num_beams"], seed=cfg["seed"] + i,
-                        **cfg["generation"])[0]
+        cands = generate(model, tok, item["text"], use_mask, n=n, num_beams=variant["num_beams"], seed=cfg["seed"] + i,
+                         fewshot=fewshot, no_repeat_output=no_repeat, **cfg["generation"])
+        if not sel:
+            return cands[0]
+        best = best_of_n(candidate_rows(item, cands, model, tok, sel_embedder, floor=sel["floor"]), strict=use_mask is not None)
+        return {"text": best["output"], "truncated": best["degenerate"] == "truncated"}
 
     out = bench.ROOT / "bench/outputs" / f"{args.model}__{args.variant}.jsonl"
     secs = bench.run_gen(bench.load_bench(), out, gen_one, args.limit)
     meta = {"hf": spec["hf"], "variant": args.variant, "sec_per_text": statistics.fmean(secs) if secs else None,
             "peak_vram_gb": torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else None,
             "mask_forbidden_frac": mask.float().mean().item(), "date": datetime.now().isoformat(timespec="seconds"),
+            "n": n, "num_beams": variant["num_beams"], "no_repeat_output": no_repeat, "fewshot": fewshot,
+            "select_embedder": sel["name"] if sel else None,
             "n_done": len(bench.load_jsonl(out))}
     out.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     print(f"{len(secs)} new text(s), {meta['n_done']} done -> {out}")
