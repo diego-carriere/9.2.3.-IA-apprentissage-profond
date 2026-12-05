@@ -1,0 +1,12 @@
+{
+"1": "D'un air suppliant, sa voix insistait afin qu'il prît un bon bout.",
+"2": "Mais Mourat cria qu'il n'allait pas lui ravir plus d'instants : voilà un vain souci, nos artisans sauront sans mal aboutir au trou.",
+"3": "Tant d'accablants faits m'ont conduit à sortir un propos un brin dur qui, quoiqu'issu d'un mauvais amarigna, fut compris, puis transmis.",
+"4": "Tout paraît clair : Milady aura soumis son accusation, m'incriminant d'un sournois chagrin qui lui vaut tant d'attrait, puis un forfait final aura fait jaillir un flot du pot à ras bord.",
+"5": "L'action d'un individu s'unissant à l'action d'un tissu social, on aboutit parfois à fournir un travail qu'un corps administratif, si compact, si actif soit-il, n'aurait nul pouvoir d'accomplir (I).",
+"6": "J'ai conduit à foison ma manipulation, d'un tour si banal, sur nos lapins, aboutissant toujours à un bilan commun.",
+"7": "Là grandit Valantina, là son iris confiant, assagi, apprit à voir tout ici-bas. Sa main avait cousu, accompli son travail, à l'abri du châssis. Puis Frantz avait surgi pour la voir, souriant, sur un trottoir du faubourg. Mais aujourd'hui tout avait disparu, tout... Un soir chagrin durait, or Miaulnas savait tout au plus : au loin, à l'abandon, durant la fin du jour, Valantina voyait fuir dans sa vision un parvis gris où jamais son pas n'irait plus.",
+"8": "« Quoi, jadis ! Tout ici-bas a-t-il donc raccourci, par hasard ?\n— À coup sûr, dit Gauthior Ralph. Mon avis suit Mr. Fogg. Tout ici-bas a raccourci, puisqu'on y court aujourd'hui d'un train 10 fois plus prompt qu'il y a 100 ans. Ainsi, dans un cas dont nous nous occupons, nos travaux iront d'un pas plus vif.\n— Puis un filou pourra aussi fuir sans mal !\n— À vous la main, Mr. Stuart ! » dit Philias Fogg.",
+"9": "On voit jusqu'où l'abus conduisait Nicholl. Il n'avait nul appui dans son opinion. Aussi nul n'accorda foi à son maladroit pronostic. On l'autorisa donc à rugir tout son soûl, jusqu'à finir à bout d'air, puisqu'il y trouvait son goût. Il s'instituait champion d'un combat sans salut ; sa voix portait, mais nul n'y faisait cas, puis il n'ôta pas un partisan au patron du Gun-Club. Lui, par surcroît, n'avait pas pris soin d'affaiblir tout propos du rival.",
+"10": "Bouchar da Parthas, aux puits du Moulin-Quignon, non loin d'Abbavilla, au district Somma, dans la Franca, a mis au jour un os buccal d'un humain à 14 pas sous la paroi du sol."
+}

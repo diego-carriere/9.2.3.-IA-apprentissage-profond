@@ -1,0 +1,12 @@
+{
+"1": "Voilà tout à fait vos propos, pas vrai ?",
+"2": "La tradition naît du fait qu'un officiant, baptisant un bambin, garnit son cou d'un cordon à trois coloris, attribut faisant allusion à la Trinita.",
+"3": "« 1, mon ami ! dit un Mormon, bras hauts pointant l'azur, 1, voilà qui suffisait ! »",
+"4": "Si mon discours paraît trop long pour tout parcourir d'un trait, on pourra y voir six divisions.",
+"5": "Arrivant au point culminant du Stona's-Hill, un fil, courant via maints mâts sur 3,2 km, joignait un puissant bloc Bunzan, passant par un dispositif coupant tout courant.",
+"6": "Bon ! ont dit à foison maints journaux acquis aux Floridians, vous voilà fort plaisants quant au bassin sis à Galvaston, au nord du 29°.",
+"7": "J'admirais sans un mot tant d'infinis joyaux. Tout mot manquait pour saisir tant d'inouïs frissons. J'imaginais voir, dans un coin lointain du cosmos, Uranus ou Naptuna, surgir maints faits inconnus dont ma condition « d'ici-bas » n'avait nul soupçon. À d'originaux transports il fallait d'originaux mots, mais mon imagination n'y pourvoyait pas. J'avisais, j'analysais, j'admirais, pris d'un profond choc joint à un soupçon d'horrifiant frisson.",
+"8": "Or, si d'aucuns vont niant avoir 2 notions à part quant à la raison puis au corps, tout mon souhait : voir chacun parcourir d'un soin assidu tout propos inclus dans ma Maditation n° 2, puis voir qu'un avis qu'ils ont — savoir : nos tissus sous nos fronts agissant conjoints à la raison pour bâtir nos cogitations — n'a nul appui sur un motif positif, mais tout au plus sur un fait : ils n'ont jamais connu d'instant sans corps, puis parfois ils ont subi par lui un grand tracas dans maints travaux ; ainsi, voilà tout à fait la situation d'un individu qui, vu qu'il aurait, tout bambin, subi un carcan aux talons, croirait son carcan un composant du corps, vital pour franchir tout pas.",
+"9": "Plus loin, voilà 10 ou 12 dispositions d'un acabit voisin, qu'on puisa mot pour mot dans Dautaronoma, Axoda, puis Lavitiqua.",
+"10": "« Filons au Louvra, dit-il, au Louvra sans nul sursis, courons au roi avant qu'il soit instruit par son cardinal ; nous lui dirons la situation ainsi qu'un suivi du cas du jour d'avant, puis tous 2 iront d'un bloc, sans accroc. »"
+}

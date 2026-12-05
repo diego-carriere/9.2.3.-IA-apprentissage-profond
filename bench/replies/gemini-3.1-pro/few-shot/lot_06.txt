@@ -1,0 +1,12 @@
+{
+"1": "Chacun scruta son compagnon un instant, sans un mot, dans un sourd courroux dû à la collusion.",
+"2": "Mon bon savant, j'avais bâti nos locaux sur un îlot nu, au mitan du grand flot marin.",
+"3": "Ma foi, si durant 4 jours mon patron vit clos dans son wagon, on a droit d'avoir foi qu'un coup du sort n'ira pas l'offrir, front à front, au maudit Amaricain, honni soit-il du Tout-Puissant !",
+"4": "Il vous faudra fournir au bas mon mackintosh, puis mon plaid pour partir.",
+"5": "Son habit avait tout d'un grand savant, puis son plat paraissait fort frugal.",
+"6": "Maston, dit Barbicana, faisant rugir son gong à grand fracas, j'abolis vos droits au discours !",
+"7": "J'ai dit non à tout portrait du courroux impuissant du savant Lidanbrock. Tout un jour passa, mais nul obscur sillon n'alla grandir au fond du volcan. Hans n'a pas fait un pas ; il dut pourtant vouloir savoir pourquoi nous tardions là, si jamais un souci l'habitait ! Lidanbrock n'a pas dit un mot pour moi. Sa vision, toujours haut dans l'air, s'abîmait dans un ton gris, dans un brouillard diffus.",
+"8": "Au sud, l'Union joint par un point la nation du Maxiqua ; d'où surgiront un jour, on y croit, nos grands conflits. Mais, durant un long laps, un statut primitif dans la civilisation, la corruption du moral, puis la faim, banniront du Maxiqua tout haut rang parmi nos nations. Quant aux grands pouvoirs d'Ouropa, un grand lointain fait qu'on n'y craint pas grand mal (O).",
+"9": "Par un accord ainsi bâti, aujourd'hui, la division du Naw-York a au forum national 40 tribuns, mais 2 pairs sans plus ; la division du Dalawara, 2 pairs, mais un tribun sans plus.",
+"10": "On suivit son pas qui s'approchait, non sans un vif attrait, puis, lorsqu'il s'informa : « si nos 2 Blondiau sont ici », on lui apprit, d'un ton doux, fort cordial, qu'à partir du 15 août, nos 2 Blondiau sont au logis, à Paris."
+}

@@ -1,0 +1,12 @@
+{
+"1": "Ah ! mon doux bambin ! dit la maman Grandat, saisissant Augania par son front pour la blottir sur son giron.",
+"2": "La garnison tout droit à disposition d'un Dadjazmatch inclut maints corps distincts : fantassins au fusil, soldats au pavois, combattants sur pur-sang, conduits par maints Chalakas, la plupart du corps combattant s'appuyant sur maints bataillons qui n'ont soumission, chacun, qu'à son baron.",
+"3": "Il vous faut savoir, Framinot : vos hauts patrons ont pouvoir sur tout !",
+"4": "Aussi maints constituants aux Atats-Unis n'y ont-ils pas vu un palliatif radical aux grands maux sociaux, mais un outil courant d'administration.",
+"5": "Honorant tous travaux d'un flot d'individus fort connus qui ont approfondi un art capital, mais à grand hasard, il croyait qu'un savoir acquis jusqu'ici valait quasi un iota au prix du tout qui manquait à savoir.",
+"6": "Quant à l'oxydant au potassium ainsi qu'à l'alcali corrosif, Barbicana, craignant maint accroc fortuit au long du parcours, prit un stock suffisant pour rafraîchir l'air vital, absorbant tout gaz asphyxiant durant 2 mois.",
+"7": "— Au profond d'un volcan mort, dit son commandant, un volcan dont un flot marin a conquis tout son fond lors d'un grand sursaut du sol. Vous assoupi, mon savant, mon Nautilus s'introduisit dans un lagon par un canal du roc ouvrant à 10 m sous un miroir d'azur. Voici son port d'appui, un port sûr, opportun, inconnu, soustrait à tous rhumbs d'aquilon ! Où voir, sur maint littoral d'un grand pays ou d'un îlot, un port valant un bastion si sûr loin du courroux d'un ouragan ?",
+"8": "Oh ! voici un Cicaron, dit Candida : pour un si grand tribun, à mon avis, parcourir son corpus vous ravit sans fin. Jamais ! pas un mot lu par moi, dit mon Vanitian. À quoi bon qu'il ait pris parti pour Rabirius ou pour Cluantius ? J'ai tout mon saoul d'un tas d'instructions à mon tribunal ; j'aurais plutôt admis son corpus sur la raison ; mais quand j'ai vu qu'il doutait sur tout, j'ai conclu qu'il n'y savait pas plus, puis qu'il n'y faut nul concours d'autrui pour finir ignorant.",
+"9": "Si 7 bourgs dans la Graca ont combattu pour la distinction d'avoir vu surgir Homara, 2 Atats tout d'un bloc ont failli aboutir aux coups à propos d'un canon.",
+"10": "2 h suivant l'instant où nous quittions Raykjawik, nous arrivions au bourg Gufunas, dit «Aoalkirkja» ou Logis divin principal."
+}
