@@ -3,7 +3,8 @@ import math
 import pytest
 import torch
 
-from lipogram.metrics import (degenerate_reason, export_human_csv, fluency, grammar_per_100w, len_ratio, oov_rate, score_rows,
+from lipogram.metrics import (GRAMMAR_DISABLED_CATEGORIES, GRAMMAR_DISABLED_RULES, degenerate_reason, export_human_csv,
+                              fluency, grammar_per_100w, len_ratio, load_grammar_tool, oov_rate, score_rows,
                               sem_sim, sem_sim_raw, summary, unknown_words)
 from lipogram.rerank import best_of_n, candidate_rows, composite, length_score
 
@@ -139,6 +140,20 @@ def test_grammar_per_100w():
     assert math.isnan(got[1]) and math.isnan(got[2])
 
 
+def test_load_grammar_tool_keeps_spellcheck_off(monkeypatch):
+    # Real LanguageTool class, no Java server: the disabled_categories setter replaces the set, so the order matters.
+    import language_tool_python
+
+    def no_server(self, *a, **k):
+        self._disabled_rules, self._enabled_rules, self._disabled_categories, self._enabled_categories = (
+            set(), set(), set(), set())
+        self._server = None  # the real __del__ runs after monkeypatch is undone
+    monkeypatch.setattr(language_tool_python.LanguageTool, "__init__", no_server)
+    tool = load_grammar_tool()
+    assert "TYPOS" in tool.disabled_categories
+    assert GRAMMAR_DISABLED_CATEGORIES <= tool.disabled_categories and GRAMMAR_DISABLED_RULES <= tool.disabled_rules
+
+
 class _RecordingEmbedder:
     def __init__(self, name):
         self.lipogram_name, self.seen = name, []
@@ -156,10 +171,21 @@ def test_sem_sim_raw_prefix_only_for_e5():
 
 
 def test_candidate_rows_with_explicit_floor(monkeypatch):
-    monkeypatch.setattr("lipogram.rerank.fluency", lambda outs, model, tok: [-1.0] * len(outs))
+    monkeypatch.setattr("lipogram.rerank.fluency", lambda outs, model, tok, batch_size=16: [-1.0] * len(outs))
     emb = _RecordingEmbedder("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
     rows = candidate_rows({"id": "x", "kind": "phrases", "text": "Un chat dort."},
                           [{"text": "Un chat dort.", "truncated": False}, {"text": "", "truncated": True}],
                           None, None, emb, floor=0.5)
     assert [r["sem_sim"] for r in rows] == pytest.approx([1.0, 1.0])  # pas d'AssertionError de calibration e5
     assert rows[1]["degenerate"] == "empty" and rows[0]["fluency"] == -1.0
+
+
+def test_candidate_rows_fluency_small_batches(monkeypatch):
+    # 16 candidates under a 7-8B generator with a 128k+ vocabulary: full-vocab float32 log_softmax per batch must fit.
+    seen = []
+    monkeypatch.setattr("lipogram.rerank.fluency",
+                        lambda outs, model, tok, batch_size=16: seen.append(batch_size) or [-1.0] * len(outs))
+    emb = _RecordingEmbedder("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+    candidate_rows({"id": "x", "text": "Un chat dort."}, [{"text": "Un chat dort.", "truncated": False}] * 16,
+                   None, None, emb, floor=0.5)
+    assert seen and max(seen) <= 4

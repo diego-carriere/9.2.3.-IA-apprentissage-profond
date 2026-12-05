@@ -112,9 +112,9 @@ def load_grammar_tool():
     """Local LanguageTool server for French (needs Java >= 17; downloads ~260 MB on first use). Close it after use."""
     import language_tool_python
     tool = language_tool_python.LanguageTool("fr")
-    tool.disable_spellchecking()  # spelling is oov_rate's job
     tool.disabled_rules = set(GRAMMAR_DISABLED_RULES)
     tool.disabled_categories = set(GRAMMAR_DISABLED_CATEGORIES)
+    tool.disable_spellchecking()  # after: the disabled_categories setter replaces the set; spelling is oov_rate's job
     return tool
 
 

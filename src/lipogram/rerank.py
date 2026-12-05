@@ -37,7 +37,7 @@ def candidate_rows(item: dict, cands: list[dict], model, tok, embedder, floor: f
     for an embedder other than the calibrated e5 (None = configs/sem_sim_calib.json)."""
     outs = [c["text"] for c in cands]
     sims = sem_sim([item["text"]] * len(outs), outs, embedder, floor)
-    flus = fluency(outs, model, tok)
+    flus = fluency(outs, model, tok, batch_size=4)  # full-vocab float32 log_softmax: 16 x 128k+ tokens won't fit next to a bf16 8B
     return [{"id": item["id"], "kind": item.get("kind", ""), "source": item["text"], "output": c["text"],
              "sem_sim": s, "fluency": f, "len_ratio": len_ratio(item["text"], c["text"]),
              "oov_rate": oov_rate(c["text"], item["text"]),
