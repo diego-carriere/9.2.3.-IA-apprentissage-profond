@@ -47,11 +47,11 @@ Vérifier le coût et le modèle réellement utilisé dans `bench/replies/opus-5
    ```bash
    python3 -m venv ../.venv-bench && source ../.venv-bench/bin/activate
    # PyTorch avec CUDA : commande de https://pytorch.org/get-started/locally/ (choisir la version CUDA compatible avec `nvidia-smi`)
-   pip install -r requirements-bench.txt accelerate
+   pip install -r requirements-bench.txt accelerate bitsandbytes
    python scripts/bench.py --help      # vérifie que tout s'importe
    python -c "import torch; print(torch.cuda.is_available())"   # doit afficher True
    ```
-   `accelerate` (`device_map`) n'est pas dans `requirements-bench.txt`, qui sert aussi aux étapes chat web sans GPU. Les modèles se chargent en **bf16**, sans quantification (décision 25 : le PC GPU a 20 Go ; un 7–8 Md pèse environ 16 Go).
+   `bitsandbytes` (4-bit nf4) et `accelerate` (`device_map`) ne sont pas dans `requirements-bench.txt`, qui sert aussi aux étapes chat web sans GPU. Les modèles candidats restent en 4-bit (décision 25) : Mistral-7B a déjà été généré ainsi sur une Tesla T4 de 15 Go.
 2. **Hugging Face** : `hf auth login` (la commande `huggingface-cli login` n'existe plus avec `huggingface_hub` 2.x). Contrôlé le 2026-12-04 avec l'API Hugging Face : les quatre modèles existent, et **seul `meta-llama/Llama-3.1-8B-Instruct` est à accès restreint** (licence à accepter sur sa page, avec le compte qui a fait `hf auth login`, approbation manuelle possible).
 3. **Contrôle préalable**, pour chaque modèle (`mistral-7b`, `llama-3.1-8b`, `gemma-4-e4b`, `qwen-3.5-4b`) × variante (`prompt`, `masque`, `masque-beam`) :
    ```bash
@@ -71,7 +71,7 @@ Vérifier le coût et le modèle réellement utilisé dans `bench/replies/opus-5
 
 ## Ablation (après le choix de la base, décision 25)
 
-Une fois la base choisie et le fine-tuning fait, décommenter dans `configs/bench.yaml` les entrées `<base>-zs` (même `hf` que la base, `fewshot: false`) et `sft` (adaptateur, `fewshot: false`). Les six variantes `prompt`, `masque`, `masque-beam`, `masque-beam20`, `masque-best16` et `masque-beam20-best16` sont **obligatoires** sur ces trois entrées : la base (avec exemples), `<base>-zs` et `sft`. Elles sont facultatives sur les autres modèles candidats.
+Une fois la base choisie et le fine-tuning fait, décommenter dans `configs/bench.yaml` les entrées `<base>-zs` (même `hf` que la base, `fewshot: false`) et `sft` (adaptateur, `fewshot: false`), avec la même précision que la base (4-bit ou bf16, décidé au lancement). Les six variantes `prompt`, `masque`, `masque-beam`, `masque-beam20`, `masque-best16` et `masque-beam20-best16` sont **obligatoires** sur ces trois entrées : la base (avec exemples), `<base>-zs` et `sft`. Elles sont facultatives sur les autres modèles candidats.
 
 - Effet du fine-tuning : `<base>-zs` contre `sft`, à variante égale (même prompt, sans exemples). Effet des exemples : `<base>` contre `<base>-zs`. Effet du masque : `prompt` contre `masque`. Effet du décodage : les variantes entre elles.
 - `masque-beam20` reprend le décodage de l'article Gatsby : 20 faisceaux, sans trigramme de tokens répété **dans la sortie** (`no_repeat_output`, compatible avec la décision 6). `masque-best16` choisit le meilleur de 16 candidats avec `select_embedder` (MiniLM multilingue), jamais avec e5 qui sert à noter.

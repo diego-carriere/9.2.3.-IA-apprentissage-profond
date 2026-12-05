@@ -1,15 +1,15 @@
 seed: 0
 local_models:
-  # bf16 (décision 25) : le PC GPU a 20 Go ; un 7–8 B pèse ~16 Go.
-  mistral-7b: {hf: mistralai/Mistral-7B-Instruct-v0.3, dtype: bfloat16, load_in_4bit: false}
-  llama-3.1-8b: {hf: meta-llama/Llama-3.1-8B-Instruct, dtype: bfloat16, load_in_4bit: false}   # licence à accepter sur HF
-  gemma-4-e4b: {hf: google/gemma-4-E4B-it, dtype: bfloat16, load_in_4bit: false}
-  qwen-3.5-4b: {hf: Qwen/Qwen3.5-4B, dtype: bfloat16, load_in_4bit: false}
+  # 4-bit (décisions 12 et 25) : Mistral-7B déjà généré ainsi sur une T4 de 15 Go ; garder la même précision pour tous.
+  mistral-7b: {hf: mistralai/Mistral-7B-Instruct-v0.3, dtype: bfloat16, load_in_4bit: true}
+  llama-3.1-8b: {hf: meta-llama/Llama-3.1-8B-Instruct, dtype: bfloat16, load_in_4bit: true}   # licence à accepter sur HF
+  gemma-4-e4b: {hf: google/gemma-4-E4B-it, dtype: bfloat16, load_in_4bit: true}
+  qwen-3.5-4b: {hf: Qwen/Qwen3.5-4B, dtype: bfloat16, load_in_4bit: true}
   qwen3-0.6b: {hf: Qwen/Qwen3-0.6B, dtype: bfloat16, load_in_4bit: false}                    # smoke CPU uniquement
   # Ablation (décision 25), à décommenter quand la base est choisie. fewshot: false = sans exemples, comme
   # le modèle fine-tuné est entraîné (sft.yaml) ; <base>-zs isole l'effet du fine-tuning de celui du prompt.
-  # <base>-zs: {hf: <hf de la base>, dtype: bfloat16, load_in_4bit: false, fewshot: false}
-  # sft: {hf: models/sft_<base>/adapter, dtype: bfloat16, load_in_4bit: false, fewshot: false}
+  # <base>-zs: {hf: <hf de la base>, dtype: bfloat16, load_in_4bit: true, fewshot: false}   # précision : la même pour base, base-zs et sft
+  # sft: {hf: models/sft_<base>/adapter, dtype: bfloat16, load_in_4bit: true, fewshot: false}
 variants:
   prompt: {mask: false, num_beams: 1}
   masque: {mask: true, num_beams: 1}

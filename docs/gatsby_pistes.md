@@ -74,11 +74,11 @@ Deux familles : A, B et C améliorent la **mesure** (on sait mieux où on en est
 - **Pénalité dans la fonction de perte de T5** : notre option `masked_loss` (perte renormalisée sur les tokens autorisés) joue déjà ce rôle, et nos cibles ne contiennent aucun « e ».
 - **NER, résolution des pronoms, cohérence entre paragraphes** : nos 100 textes sont des extraits indépendants, il n'y a pas de récit à suivre d'un paragraphe à l'autre.
 
-## 5. Conséquences des 20 Go de VRAM
+## 5. Précision et mémoire
 
-- Les modèles locaux du benchmark passent en bf16, sans quantification : un 7–8 B pèse environ 16 Go. La décision 12 (4-bit) ne vaut plus pour le benchmark.
-- 20 faisceaux ou 16 séquences ajoutent jusqu'à environ 4 Go de cache au pire : cela tient pour un modèle de 4 B ; pour un 7–8 B, il faudra peut-être descendre à 16 ou 12 faisceaux (`peak_vram_gb` le dira).
-- Le fine-tuning pourrait passer de QLoRA à LoRA en bf16. `configs/sft.yaml` n'est pas modifié ici : il sera pointé vers la base choisie au moment du fine-tuning.
+- Les 4 modèles candidats du benchmark restent en 4-bit (décision 12) : Mistral-7B a déjà été généré ainsi sur une Tesla T4 de 15 Go, et Llama-8B en bf16 (environ 16 Go) n'y tiendrait pas. Changer de précision en cours de route rendrait les modèles non comparables.
+- 20 faisceaux ou 16 séquences ajoutent jusqu'à environ 4 Go de cache au pire : en 4-bit (environ 5 Go pour un 7–8 B), cela tient même sur une T4 (`peak_vram_gb` le dira). La `fluency` des 16 candidats se calcule par lots de 4.
+- La machine à 20 Go permettrait l'ablation en bf16, et un fine-tuning LoRA en bf16 au lieu de QLoRA : à décider au moment de les lancer, avec la même précision pour les trois entrées de l'ablation. `configs/sft.yaml` n'est pas modifié ici : il sera pointé vers la base choisie au moment du fine-tuning.
 
 ## 6. Protocole d'ablation
 

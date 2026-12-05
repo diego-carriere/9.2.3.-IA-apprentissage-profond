@@ -4,7 +4,7 @@ Génère les sorties des **4 modèles locaux × 3 variantes** (12 fichiers de 10
 
 ## Mode d'emploi (pour la personne qui lance)
 
-1. Matériel : un PC avec **GPU NVIDIA** de 20 Go de VRAM (modèles en bf16, sans quantification ; `nvidia-smi` doit répondre), Python ≥ 3.12, `git`, `gh` (GitHub CLI) et [Claude Code](https://claude.com/claude-code). Prévoir du disque : environ 15 Go par modèle de 7-8 Md, 8-10 Go pour un modèle de 4 Md.
+1. Matériel : un PC avec **GPU NVIDIA** (`nvidia-smi` doit répondre), Python ≥ 3.12, `git`, `gh` (GitHub CLI) et [Claude Code](https://claude.com/claude-code). Prévoir du disque : environ 15 Go par modèle de 7-8 Md, 8-10 Go pour un modèle de 4 Md.
 2. Comptes : un compte **Hugging Face** (gratuit) et l'accès au dépôt GitHub (déjà donné à tous les collaborateurs). Pour Llama 3.1, accepter la licence sur https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct avec ce compte (approbation parfois manuelle, pas immédiate).
 3. Cloner et ouvrir Claude Code **dans le dossier cloné** :
    ```bash
@@ -43,7 +43,7 @@ Tu exécutes l'étape « modèles locaux » du benchmark du dépôt (voir `bench
    ```
    Installe PyTorch avec CUDA : lis https://pytorch.org/get-started/locally/ et prends la commande pip « Stable / Linux (ou Windows) / Pip / CUDA » dont la version CUDA est compatible avec le pilote de `nvidia-smi`. Puis :
    ```bash
-   pip install -r requirements-bench.txt accelerate
+   pip install -r requirements-bench.txt accelerate bitsandbytes
    ```
    N'utilise pas `requirements.txt` (PyTorch CPU). Vérifie : `python scripts/bench.py --help` (aucune erreur d'import) et `python -c "import torch; print(torch.cuda.is_available())"` (doit afficher `True`, sinon arrête-toi : le GPU ne serait pas utilisé).
 4. À chaque nouvelle session de terminal, réactive le venv avec `source ../.venv-bench/bin/activate` avant toute commande Python.
