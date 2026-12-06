@@ -1,0 +1,121 @@
+{
+  "ref": "croissantllm/CroissantLLMBase",
+  "overall": {
+    "lipogram_rate": 0.0,
+    "degenerate_rate": 0.31,
+    "len_in_range": 0.68,
+    "sem_sim_mean": 0.6817462382723146,
+    "sem_sim_median": 0.8116977783677126,
+    "sem_sim_p10": 0.16036910594730913,
+    "len_ratio_mean": 1.619868070416332,
+    "len_ratio_median": 1.00595614589922,
+    "len_ratio_p10": 0.9230769230769231,
+    "fluency_mean": -3.2145438742637635,
+    "fluency_median": -3.133221387863159,
+    "fluency_p10": -4.078820705413818,
+    "oov_rate_mean": 0.008779677214665112,
+    "oov_rate_median": 0.0,
+    "oov_rate_p10": 0.0,
+    "gm_100w_mean": 0.9279755261267526,
+    "gm_100w_median": 0.0,
+    "gm_100w_p10": 0.0,
+    "success_rate": 0.0,
+    "success_rate_ci": [
+      0.0,
+      0.0
+    ],
+    "sem_sim_mean_ci": [
+      0.6219220166858741,
+      0.7376916857515827
+    ]
+  },
+  "by_kind": {
+    "phrases": {
+      "lipogram_rate": 0.0,
+      "degenerate_rate": 0.4666666666666667,
+      "len_in_range": 0.5333333333333333,
+      "sem_sim_mean": 0.57068422311832,
+      "sem_sim_median": 0.6252234850352123,
+      "sem_sim_p10": 0.05061067844650555,
+      "len_ratio_mean": 1.945621151029234,
+      "len_ratio_median": 1.1084251688588695,
+      "len_ratio_p10": 0.9222222222222223,
+      "fluency_mean": -3.3199973165988923,
+      "fluency_median": -3.2823808193206787,
+      "fluency_p10": -4.238135814666748,
+      "oov_rate_mean": 0.011877776722601393,
+      "oov_rate_median": 0.0,
+      "oov_rate_p10": 0.0,
+      "gm_100w_mean": 1.0664254826245767,
+      "gm_100w_median": 0.0,
+      "gm_100w_p10": 0.0,
+      "success_rate": 0.0,
+      "success_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "sem_sim_mean_ci": [
+        0.4823042224330191,
+        0.6457028835348737
+      ]
+    },
+    "paragraphes": {
+      "lipogram_rate": 0.0,
+      "degenerate_rate": 0.0,
+      "len_in_range": 0.96,
+      "sem_sim_mean": 0.9171153646546015,
+      "sem_sim_median": 0.9284468497650086,
+      "sem_sim_p10": 0.8157794949871298,
+      "len_ratio_mean": 1.024292425933592,
+      "len_ratio_median": 0.9938775510204082,
+      "len_ratio_p10": 0.9582608695652174,
+      "fluency_mean": -2.9492387866973875,
+      "fluency_median": -2.8949530124664307,
+      "fluency_p10": -3.532857894897461,
+      "oov_rate_mean": 0.004130389264038241,
+      "oov_rate_median": 0.0,
+      "oov_rate_p10": 0.0,
+      "gm_100w_mean": 0.7492784139732358,
+      "gm_100w_median": 0.0,
+      "gm_100w_p10": 0.0,
+      "success_rate": 0.0,
+      "success_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "sem_sim_mean_ci": [
+        0.8939723426430571,
+        0.9399494352674768
+      ]
+    },
+    "pieges": {
+      "lipogram_rate": 0.0,
+      "degenerate_rate": 0.2,
+      "len_in_range": 0.8,
+      "sem_sim_mean": 0.7337124215844812,
+      "sem_sim_median": 0.8836385754662796,
+      "sem_sim_p10": 0.24845515854376002,
+      "len_ratio_mean": 1.3094818221026232,
+      "len_ratio_median": 0.9955947136563876,
+      "len_ratio_p10": 0.9140271493212669,
+      "fluency_mean": -3.234905250867208,
+      "fluency_median": -3.3613364696502686,
+      "fluency_p10": -4.078820705413818,
+      "oov_rate_mean": 0.004136092433964774,
+      "oov_rate_median": 0.0,
+      "oov_rate_p10": 0.0,
+      "gm_100w_mean": 0.6720042203913171,
+      "gm_100w_median": 0.0,
+      "gm_100w_p10": 0.0,
+      "success_rate": 0.0,
+      "success_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "sem_sim_mean_ci": [
+        0.5839185823977164,
+        0.8642280517262125
+      ]
+    }
+  }
+}

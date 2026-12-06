@@ -1,0 +1,14 @@
+{
+  "hf": "google/gemma-4-E4B-it",
+  "variant": "masque-beam",
+  "sec_per_text": 4.307481586684007,
+  "peak_vram_gb": 9.432088375091553,
+  "mask_forbidden_frac": 0.324554443359375,
+  "date": "2026-12-06T16:53:09",
+  "n": 1,
+  "num_beams": 4,
+  "no_repeat_output": 0,
+  "fewshot": false,
+  "select_embedder": null,
+  "n_done": 100
+}

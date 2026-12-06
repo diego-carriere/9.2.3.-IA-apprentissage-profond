@@ -1,0 +1,83 @@
+Référence fluency : croissantllm/CroissantLLMBase
+
+| modèle / variante | success_rate | lipogram_rate | sem_sim_mean | fluency_mean | oov_rate_mean | gm_100w_mean | len_in_range | degenerate_rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| e-delete / suppression | 0.790 [0.710–0.870] | 1.000 | 0.447 [0.407–0.484] | -5.529 | 0.459 | 7.420 | 1.000 | 0.000 |
+| gemini-3.1-pro / few-shot | 1.000 [1.000–1.000] | 1.000 | 0.594 [0.570–0.615] | -4.338 | 0.001 | 1.021 | 0.980 | 0.000 |
+| gemini-3.1-pro / zero-shot | 0.990 [0.960–1.000] | 1.000 | 0.593 [0.571–0.615] | -4.308 | 0.000 | 1.179 | 0.940 | 0.000 |
+| gemma-4-e4b-zs / masque | 0.930 [0.870–0.970] | 1.000 | 0.508 [0.478–0.536] | -5.537 | 0.135 | 13.069 | 0.730 | 0.050 |
+| gemma-4-e4b-zs / masque-beam | 0.850 [0.780–0.910] | 1.000 | 0.513 [0.470–0.550] | -4.869 | 0.122 | 12.247 | 0.740 | 0.130 |
+| gemma-4-e4b-zs / prompt | 0.140 [0.080–0.210] | 0.150 | 0.632 [0.604–0.657] | -5.412 | 0.108 | 11.684 | 0.810 | 0.010 |
+| gpt-6.1-sol / few-shot | 0.990 [0.970–1.000] | 1.000 | 0.549 [0.524–0.574] | -4.433 | 0.004 | 0.972 | 0.830 | 0.000 |
+| gpt-6.1-sol / zero-shot | 0.920 [0.870–0.970] | 0.970 | 0.536 [0.508–0.561] | -4.388 | 0.001 | 1.025 | 0.800 | 0.010 |
+| mistral-7b-zs / masque | 0.600 [0.500–0.700] | 1.000 | 0.339 [0.299–0.382] | -4.893 | 0.314 | 9.439 | 0.720 | 0.300 |
+| mistral-7b-zs / masque-beam | 0.280 [0.200–0.370] | 1.000 | 0.277 [0.241–0.319] | -3.294 | 0.209 | 10.088 | 0.430 | 0.700 |
+| mistral-7b-zs / prompt | 0.000 [0.000–0.000] | 0.000 | 0.682 [0.622–0.738] | -3.215 | 0.009 | 0.928 | 0.680 | 0.310 |
+| mistral-7b / masque | 0.600 [0.500–0.690] | 1.000 | 0.370 [0.321–0.414] | -4.455 | 0.259 | 17.854 | 0.750 | 0.320 |
+| mistral-7b / masque-beam | 0.330 [0.240–0.420] | 1.000 | 0.310 [0.264–0.354] | -3.124 | 0.097 | 3.786 | 0.390 | 0.670 |
+| mistral-7b / prompt | 0.000 [0.000–0.000] | 0.010 | 0.787 [0.727–0.845] | -3.363 | 0.006 | 1.302 | 0.860 | 0.120 |
+| original / copie | 0.000 [0.000–0.000] | 0.000 | 1.000 [1.000–1.000] | -3.122 | 0.000 | 0.731 | 1.000 | 0.000 |
+| qwen-3.5-4b-zs / masque | 0.720 [0.630–0.800] | 1.000 | 0.415 [0.372–0.452] | -5.099 | 0.326 | 9.989 | 0.950 | 0.100 |
+| qwen-3.5-4b-zs / masque-beam | 0.660 [0.570–0.750] | 1.000 | 0.414 [0.368–0.456] | -3.885 | 0.193 | 8.699 | 0.700 | 0.300 |
+| qwen-3.5-4b-zs / prompt | 0.000 [0.000–0.000] | 0.000 | 0.889 [0.863–0.911] | -3.297 | 0.002 | 0.826 | 0.970 | 0.020 |
+
+| modèle / variante | phrases lipogram_rate | phrases sem_sim_mean | paragraphes lipogram_rate | paragraphes sem_sim_mean | pieges lipogram_rate | pieges sem_sim_mean |
+| --- | --- | --- | --- | --- | --- | --- |
+| e-delete / suppression | 1.000 | 0.394 | 1.000 | 0.576 | 1.000 | 0.444 |
+| gemini-3.1-pro / few-shot | 1.000 | 0.613 | 1.000 | 0.528 | 1.000 | 0.627 |
+| gemini-3.1-pro / zero-shot | 1.000 | 0.610 | 1.000 | 0.533 | 1.000 | 0.628 |
+| gemma-4-e4b-zs / masque | 1.000 | 0.559 | 1.000 | 0.401 | 1.000 | 0.480 |
+| gemma-4-e4b-zs / masque-beam | 1.000 | 0.561 | 1.000 | 0.414 | 1.000 | 0.486 |
+| gemma-4-e4b-zs / prompt | 0.250 | 0.652 | 0.000 | 0.577 | 0.000 | 0.641 |
+| gpt-6.1-sol / few-shot | 1.000 | 0.575 | 1.000 | 0.479 | 1.000 | 0.562 |
+| gpt-6.1-sol / zero-shot | 0.983 | 0.558 | 0.920 | 0.471 | 1.000 | 0.555 |
+| mistral-7b-zs / masque | 1.000 | 0.315 | 1.000 | 0.375 | 1.000 | 0.378 |
+| mistral-7b-zs / masque-beam | 1.000 | 0.253 | 1.000 | 0.282 | 1.000 | 0.366 |
+| mistral-7b-zs / prompt | 0.000 | 0.571 | 0.000 | 0.917 | 0.000 | 0.734 |
+| mistral-7b / masque | 1.000 | 0.382 | 1.000 | 0.346 | 1.000 | 0.366 |
+| mistral-7b / masque-beam | 1.000 | 0.305 | 1.000 | 0.299 | 1.000 | 0.348 |
+| mistral-7b / prompt | 0.017 | 0.713 | 0.000 | 0.913 | 0.000 | 0.872 |
+| original / copie | 0.000 | 1.000 | 0.000 | 1.000 | 0.000 | 1.000 |
+| qwen-3.5-4b-zs / masque | 1.000 | 0.455 | 1.000 | 0.357 | 1.000 | 0.352 |
+| qwen-3.5-4b-zs / masque-beam | 1.000 | 0.474 | 1.000 | 0.285 | 1.000 | 0.392 |
+| qwen-3.5-4b-zs / prompt | 0.000 | 0.860 | 0.000 | 0.954 | 0.000 | 0.898 |
+
+| modèle / variante | % vocab interdit | s/texte | VRAM max (Go) |
+| --- | --- | --- | --- |
+| gemma-4-e4b-zs / masque | 32.455 | 3.512 | 9.051 |
+| gemma-4-e4b-zs / masque-beam | 32.455 | 4.307 | 9.432 |
+| gemma-4-e4b-zs / prompt | 32.455 | 3.016 | 9.051 |
+| mistral-7b-zs / masque | 40.985 | 3.214 | 4.494 |
+| mistral-7b-zs / masque-beam | 40.985 | 7.268 | 5.045 |
+| mistral-7b-zs / prompt | 40.985 | 2.678 | 4.493 |
+| mistral-7b / masque | 40.985 | 16.772 | 4.806 |
+| mistral-7b / masque-beam | 40.985 | 58.521 | 6.611 |
+| mistral-7b / prompt | 40.985 | 13.102 | 4.806 |
+| qwen-3.5-4b-zs / masque | 28.878 | 3.783 | 3.362 |
+| qwen-3.5-4b-zs / masque-beam | 28.878 | 5.271 | 4.097 |
+| qwen-3.5-4b-zs / prompt | 28.878 | 2.841 | 3.362 |
+
+# Référence publiée : Gatsby without the 'E' (anglais, non comparable)
+
+Extraction complète des choix de l'article : `docs/gatsby_paper.md`.
+
+Balasubramanian et al., *Gatsby without the 'E': Creating Lipograms with LLMs*, IJCNLP-AACL 2025, [arXiv 2505.20501v2](https://arxiv.org/html/2505.20501v2). Tableau 2 recopié tel quel (légende : « Evaluation metrics on source and lipogram translation text produced from different generative approaches. »). Ordre des colonnes de la page : e%, CS, OOV, GM, RD.
+
+| Model | e% | CS | OOV | GM | RD |
+|---|---|---|---|---|---|
+| Original | 37.54 | 1.00 | 35.56 | 1.19 | -3.10 |
+| E-Delete | 0.00 | 0.61 | 51.32 | 29.26 | -2.21 |
+| Synonym | 0.00 | 0.67 | 40.21 | 24.85 | -2.78 |
+| GPT-4o | 5.94 | 0.74 | 40.21 | 1.62 | -2.83 |
+| T5 | 0.00 | 0.69 | 35.27 | 10.39 | -3.15 |
+| Llama2 | 0.00 | 0.65 | 37.41 | 16.40 | -3.75 |
+| Llama3 | 0.00 | 0.71 | 36.37 | 1.08 | -3.96 |
+
+## Mises en garde
+
+- **Non comparable.** Le travail est en anglais, sur *The Great Gatsby*. Notre benchmark est en français, sur 100 textes Gutenberg. On cite ces chiffres, on ne les compare pas aux nôtres.
+- **Métriques différentes des nôtres.** CS est un cosinus MiniLM non recentré (le nôtre est e5 recentré, décision 19). OOV et GM sont calculés avec LanguageTool (le nôtre : `oov_rate` avec pyspellchecker + Lexique 3.83).
+- **Incohérence sur « e ».** GPT-4o affiche 5,94 % de « e », alors que le texte annonce « All of our methods achieved 100% adherence to the 'e'-less constraint ».
+- **Sens de RD non précisé.** Le texte parle de « best readability observed for the Llama3 method », alors que Llama3 a la valeur la plus basse (-3,96) ; la page ne dit pas si un RD plus haut ou plus bas est meilleur.
+- **Aucun code ni modèle publié.** Rien n'a été exécuté de notre côté.
+

@@ -1,0 +1,14 @@
+{
+  "hf": "Qwen/Qwen3.5-4B",
+  "variant": "masque-beam",
+  "sec_per_text": 5.271260520135984,
+  "peak_vram_gb": 4.096575736999512,
+  "mask_forbidden_frac": 0.28877657651901245,
+  "date": "2026-12-06T17:02:04",
+  "n": 1,
+  "num_beams": 4,
+  "no_repeat_output": 0,
+  "fewshot": false,
+  "select_embedder": null,
+  "n_done": 100
+}
