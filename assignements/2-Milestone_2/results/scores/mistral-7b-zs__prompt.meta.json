@@ -1,0 +1,14 @@
+{
+  "hf": "mistralai/Mistral-7B-Instruct-v0.3",
+  "variant": "prompt",
+  "sec_per_text": 2.6780038192125057,
+  "peak_vram_gb": 4.492826461791992,
+  "mask_forbidden_frac": 0.40985107421875,
+  "date": "2026-12-06T16:00:57",
+  "n": 1,
+  "num_beams": 1,
+  "no_repeat_output": 0,
+  "fewshot": false,
+  "select_embedder": null,
+  "n_done": 100
+}

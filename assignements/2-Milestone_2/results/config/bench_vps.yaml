@@ -1,0 +1,29 @@
+seed: 0
+local_models:
+  # 4-bit (décisions 12 et 25) : Mistral-7B déjà généré ainsi sur une T4 de 15 Go ; garder la même précision pour tous.
+  mistral-7b: {hf: mistralai/Mistral-7B-Instruct-v0.3, dtype: bfloat16, load_in_4bit: true}
+  llama-3.1-8b: {hf: meta-llama/Llama-3.1-8B-Instruct, dtype: bfloat16, load_in_4bit: true}   # licence à accepter sur HF
+  gemma-4-e4b: {hf: google/gemma-4-E4B-it, dtype: bfloat16, load_in_4bit: true}
+  qwen-3.5-4b: {hf: Qwen/Qwen3.5-4B, dtype: bfloat16, load_in_4bit: true}
+  qwen3-0.6b: {hf: Qwen/Qwen3-0.6B, dtype: bfloat16, load_in_4bit: false}                    # smoke CPU uniquement
+  # Ablation (décision 25), à décommenter quand la base est choisie. fewshot: false = sans exemples, comme
+  # le modèle fine-tuné est entraîné (sft.yaml) ; <base>-zs isole l'effet du fine-tuning de celui du prompt.
+  # <base>-zs: {hf: <hf de la base>, dtype: bfloat16, load_in_4bit: true, fewshot: false}   # précision : la même pour base, base-zs et sft
+  # sft: {hf: models/sft_<base>/adapter, dtype: bfloat16, load_in_4bit: true, fewshot: false}
+  mistral-7b-zs: {hf: mistralai/Mistral-7B-Instruct-v0.3, dtype: bfloat16, load_in_4bit: true, fewshot: false}
+  gemma-4-e4b-zs: {hf: google/gemma-4-E4B-it, dtype: bfloat16, load_in_4bit: true, fewshot: false}
+  qwen-3.5-4b-zs: {hf: Qwen/Qwen3.5-4B, dtype: bfloat16, load_in_4bit: true, fewshot: false}
+variants:
+  prompt: {mask: false, num_beams: 1}
+  masque: {mask: true, num_beams: 1}
+  masque-beam: {mask: true, num_beams: 4}
+  # Décodage de Gatsby without the 'E' : 20 faisceaux, pas de trigramme de tokens répété dans la sortie.
+  masque-beam20: {mask: true, num_beams: 20, no_repeat_output: 3}
+  # Best-of-n : n candidats, choix par rerank.best_of_n avec select_embedder (jamais e5, qui note).
+  masque-best16: {mask: true, num_beams: 1, n: 16}
+  masque-beam20-best16: {mask: true, num_beams: 20, n: 16, no_repeat_output: 3}
+generation: {temperature: 0.7, top_p: 0.9, max_new_tokens: 384, repetition_penalty: 1.0, no_repeat_ngram_size: 0}
+# floor : calibrate_sem_sim.py --embedder <name> (2000 paires non liées, sd 0.1506).
+select_embedder: {name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, floor: 0.1690}
+frontier_models: [opus-5.5, gpt-6.1-sol, gemini-3.1-pro]
+reference_lm: croissantllm/CroissantLLMBase
