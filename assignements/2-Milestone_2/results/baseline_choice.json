@@ -1,14 +1,30 @@
 {
-  "baseline": "gemma-4-e4b-zs / masque",
-  "success_rate": 0.93,
-  "ci95": [
-    0.87,
-    0.97
-  ],
-  "sem_sim": 0.5079470068369963,
-  "fluency": -5.53723443031311,
-  "oov_rate": 0.13541490912523454,
-  "gm_100w": 13.069174635188325,
-  "len_in_range": 0.73,
-  "degenerate_rate": 0.05
+  "baseline": {
+    "run": "gemma-4-e4b / masque",
+    "success_rate": 0.98,
+    "ci95": [
+      0.95,
+      1.0
+    ],
+    "sem_sim": 0.5409726781397566,
+    "fluency": -5.38755309343338,
+    "oov_rate": 0.10021668660305798,
+    "gm_100w": 4.70103987640568,
+    "len_in_range": 0.8,
+    "degenerate_rate": 0.0
+  },
+  "baseline_zero_shot": {
+    "run": "gemma-4-e4b-zs / masque",
+    "success_rate": 0.93,
+    "ci95": [
+      0.87,
+      0.97
+    ],
+    "sem_sim": 0.5079470068369963,
+    "fluency": -5.53723443031311,
+    "oov_rate": 0.13541490912523454,
+    "gm_100w": 13.069174635188325,
+    "len_in_range": 0.73,
+    "degenerate_rate": 0.05
+  }
 }
