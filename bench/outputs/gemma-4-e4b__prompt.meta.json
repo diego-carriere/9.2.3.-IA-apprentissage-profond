@@ -1,0 +1,9 @@
+{
+  "hf": "google/gemma-4-E4B-it",
+  "variant": "prompt",
+  "sec_per_text": 9.61903953535313,
+  "peak_vram_gb": 9.154489994049072,
+  "mask_forbidden_frac": 0.324554443359375,
+  "date": "2026-12-04T17:44:23",
+  "n_done": 100
+}
