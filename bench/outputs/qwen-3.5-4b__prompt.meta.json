@@ -1,0 +1,9 @@
+{
+  "hf": "Qwen/Qwen3.5-4B",
+  "variant": "prompt",
+  "sec_per_text": 8.355162306227768,
+  "peak_vram_gb": 3.4352965354919434,
+  "mask_forbidden_frac": 0.28877657651901245,
+  "date": "2026-12-04T17:10:32",
+  "n_done": 100
+}
