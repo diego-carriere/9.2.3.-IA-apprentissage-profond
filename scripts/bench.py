@@ -107,9 +107,9 @@ def cmd_score(args):
     cfg = yaml.safe_load((root / "configs/bench.yaml").read_text(encoding="utf-8"))
     min_sim = yaml.safe_load((root / "configs/data.yaml").read_text(encoding="utf-8"))["filter"]["min_sem_sim"]
     ref = args.ref or cfg["reference_lm"]
-    files = sorted((root / "bench/outputs").glob("*.jsonl"))
+    files = sorted((root / "bench/outputs").glob(f"{args.only}.jsonl"))
     if not files:
-        sys.exit("no bench/outputs/*.jsonl to score")
+        sys.exit(f"no bench/outputs/{args.only}.jsonl to score")
     by_file = {f: {r["id"]: r for r in bench.load_jsonl(f)} for f in files}
     # LanguageTool (Java, ~1 GB) runs and closes before the LM loads: both at once do not fit in 6 GB of RAM
     texts = sorted({o["output"] for outs in by_file.values() for o in outs.values() if o.get("output", "").strip()})
@@ -167,6 +167,7 @@ def main():
     p.set_defaults(func=cmd_gen)
     p = sub.add_parser("score", help="score every bench/outputs/*.jsonl -> bench/scores/")
     p.add_argument("--ref", help="fluency reference LM (default: reference_lm of configs/bench.yaml)")
+    p.add_argument("--only", default="*", help="glob on output names, e.g. 'opus-5.5__*' (default: all)")
     p.set_defaults(func=cmd_score)
     sub.add_parser("table", help="write bench/table.md from bench/scores").set_defaults(func=cmd_table)
     args = ap.parse_args()
