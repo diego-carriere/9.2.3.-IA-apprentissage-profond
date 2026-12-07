@@ -1,0 +1,12 @@
+{
+ "1": "Las ! mon chou ! dit la Grandat, maman d'Augania, attirant son front jusqu'à son giron pour l'y blottir.",
+ "2": "Un Dadjazmatch a, prompts à agir, un bataillon à fusil, un bataillon muni d'un pavois rond, un bataillon au galop, chacun conduit par un Chalaka ; mais la plupart du corps combattant n'agit qu'au signal du baron local.",
+ "3": "Il faut savoir, Framinot, qu'à vos patrons, tout, mais tout, s'accomplit !",
+ "4": "Aussi, aux Atats-Unis, nul constituant n'y a vu un soin radical aux grands maux du corps social : tous y ont vu un outil courant du pouvoir.",
+ "5": "Saluant à bon droit l'apport d'un flot infini d'individus fameux pratiquant un art d'un grand profit mais d'un grand hasard, il croyoit qu'un savoir acquis jusqu'alors, quasi nul, pâlissoit vis-à-vis du savoir qui manquoit toujours.",
+ "6": "Quant au KClO3, ainsi qu'au KOH, Barbicana, craignant un accroc fortuit durant son parcours, en prit un stock suffisant pour garantir l'O2, puis assainir l'air du CO2, durant 2 mois.",
+ "7": "— Au mitan d'un volcan mort, dit-il, un volcan qu'un flot marin a, suivant un sursaut du sol, rempli jusqu'au fond. Tandis qu'on dormait, mon savant ami, mon Nautilus a abouti au lagon par un canal brut, ouvrant son goulot à 10 m sous l'azur marin. Voici son port à lui, un port sûr, accommodant, inconnu, à l'abri d'aquilon, d'autan, du noroît ou du suroît ! Allons ! sur un littoral, au bord d'un pays ou d'un îlot, où y a-t-il un bassin aussi sûr qu'ici, à l'abri du courroux d'un ouragan ?",
+ "8": "Oh ! voici un Cicaron, dit Candida : un si grand Romain, à coup sûr, vous ravit, toujours lu, jamais lassant. Jamais, fit son amphitryon, pas un mot. À quoi bon savoir qu'il plaida pour Rabirius ou pour Cluantius ? J'ai bien assez du tribunal, où, moi, j'instruis, j'absous ou punis ; j'aurais plutôt choisi son travail moral ; mais, l'ayant vu doutant à tout propos, j'ai conclu qu'on savait autant, lui ou moi, puis qu'à croupir ignorant, j'y parvins fort bien sans aucun appui.",
+ "9": "Si 7 polis, jadis, dans la Graca, ont combattu, clamant avoir vu Homara vagir, un duo d'Atats, tout unis, frôlait un conflit sanglant à propos d'un canon.",
+ "10": "2 h plus tard, Raykjawik au loin, nous arrivions au bourg Gufunas, dit «Aoalkirkja», soit Saint-Toit principal."
+}

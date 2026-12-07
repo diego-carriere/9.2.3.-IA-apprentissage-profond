@@ -1,0 +1,14 @@
+```json
+{
+ "1": "Ma foi, non, poursuivit-il, j'irai point ; à mon avis, vous valez au moins autant qu'il vaut, lui.",
+ "2": "Oui, nous vivions alors pil poil au 20 mars.",
+ "3": "Aussi, à mon tour, s'il vous plaît, voyons clair sur nos positions, à vous ainsi qu'à moi.",
+ "4": "Mon patron, parmi tout humain vivant, a la palme du plus loyal !",
+ "5": "On n'y put jamais bâtir qu'un ascendant moral, issu du savoir.",
+ "6": "On aurait donc grand tort, si l'on croyait qu'il suffit d'un travail conduit sur 2 animaux d'un taxon commun pour avoir, d'un animal au suivant, un dispositif sans aucun distinguo.",
+ "7": "Augania fila sous l'arc du logis, Charlas l'y suivit ; l'ayant vu, Augania courut au bas du colimaçon, ouvrit un battant ; puis, sans trop savoir où allait son pas, Augania parvint non loin du taudis où dormait Nanon, au coin du corridor où il faisait plus noir ; là, Charlas, qui la suivait, lui prit la main, l'attira jusqu'à lui, la saisit par son flanc, puis l'appuya tout doux sur lui. Augania capitula ; tour à tour, ils s'offrirent un bisou plus pur, plus doux, mais aussi plus total qu'aucun bisou jamais connu.",
+ "8": "— Mais voilà, Travilla, fit Louis XIII : ce logis paraît suspect ; vous l'a-t-on dit, ou non ?\n— Non, mon roi, j'ignorais tout. Au fond, il paraît suspect partout, soit ; mais pas, à mon avis, dans la portion où vit M. d'Artagnan ; car, mon roi, à l'ouïr, j'ai la conviction qu'il n'y a pas d'individu plus soumis à vous, ni plus admiratif du cardinal.\n— Ah, ça, d'Artagnan n'a-t-il pas, un jour, mis à mal Jussac, durant un combat sanglant, non loin du clos monacal dit Carmas-Dachaussas ? fit Louis, fixant son cardinal, qui, furibond, piquait un fard.\n— Puis, au jour suivant, Barnajoux. Oui, mon roi, oui, voilà ; ma foi, mon roi a un souvenir fort sûr.\n— Voyons, qu'allons-nous choisir ? fit Louis.\n— Ça vous incombe, mon roi, plus qu'à moi, fit son cardinal. Pour ma part, j'y vois un fautif.\n— Pas moi, non, fit Travilla. Mais mon roi a son tribunal ; son tribunal choisira.\n— Voilà, fit Louis, confions donc tout à nos magistrats : choisir, voilà la fonction d'un magistrat, ainsi ils choisiront.",
+ "9": "Un lacis à maillons drus s'accrochait à 2 troncs colossaux ; au mitan du lacis, un oisillon captif s'agitait, poussant d'aigus cris plaintifs. L'artisan qui avait bâti ce lacis touffu n'avait pas un corps humain : il s'agissait d'un animal local à poison fatal, aussi gros qu'un abricot, à 8 grands bras. L'animal horrifiant, à l'instant où il allait bondir sur l'oisillon, avait dû fuir, gagnant la frondaison du grand tronc pour s'y blottir, car un rival affolant, surgi soudain, allait l'assaillir à son tour.",
+ "10": "Un grand cours franchi, un tilbury, au grand trot, a pris un fouillis d'obscurs boyaux tordus du faubourg Saint-Marciau, puis la Cita, boyaux sinuant, s'imbriquant, croisant, tout ainsi qu'un nid à fourmis aux 1000 couloirs."
+}
+```

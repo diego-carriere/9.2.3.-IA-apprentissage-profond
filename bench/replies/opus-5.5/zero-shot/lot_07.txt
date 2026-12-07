@@ -1,0 +1,12 @@
+{
+ "1": "Ah ! mon bambin, mon chagrin ! dit Grandat, sa maman, prenant Augania par son minois pour la blottir dans son giron.",
+ "2": "Un Dadjazmatch a aussitôt sous sa main plusieurs corps distincts, fusiliers, fantassins munis d'un pavois rond, soldats à dos d'animal, conduits par un Chalaka ; car la plupart du contingent n'a souci d'aucun commandant, hormis son baron à lui.",
+ "3": "Framinot, il vous faut savoir qu'à vos chefs, tout aboutit toujours !",
+ "4": "Aussi, aux Atats-Unis, l'organisation qui fait la loi n'y a point vu un soin radical aux gros maux du corps social, mais un outil courant du pouvoir.",
+ "5": "Tout honorant l'apport d'un tas infini d'individus fort connus qui ont jadis poursuivi son art, si bon mais si fatal, il croyoit qu'on n'avoit acquis jusqu'alors qu'un savoir quasi nul, par rapport au savoir qui manquoit toujours.",
+ "6": "Quant au KClO3 ainsi qu'au KOH, Barbicana, craignant un accroc fortuit durant son vol, prit un stock suffisant pour fournir l'air vital puis capter tout CO2 durant 2 mois.",
+ "7": "— Au mitan d'un volcan mort, riposta mon commandant, un volcan qu'un flot salin a jadis conquis jusqu'au fond, lors d'un sursaut du sol. Durant la nuit, tandis qu'un doux oubli vous saisissait, savant Aronnax, mon Nautilus, par un canal, fruit du hasard, s'ouvrant à 10 m sous nos flots, a pu aboutir au lagon. Voici son port, son abri : un port sûr, plaisant, clandestin, à l'abri du vent sur tout rhumb ! Qui donc saura m'offrir, au bord d'un continent ou d'un îlot connu par vous, un bassin qui vaut, sous un ouragan furibond, l'abri garanti qu'ici l'on a ?",
+ "8": "Oh ! voici un Cicaron, dit Candida : un si grand tribun, à mon avis, vous ravit sans fin. Moi ? Jamais lu un mot, fit l'amphitryon. À quoi bon savoir s'il fut avocat pour Rabirius ou pour Cluentius ? J'ai mon saoul du tribunal où j'ai à punir ou à blanchir ; j'aurais plutôt pris goût à son travail sur l'humain, l'infini, la mort ; mais, voyant qu'il doutait, lui, sur tout point, j'ai conclu qu'il ignorait tout, moi aussi, ainsi, pour n'avoir aucun savoir, il n'y avait nul tuteur à choisir.",
+ "9": "Si, dans la Graca, 7 bourgs voulurent tous qu'Homara y fût natif, on vit 2 Atats, du plus haut au plus bas, à un doigt du combat à propos d'un canon.",
+ "10": "Nous quittions Raykjawik ; 2 h plus tard, nous arrivions au bourg Gufunas, dit «Aoalkirkja» ou Grand Logis du Christ."
+}

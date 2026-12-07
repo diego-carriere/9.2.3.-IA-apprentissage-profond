@@ -1,0 +1,12 @@
+{
+ "1": "Voilà donc bien vos propos, non ?",
+ "2": "Ainsi fait-on, car l'officiant, baptisant un bambin, lui noua au cou un cordon à trois tons, symbolisant un trio divin.",
+ "3": "« Un conjoint, mon bon ! fit l'individu mormon, bras au ciel, un, ça suffisait bien ! »",
+ "4": "Si mon discours paraît trop long à parcourir d'un trait, on pourra y voir six divisions.",
+ "5": "Sitôt au sommet du Stona's-Hill, un fil, courant sur mâts tout au long d'un parcours d'environ 3 km, aboutissait à un puissant dispositif Bunzan, via un instrument coupant son flux.",
+ "6": "Bon ! clamait sans fin tout journal acquis aux Floridians, joli bobard, ma foi, vous, nous vantant vos flots du Galvaston, sis au nord du 29° du globe !",
+ "7": "Tant d'inouïs joyaux, j'y fixais mon iris sans un son. Ma voix s'abolissait, nul mot n'y suffisait. J'avais l'illusion qu'on m'offrait, là-haut, loin, sur Uranus ou Naptuna, maints faits inconnus dont ma constitution «d'ici-bas» n'avait aucun soupçon. À tout choc original, il fallait un mot original, or mon imagination n'y pourvoyait point. Voyant, songeant, admirant, j'avais l'air abasourdi, non sans un brin d'horrifiant frisson.",
+ "8": "Or, si d'aucuns nous font savoir qu'ils n'ont aucun concept distinct du moi pensant ni du corps, il n'y a pour moi qu'un parti : prônant un parcours fort attentif du contenu offert dans ma Maditation n° 2, ainsi qu'un constat : l'opinion qu'ils ont, voulant qu'un apport issu du moi pensant, joint à nos circonvolutions, produisît nos cogitations, n'a aucun motif positif, mais naît, sans plus, du fait qu'ils n'ont jamais connu un instant sans corps, puis qu'à maint jour il a nui à l'action d'iceux ; ainsi agirait un individu qui, ayant eu, sitôt bambin, un anneau d'airain aux talons, croirait son anneau un bout du corps, ainsi qu'un appui vital pour faire un pas.",
+ "9": "Puis on lit 10 ou 12 dispositions d'un acabit voisin, puisant mot à mot au Dautaronoma, à l'Axoda ainsi qu'au Lavitiqua.",
+ "10": "«Au galop, au Louvra, dit-il, au Louvra, illico, puis tâchons d'y voir Louis XIII avant qu'il n'ait l'avis du cardinal ; nous lui fournirons la narration du fait, à la façon d'un suivi du conflit du jour d'auparavant, ainsi nos 2 cas iront d'un bloc.»"
+}

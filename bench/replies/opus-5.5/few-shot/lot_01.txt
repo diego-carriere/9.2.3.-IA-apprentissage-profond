@@ -1,0 +1,14 @@
+```json
+{
+ "1": "Implorant du regard, on insistait pour qu'il prît un mignon bout, choisi pour lui.",
+ "2": "Mais Mourat cria qu'il n'abusait plus, qu'il s'agissait d'un banal souci, qu'un artisan saurait, sans mal, voir où il y avait un trou.",
+ "3": "Pris par un tableau si navrant, j'ai fait un constat un brin dur, qui, quoiqu'il fût dit dans un amarigna fort approximatif, fut compris puis transmis.",
+ "4": "Voilà tout : Milady aura saisi un tribunal à mon sujet, jouant d'un chagrin faux qui lui donnait tant d'attrait, puis mon forfait d'aujourd'hui aura fait jaillir un flot hors du bocal.",
+ "5": "L'action d'un individu s'unissant à l'action du corps social, on aboutit parfois à accomplir un travail qu'aucun pouvoir, si fort, si actif, si absolu soit-il, n'aurait jamais su obtenir (I).",
+ "6": "J'ai, à maints instants, accompli sur nos lapins mon essai si trivial, obtenant toujours un bilan pareil.",
+ "7": "Ici, Valantina avait grandi ; ici, son regard confiant, sain, avait d'abord saisi l'ici-bas. Là, à l'abri du vitrail, sa main avait cousu, accomplissant un travail. Puis Frantz, sur un trottoir du faubourg, avait surgi pour la voir, lui souriant. Mais aujourd'hui tout avait disparu, tout... Un soir navrant durait, Maaulnas savait tout au plus qu'au loin, dans un coin inconnu, à l'abandon, au fil du jour, Valantina voyait, par l'imagination, un carrefour gris où jamais plus son pas n'irait.",
+ "8": "« Quoi, jadis ! Par hasard, l'horizon a-t-il maigri ?\n— Pardi, fit Gauthiar Ralph. Mr. Fogg a raison, à mon avis. L'horizon a maigri, puisqu'aujourd'hui on fait un circuit total à un train 10 fois plus prompt qu'il y a 100 ans. Ainsi, pour la situation où nous voilà, on aboutira plus tôt.\n— Mais un filou aussi fuira sans mal !\n— À vous la main, Mr. Stuart ! » fit Philias Fogg.",
+ "9": "On voit jusqu'où Nicholl poussait l'amplification. Nul, sauf lui, n'avait pareil avis. Aussi nul n'accorda foi à son pronostic inopportun. On laissa donc Nicholl rugir tout son saoul, jusqu'à n'avoir plus d'air, puisqu'il y trouvait plaisir. Il plaidait pour un parti promis au fiasco ; on captait son discours, mais sans un brin d'attention, ainsi il n'ôta pas un partisan au patron du Gun-Club. Quant à Barbicana, il n'opposa pas un mot aux raisons du rival.",
+ "10": "Pour Bouchar da Parthas, à Moulin-Quignon, non loin d'Abbavilla, dans la Somma (Franca), on trouva un os buccal humain à 4,5 m sous l'humus."
+}
+```

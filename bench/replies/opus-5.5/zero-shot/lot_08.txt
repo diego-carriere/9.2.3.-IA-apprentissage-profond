@@ -1,0 +1,14 @@
+```json
+{
+ "1": "Ainsi, n'apparaît-il pas clair pour vous qu'un Sylvinat, s'il vivait dans un coin où on l'aurait contraint au travail, ruminait moins, agissant ainsi qu'un frangin qui a pris son parti vaillamment ?",
+ "2": "Pour finir, un Ras ou Polamarqua du Tigraïa vint à Gondar suivi par son ost, chassa du pouvoir Joas, roi du pays, lui fit subir la strangulation, puis intronisa son continuateur.",
+ "3": "Mauvais soldat du Christ, riposta Porthos, qui a compassion pour un faux croyant !",
+ "4": "Car il avoit mis à bas la diffamation qu'ourdissait son camp d'opposants....",
+ "5": "Cacambo clarifiait à Candida tout bon mot du roi ; or, quoiqu'on l'ait traduit, il paraissait toujours un bon mot.",
+ "6": "Il faisait toujours bien chaud au fond du long tuyau d'airain.",
+ "7": "D'un signal, la vioc fit savoir à nos 2 nobliaux (son mot pour ce duo) qu'il fallait gravir dans son sillon ; puis, partant avant nos 2 amis, la vioc grimpa barreau par barreau. Arrivant au plus haut, la vioc posa son lumignon sur un bahut, puis Phoabus, client assidu du logis, ouvrit un vantail donnant sur un taudis obscur. «Ici, s'il vous plaît, mon ami», dit-il à son compagnon. L'individu au capuchon s'y plia sans un mot. L'huis claqua sur lui. Il ouït Phoabus tirant un verrou, puis, un instant plus tard, Phoabus, la vioc à son bras, partit par l'abrupt colimaçon jusqu'au bas. Il n'y avait plus aucun rayon : tout fut noir.",
+ "8": "Aucun pouvoir vertical n'organisant l'administration, où qu'on soit, tout agent, choisi par scrutin, gardant sa fonction jusqu'au bout du mandat sans qu'on ait pouvoir d'y couper court, il a fallu, plus ou moins, ouvrir l'administration aux tribunaux. D'où un dispositif d'imposition punitif, dont l'action contraint nos corps locaux, ainsi qu'agents qui y ont mandat, à agir suivant la loi. Ce dispositif a cours partout dans l'Union, du nord au sud.",
+ "9": "Aussitôt, d'un commun accord, l'Union fit jaillir son chant national du poitrail pantois du public, puis l'air du Yankii doodla, repris à l'unisson par 5 millions d'humains, grimpa ainsi qu'un ouragan tonitruant jusqu'aux confins du firmament.",
+ "10": "Bientôt, parmi nos grands, il n'y avait plus qu'un trio qui m'attirât : Jasmin Daloucha, Boujardon, puis un garçon fort doux, Danis, fils d'un adjoint municipal ; car ce trio datait «du cru Maaulnas»."
+}
+```

@@ -1,0 +1,14 @@
+```json
+{
+ "1": "Ma foi, non, fit-il, j'irai point ; vous avoir pour ami vaut bien l'avoir, lui.",
+ "2": "Oui, au fait, nous nous trouvions au 20 mars, pas un jour plus tôt ni plus tard.",
+ "3": "Aussi, à mon tour, voici un souhait, s'il vous plaît : tirons au clair nos positions, à nous 2.",
+ "4": "Mon patron ? Pas un humain aussi droit, aussi loyal, ici-bas !",
+ "5": "On n'y put jamais bâtir qu'un ascendant moral, issu du savoir.",
+ "6": "On aurait donc grand tort si l'on croyait qu'il suffit d'un essai sur 2 animaux d'un tronc commun pour aboutir, à coup sûr, à un dispositif tout à fait jumeau.",
+ "7": "Augania fila sous l'arc, Charlas la suivit ; voyant son cousin, Augania alla au bas du colimaçon, ouvrit un vantail battant ; puis, sans trop savoir où son pas la conduisait, parvint non loin du taudis où vivait Nanon, au coin du couloir où il faisait plus noir qu'ailleurs ; là, Charlas, qui la suivait, lui prit la main, l'attira à lui, la saisit à mi-corps, puis, tout doux, l'appuya sur lui. Augania capitula ; il y eut, tous 2 s'accordant, un bisou plus pur, plus doux, mais aussi plus total qu'aucun jamais connu.",
+ "8": "— Il s'agit d'un logis sous suspicion, Travilla, dit Louis ; on vous l'a tu, pas vrai ?\n— Oui, mon roi, j'ignorais tout. Admis, on pourrait partout y nourrir un soupçon ; mais, à mon avis, point dans la portion où vit M. d'Artagnan ; car, mon roi, à l'ouïr, j'ai pu voir qu'il n'y a pas plus loyal vassal du roi, pas plus chaud partisan du cardinal.\n— Voyons, s'agit-il du d'Artagnan qui, un jour, mit à mal Jussac lors d'un combat maudit non loin du couvent dit Carmas-Dachaussas ? s'informa Louis, fixant Richalia, qui rougit, furibond.\n— Puis, au jour suivant, Barnajoux. Oui, mon roi, oui, voilà tout à fait ça : nul fait n'a fui vos souvenirs.\n— Allons, quoi choisir ? dit Louis.\n— Ça a trait à vous, mon roi, plus qu'à moi, dit Richalia. Moi, j'y vois un fautif.\n— Moi, non, dit Travilla : il n'a pas failli. Mais mon roi a son tribunal : nos magistrats choisiront.\n— Tout à fait, dit Louis, confions ça au tribunal : voilà son travail, il dira la loi.",
+ "9": "Un lacis aux fils touffus joignait 2 troncs colossaux ; au mitan du lacis, un oisillon, son vol pris dans un fouillis, s'agitait, poussant maints cris plaintifs. L'artisan d'un tissu si confus n'avait nul trait humain : il s'agissait d'un animal tissant à 8 bras hors du commun, natif du pays, au poison fatal, aussi gros qu'un abricot. L'animal, si laid, sur l'instant où il allait bondir sur son butin, avait dû fuir, puis courir jusqu'au haut du tronc, à l'abri, car, à son tour, un assaillant brutal surgissait, l'intimidant.",
+ "10": "Un grand cours franchi, un char à bancs fonça au grand trot dans un lacis d'antan, tordu, biscornu, au faubourg Saint-Marciau ainsi qu'à la Cita : boyaux ondulant, s'imbriquant, imitant un nid à fourmis aux 1000 couloirs."
+}
+```

@@ -1,0 +1,12 @@
+{
+ "1": "Voilà bien ça, vos propos, pas vrai ?",
+ "2": "Ça naît du fait qu'un officiant, baptisant un bambin, garnit son cou d'un cordon à 3 coloris, symbolisant la Trinita.",
+ "3": "« Pas plus d'1, mon bon ami ! lança l'individu mormon, bras vers l'azur, pas plus d'1, ça suffisait ! »",
+ "4": "Si ici mon discours paraît trop long à parcourir d'un trait, on pourra y saisir 6 parts.",
+ "5": "Sitôt au sommet du Stona's-Hill, un fil, courant sur pilotis sur 3 km, aboutissait à un puissant dispositif Bunzan, transitant par un outil pouvant couper son flux.",
+ "6": "Bon ! disait à tout instant tout journal acquis aux Floridians, joli tour, ma foi, nous vantant ainsi Galvaston, qui gît au nord du 29° nord !",
+ "7": "Tout ça, si fabuleux, j'y fixais un long regard, sans un bruit. Aucun mot n'arrivait à saisir l'afflux qui m'assaillait. Il m'apparaissait voir, sur un point lointain du cosmos, Uranus ou Naptuna, maints faits inouïs dont mon «moi d'ici-bas» n'avait nul savoir. À d'inouïs transports, il fallait d'inouïs mots, mais mon imagination n'y pourvoyait point. J'y voyais, j'y raisonnais, j'admirais, ahuri, abasourdi, non sans un brin d'affolant frisson.",
+ "8": "Or, si un individu soutint n'avoir jamais pu saisir à part la raison, à part son corps, moi, tout au plus, j'aurai à lui offrir un avis : approfondir à loisir tout l'apport inclus dans ma Contemplation n° 2, puis saisir à quel point sa conviction (nos circonvolutions, s'unissant à la raison, formant nos cogitations) n'a aucun motif positif, mais tirait tout son poids du constat qu'il n'a jamais connu un instant sans corps, puis qu'à maints instants il a subi, par lui, un handicap dans son action ; or il agit ainsi qu'un individu qui, ayant connu tout bambin aux talons un carcan d'airain, s'imaginait alors son carcan faisant un pan du corps, puis croyait qu'il conditionnait son pas.",
+ "9": "Puis on a 10 ou 12 points d'un acabit commun, pris mot pour mot au Dautaronoma, à l'Axoda ainsi qu'au Lavitiqua.",
+ "10": "«Au trot, au Louvra, fit-il, au Louvra illico, puis tâchons d'obtenir audition du roi avant qu'il n'ait tout appris du cardinal ; nous lui dirons tout ça ainsi qu'un contrecoup du conflit d'il y a 1 jour, puis tous 2 iront d'un bloc.»"
+}

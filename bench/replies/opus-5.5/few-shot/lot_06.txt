@@ -1,0 +1,12 @@
+{
+ "1": "Tous 2, un instant, sans un mot, s'affrontant du regard, ont nourri un sourd courroux, fruit d'un complot commun.",
+ "2": "Ô grand savant, j'avais bâti mon arsenal sur un îlot nu, sans habitants, au mitan du grand flot marin.",
+ "3": "Bon ! Alors, si mon patron, durant 4 jours, a pour abri son wagon, on pourra avoir foi : aucun hasard n'ira lui offrir pour vis-à-vis l'Amaricain maudit, qu'un courroux divin soit sur lui !",
+ "4": "Il vous faudra, s'il vous plaît, sortir pour moi mon mackintosh, puis mon plaid pour un trajet.",
+ "5": "Son habit trahissoit un savant sans souci du faux brillant ; son plat, lui, avoit un tour fort frugal.",
+ "6": "Maston, dit Barbicana, agitant à grand fracas son carillon, j'abolis pour vous tout droit au discours !",
+ "7": "Nul mot n'aurait pu saisir l'impuissant courroux du savant Lidanbrock. Un jour fila sans qu'aucun pan obscur vînt grandir au fond du puits. Hans, lui, ainsi qu'un roc, garda sa position ; il dut pourtant avoir un soupçon sur la raison d'un si long suspens, s'il lui arrivait jamais d'avoir un avis ! Lidanbrock, lui, s'abstint, tout au long du jour, d'un mot pour moi. Son regard, toujours fixant là-haut, s'y noyait dans un gris obscur où flottait un brouillard.",
+ "8": "Au sud, l'Union a pour voisin, sur un point, la nation du Maxiqua ; là, à mon avis, surgiront un jour maints grands conflits. Mais, longtemps, un Maxiqua mal instruit, aux us corrompus, croupissant dans la faim, n'aura pas un haut rang sur un plan mondial. Quant aux pays puissants d'Auropa, si loin, ils sont un souci minimal (O).",
+ "9": "Ainsi, aujourd'hui, à Washington, Naw-York a 40 tribuns du public, mais 2 mandats au Sanat, pas plus ; Dalawara a 2 mandats au Sanat, mais un tribun, pas plus.",
+ "10": "Il approcha sous un regard plus qu'attentif, puis, quand il s'informa : « Nos Blondiau sont là ? », on lui apprit d'un ton doux, cordial, qu'au 15 août, nos Blondiau ont pris un train pour Paris."
+}

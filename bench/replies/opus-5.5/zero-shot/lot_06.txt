@@ -1,0 +1,12 @@
+{
+ "1": "Un instant, sans un mot, chacun fixa son compagnon, mû par un sourd courroux, fruit d'un complot commun.",
+ "2": "Mon grand savant, j'avais construit mon local du travail sur un îlot sans habitants, au mitan du grand flot marin.",
+ "3": "Bon ! si mon patron, 4 jours durant, jamais n'a mis un pas hors du wagon, on a l'espoir qu'aucun hasard n'ira lui offrir, front à front, son maudit Ricain, qu'il soit rôti au four du Malin !",
+ "4": "Il vous faudra sortir mon mackintosh, ainsi qu'un plaid pour mon parcours.",
+ "5": "Son habit trahissait un pur ami du savoir, son plat, un goût fort frugal.",
+ "6": "Maston, dit Barbicana, carillonnant à grand fracas, vous voilà sans droit au discours !",
+ "7": "Nul moyen pour moi d'accomplir un portrait du courroux impuissant du savant Lidanbrock. Tout un jour passa sans qu'aucun pan obscur s'avançât au fond du volcan. Hans, lui, n'abandonna point son coin ; il voulait pourtant, à mon avis, savoir à quoi nous aspirions, si jamais un souci lui vint ! Jamais un mot n'alla du savant jusqu'à moi. Son iris, toujours pointant là-haut, s'abîmait dans un ton gris où flottait un brouillard.",
+ "8": "Au sud, par un point, l'Union a pour voisin l'imposant Mixiqua ; voilà, à mon avis, d'où surgiront un jour maints grands conflits. Mais, durant un long laps, sa civilisation, à son point initial, sa corruption, son sort indigent, interdiront au Mixiqua tout haut rang mondial. Quant aux grands pays d'Auropa, si lointains, ils n'ont qu'un pouvoir d'intimidation fort amoindri (O).",
+ "9": "D'où il suit qu'aujourd'hui, à Washington, Naw-York a 40 tribuns du public, mais 2 pairs, pas plus ; Dalawara a 2 pairs, mais 1 tribun, pas plus.",
+ "10": "L'arrivant intriguait : on scrutait son pas ; quand il voulut savoir «si nos Blondaau sont là», on lui apprit, d'un ton doux, amical, qu'à partir du 15 août, Paris abritait nos Blondaau."
+}

@@ -1,0 +1,14 @@
+```json
+{
+ "1": "Puis mon frisson du bambin a fini par fuir ; alors un goût inouï m'a saisi, ravivant ma soif d'un parcours, mot à mot, sur mon mur.",
+ "2": "Animaux ou humains, chacun paraissait ravi, jouissant du lien d'antan, lien qu'un parcours commun fait jaillir.",
+ "3": "Mais nos Athiopians sont approximatifs dans tout calcul, quand l'effectif du bataillon franchit 10 000 soldats.",
+ "4": "« Vous irez à 8 h 30 au tribunal du magistrat Obadiah. »",
+ "5": "Ignorant qu'à la fin son minois avait pris un air laid, nul n'ayant dit mot, Cunigonda fit souvenir Candido d'un accord jadis conclu, sur un ton si absolu qu'un Candido si bon n'osa pas y faillir.",
+ "6": "Ici, il suffit pour moi d'un signal, puis d'un contour, quant à la loi du travail comparatif ; on l'approfondira au cas par cas, au fil du discours qui suit.",
+ "7": "Mais, hâtant son pas, sans un mot, on la vit fuir par un raccourci transversal. Autour, plus d'un flâneur courait, jouait çà ou là dans un grand parc, chacun allant à son gré, mû, sans plus, par son bon plaisir. Notre garçon, furibond, s'accusa d'avoir agi, disait-il, à la façon d'un lourdaud, d'un rustaud, d'un sot. Il vaguait au hasard, sûr qu'il n'aurait plus jamais la vision d'un si joli minois, quand soudain il la vit, allant droit sur lui, sans moyen d'y fuir, car un layon si fin la conduisait à son flanc. Sans gants, à 2 mains, on la voyait ouvrir son grand caban, pli à pli. Son pas glissait dans du cuir noir, fort ouvert. En haut du talon, son os, si fin, ployait par instants, au point qu'on craignait un bris soudain.",
+ "8": "« Voilà, fit William Hitch, voilà pourquoi un Congras jaloux s'acharna sur nous ! pourquoi l'Utah a subi l'invasion du soldat d'Union ! pourquoi Brigham Young, voyant guidant nos pas, a connu la prison, sans nul souci du droit ! Abdiquons-nous sous un joug ? Jamais ! Bannis du Varmont, bannis d'Illinois, bannis d'Ohio, bannis du Missouri, bannis d'Utah, nous aurons toujours un sol non soumis où nous bâtirons nos abris... Vous, mon ami loyal, fit son tribun, dardant un air furibond sur son public, un individu tout au plus, vous voit-on bâtir, vous aussi, un abri sous nos fanions ?\n— Non », dit Passapartout, hardi, qui fila à son tour, laissant son tribun fou discourir sans public.",
+ "9": "Aussi, sitôt connu l'avis, on vit accourir à Baltimora, par un raccourci, tous nos tribuns, du Texas à la Florida ; à partir d'alors, jour, nuit, un flot colossal d'injonctions accablait Barbicana, patron du Gun-Club, ainsi qu'un noyau puissant du club. Si, dans la Graca, on vit 7 bourgs s'arrachant la distinction d'avoir vu Homara vagir, ici, on voyait 2 pays, pas moins, prompts à un pugilat pour un canon.",
+ "10": "Mais, au vrai, un « Pacific rail-road » a 2 tronçons distincts : « Cantral Pacific », du port San Francisco à Ogdan, puis « Union Pacific », d'Ogdan à Omaha."
+}
+```
