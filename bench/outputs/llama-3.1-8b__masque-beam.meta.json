@@ -1,0 +1,9 @@
+{
+  "hf": "meta-llama/Llama-3.1-8B-Instruct",
+  "variant": "masque-beam",
+  "sec_per_text": 46.89010237253299,
+  "peak_vram_gb": 7.902653694152832,
+  "mask_forbidden_frac": 0.3856115937232971,
+  "date": "2026-12-04T21:09:29",
+  "n_done": 100
+}
