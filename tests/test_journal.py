@@ -23,3 +23,10 @@ def test_merges_files_and_repaired_row_wins_whatever_the_file_order(tmp_path):
 def test_empty_directory_and_file_names(tmp_path):
     assert load_journal(tmp_path) == {}
     assert journal_file(None).name == "rewrites.jsonl" and journal_file("zoe").name == "rewrites_zoe.jsonl"
+
+
+def test_human_lipogram_rows_are_never_repair_candidates():
+    from build_data import repair_candidates
+    bad = {"source": "Un chat dort.", "target": "Le chat dort.", "repairs": 0}          # « e » in target: fixable normally
+    j = {"a": {**bad, "id": "a"}, "b": {**bad, "id": "b", "origin": "human_lipogram"}}
+    assert [r["id"] for r in repair_candidates(j, (0.7, 1.3))] == ["a"]

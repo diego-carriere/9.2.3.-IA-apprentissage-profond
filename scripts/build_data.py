@@ -26,6 +26,7 @@ from lipogram.data_build import (BudgetExceeded, Teacher, TeacherError, clean_co
                                  needs_repair, rejection_reason, repair_rounds, rewrite_batch, teacher_system,
                                  wikipedia_sources)
 from lipogram.metrics import len_ratio, load_embedder, sem_sim  # noqa: E402
+from lipogram.reverse_build import ORIGIN as HUMAN_ORIGIN  # noqa: E402
 from lipogram.rules import is_lipogram  # noqa: E402
 
 SOURCES = Path("data/processed/sources.jsonl")
@@ -111,12 +112,18 @@ def build_pairs(cfg: dict, limit: int | None, out: Path = JOURNAL) -> None:
     write_sft(list(journal.values()), cfg["filter"], teacher, stop_reason)
 
 
+def repair_candidates(journal: dict[str, dict], bounds: tuple[float, float]) -> list[dict]:
+    """Rows the teacher may rewrite. A human-written target (reverse direction) is the ground truth: never touched."""
+    return [r for r in journal.values()
+            if r.get("origin") != HUMAN_ORIGIN and needs_repair(r["source"], r["target"], bounds)]
+
+
 def repair_journal(cfg: dict, out: Path = JOURNAL) -> None:
     """One extra repair round for journal rows the filter would reject for a fixable reason (« e », unknown word,
     length): ~425 thinking tokens per row, several times cheaper than a kept pair from a new source."""
     t, bounds = cfg["teacher"], len_bounds(cfg["filter"])
     journal = load_journal()
-    todo = [r for r in journal.values() if needs_repair(r["source"], r["target"], bounds)]
+    todo = repair_candidates(journal, bounds)
     teacher, system = make_teacher(t), teacher_system()
     batches = [todo[i:i + t["batch_size"]] for i in range(0, len(todo), t["batch_size"])]
     stop_reason, fixed = None, []
@@ -146,7 +153,7 @@ def write_sft(done: list[dict], f: dict, teacher: Teacher, stop_reason: str | No
     for d, s in zip(done, sims):
         reason = rejection_reason(d["source"], d["target"], s, f)
         row = {"id": d["id"], "source": d["source"], "target": d["target"],
-               "meta": {"origin": "teacher", "sem_sim": round(s, 4), "len_ratio": round(len_ratio(d["source"], d["target"]), 4),
+               "meta": {"origin": d.get("origin", "teacher"), "sem_sim": round(s, 4), "len_ratio": round(len_ratio(d["source"], d["target"]), 4),
                         "domain": d["domain"], "repairs": d["repairs"], "attribution": d["attribution"]}}
         (rejected.append({**row, "reason": reason}) if reason else kept[d["split"]].append(row))
 
