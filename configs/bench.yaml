@@ -10,6 +10,9 @@ local_models:
   # le modèle fine-tuné est entraîné (sft.yaml) ; <base>-zs isole l'effet du fine-tuning de celui du prompt.
   # <base>-zs: {hf: <hf de la base>, dtype: bfloat16, load_in_4bit: true, fewshot: false}   # précision : la même pour base, base-zs et sft
   # sft: {hf: models/sft_<base>/adapter, dtype: bfloat16, load_in_4bit: true, fewshot: false}
+  sft-gemma-4-e4b-qlora-e2: {hf: models/sft_gemma_4_e4b_qlora/epoch_02, dtype: bfloat16, load_in_4bit: true, fewshot: false}
+  sft-gemma-4-e4b-qlora-e5: {hf: models/sft_gemma_4_e4b_qlora/epoch_05, dtype: bfloat16, load_in_4bit: true, fewshot: false}
+  sft-gemma-4-e4b-qlora-e10: {hf: models/sft_gemma_4_e4b_qlora/epoch_10, dtype: bfloat16, load_in_4bit: true, fewshot: false}
 variants:
   prompt: {mask: false, num_beams: 1}
   masque: {mask: true, num_beams: 1}

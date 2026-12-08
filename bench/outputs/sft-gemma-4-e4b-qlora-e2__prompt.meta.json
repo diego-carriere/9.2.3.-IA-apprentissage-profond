@@ -1,0 +1,14 @@
+{
+  "hf": "models/sft_gemma_4_e4b_qlora/epoch_02",
+  "variant": "prompt",
+  "sec_per_text": 6.353278003744781,
+  "peak_vram_gb": 9.11574125289917,
+  "mask_forbidden_frac": 0.324554443359375,
+  "date": "2026-12-07T23:18:15",
+  "n": 1,
+  "num_beams": 1,
+  "no_repeat_output": 0,
+  "fewshot": false,
+  "select_embedder": null,
+  "n_done": 100
+}
