@@ -1,0 +1,27 @@
+{
+  "rewritten": 3632,
+  "kept": 3407,
+  "kept_by_split": {
+    "train": 3089,
+    "val": 165,
+    "test": 153
+  },
+  "rejected_by_reason": {
+    "low_sem_sim": 97,
+    "has_e": 83,
+    "len_ratio": 21,
+    "unknown_words": 23,
+    "meta": 1
+  },
+  "lipogram_first_try": 1518,
+  "needed_repair": 2114,
+  "repair_success": 2033,
+  "new_teacher_calls": 0,
+  "indicative_cost_usd_not_billed": 0.0,
+  "thinking_tokens_this_run": 0,
+  "sem_sim": {
+    "min": 0.0,
+    "mean": 0.5546547908712444
+  },
+  "stop_reason": null
+}

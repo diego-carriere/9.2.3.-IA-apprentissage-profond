@@ -23,9 +23,9 @@ La planification du pas d'apprentissage est toujours calée sur 10 époques ; `F
 
 * GPU CUDA ≥ 22 Go (≥ 12 Go suffit pour les points 1 et 2). Environnement : `torch` CUDA, `transformers` 5.x, `peft`, `bitsandbytes`, `accelerate`, `nbclient`, `ipykernel`, `jdk4py` (ou Java ≥ 17), `pip install -e .`, `pip install -r requirements-bench.txt` (voir `bench/README.md`).
 * Accès Hugging Face au modèle `google/gemma-4-E4B-it` (`hf auth login`).
-* **Fichiers hors git à recopier** (depuis le portable de Luca, ou `rsync tpg-vps:lipogram-bench/<chemin>` si le VPS est accessible) :
-  * `data/processed/sft/` (train 3 089 / val 165 / test 153, construits sur 3 632 réécritures) : **ne pas régénérer** sauf si le total des lignes de `data/processed/rewrites*.jsonl` est 3 632, sinon le découpage changerait et la comparaison serait faussée ;
-  * `models/sft_gemma_4_e4b_qdora/epoch_0{1..5}` (≈ 840 Mo) pour le point 1 ; `models/sft_gemma_4_e4b_qlora/epoch_0{2,5}` si l'on veut réévaluer `qlora`.
+* **Tout est dans le dépôt, dossier `finetuning_artifacts/`** (aucun accès au VPS n'est nécessaire). Lancer **une fois**, depuis la racine : `bash finetuning_artifacts/restore.sh`. Il reconstruit :
+  * `data/processed/sft/` (train 3 089 / val 165 / test 153, construits sur 3 632 réécritures) : **ne pas régénérer avec `build_data.py`** (le découpage changerait et la comparaison serait faussée) ;
+  * `models/sft_gemma_4_e4b_qdora/epoch_01..05` et `models/sft_gemma_4_e4b_qlora/epoch_02, epoch_05` (les `.safetensors`, > 100 Mo, sont découpés en morceaux de 90 Mo à cause de la limite GitHub ; le script les recolle et ajoute le tokenizer).
 * `configs/bench.yaml` : le notebook ajoute lui-même, de façon idempotente, l'entrée `sft-gemma-4-e4b-<méthode>-e<époque>` ; `scripts/eval_qdora.py` fait de même pour `qdora`.
 
 ## Lancer un notebook en arrière-plan (exemple, `screen` conseillé)
