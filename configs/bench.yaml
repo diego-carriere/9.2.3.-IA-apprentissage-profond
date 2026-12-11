@@ -17,6 +17,8 @@ local_models:
   sft-gemma-4-e4b-qdora-e5: {hf: models/sft_gemma_4_e4b_qdora/epoch_05, dtype: bfloat16, load_in_4bit: true, fewshot: false}
   sft-gemma-4-e4b-qlora-r64-e2: {hf: models/sft_gemma_4_e4b_qlora_r64/epoch_02, dtype: bfloat16, load_in_4bit: true, fewshot: false}
   sft-gemma-4-e4b-qlora-r64-e5: {hf: models/sft_gemma_4_e4b_qlora_r64/epoch_05, dtype: bfloat16, load_in_4bit: true, fewshot: false}
+  sft-gemma-4-e4b-lora-bf16-e2: {hf: models/sft_gemma_4_e4b_lora_bf16/epoch_02, dtype: bfloat16, load_in_4bit: false, fewshot: false}
+  sft-gemma-4-e4b-lora-bf16-e5: {hf: models/sft_gemma_4_e4b_lora_bf16/epoch_05, dtype: bfloat16, load_in_4bit: false, fewshot: false}
 variants:
   prompt: {mask: false, num_beams: 1}
   masque: {mask: true, num_beams: 1}

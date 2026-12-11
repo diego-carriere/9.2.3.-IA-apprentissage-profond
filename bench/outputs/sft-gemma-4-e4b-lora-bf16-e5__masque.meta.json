@@ -1,0 +1,14 @@
+{
+  "hf": "models/sft_gemma_4_e4b_lora_bf16/epoch_05",
+  "variant": "masque",
+  "sec_per_text": 3.7524459068244322,
+  "peak_vram_gb": 15.019481182098389,
+  "mask_forbidden_frac": 0.324554443359375,
+  "date": "2026-12-10T12:45:47",
+  "n": 1,
+  "num_beams": 1,
+  "no_repeat_output": 0,
+  "fewshot": false,
+  "select_embedder": null,
+  "n_done": 100
+}
