@@ -44,17 +44,42 @@ def build_messages(source: str, fewshot: bool = True, prompts_dir: Path = PROMPT
     return msgs + [{"role": "user", "content": source}]
 
 
+def needs_ple_offload(load_in_4bit: bool) -> bool:
+    """Gemma 4 E4B in bf16 is 14.9 GiB of weights: it does not fit a GPU under 20 GiB (e.g. a 15 GiB T4)."""
+    return not load_in_4bit and torch.cuda.is_available() and torch.cuda.get_device_properties(0).total_memory < 20 * 2**30
+
+
+def gpu_except_ple(model):
+    """Moves `model` (loaded in RAM) to the GPU except its per-layer embedding table (5.25 GiB for Gemma 4 E4B),
+    which stays in RAM: it is a lookup, so the computation is unchanged and only the placement differs."""
+    name = next((n for n, _ in model.named_modules() if n.endswith("embed_tokens_per_layer")), None)
+    if name is None:
+        return model.to("cuda")
+    parent_name, attr = name.rsplit(".", 1)
+    parent = model.get_submodule(parent_name)
+    emb = parent._modules.pop(attr)
+    model.to("cuda")
+    parent._modules[attr] = emb
+    emb.register_forward_pre_hook(lambda m, args: tuple(a.cpu() for a in args))
+    emb.register_forward_hook(lambda m, args, out: out.to("cuda"))
+    model.hf_device_map = {"": 0, name: "cpu"}  # also stops Trainer from moving the whole model to the GPU
+    return model
+
+
 def load(model_name: str, dtype: str = "auto", load_in_4bit: bool = False):
     """Returns (model, tokenizer, mask) with the mask sized to the model's logits. GPU used when available."""
     tok = AutoTokenizer.from_pretrained(model_name)
     kwargs = {"dtype": getattr(torch, dtype, dtype)}
-    if torch.cuda.is_available():
+    offload = needs_ple_offload(load_in_4bit)
+    if torch.cuda.is_available() and not offload:
         kwargs["device_map"] = {"": 0}
     if load_in_4bit:  # needs bitsandbytes + CUDA (GPU env only)
         from transformers import BitsAndBytesConfig
         kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                            bnb_4bit_compute_dtype=torch.bfloat16)
     model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs).eval()
+    if offload:
+        model = gpu_except_ple(model)
     return model, tok, load_or_build_mask(tok, model.config.get_text_config().vocab_size)
 
 
