@@ -31,12 +31,20 @@ Référence fluency : croissantllm/CroissantLLMBase
 | qwen-3.5-4b / masque | 0.890 [0.820–0.940] | 1.000 | 0.470 [0.439–0.499] | -4.922 | 0.191 | 7.357 | 0.750 | 0.060 |
 | qwen-3.5-4b / masque-beam | 0.830 [0.750–0.900] | 1.000 | 0.489 [0.453–0.522] | -3.985 | 0.070 | 4.261 | 0.780 | 0.160 |
 | qwen-3.5-4b / prompt | 0.000 [0.000–0.000] | 0.000 | 0.812 [0.785–0.835] | -3.371 | 0.004 | 0.654 | 0.990 | 0.000 |
+| sft-gemma-4-e4b-qdora-e2 / masque | 0.980 [0.950–1.000] | 1.000 | 0.575 [0.548–0.598] | -4.750 | 0.018 | 1.530 | 0.940 | 0.000 |
+| sft-gemma-4-e4b-qdora-e2 / prompt | 0.460 [0.360–0.550] | 0.460 | 0.585 [0.559–0.608] | -4.636 | 0.013 | 1.424 | 0.940 | 0.000 |
+| sft-gemma-4-e4b-qdora-e5 / masque | 0.980 [0.950–1.000] | 1.000 | 0.573 [0.546–0.597] | -4.665 | 0.015 | 1.660 | 0.940 | 0.010 |
+| sft-gemma-4-e4b-qdora-e5 / prompt | 0.590 [0.490–0.680] | 0.600 | 0.583 [0.558–0.607] | -4.596 | 0.008 | 1.798 | 0.940 | 0.010 |
 | sft-gemma-4-e4b-qlora-e10 / masque | 0.940 [0.890–0.980] | 1.000 | 0.554 [0.528–0.581] | -4.724 | 0.019 | 1.884 | 0.920 | 0.020 |
 | sft-gemma-4-e4b-qlora-e10 / prompt | 0.370 [0.280–0.470] | 0.390 | 0.577 [0.550–0.603] | -4.684 | 0.012 | 1.794 | 0.950 | 0.000 |
 | sft-gemma-4-e4b-qlora-e2 / masque | 0.970 [0.930–1.000] | 1.000 | 0.589 [0.564–0.613] | -4.660 | 0.015 | 2.341 | 0.960 | 0.000 |
 | sft-gemma-4-e4b-qlora-e2 / prompt | 0.450 [0.360–0.550] | 0.470 | 0.600 [0.573–0.625] | -4.555 | 0.010 | 2.214 | 0.950 | 0.010 |
 | sft-gemma-4-e4b-qlora-e5 / masque | 0.990 [0.970–1.000] | 1.000 | 0.574 [0.551–0.596] | -4.685 | 0.017 | 1.619 | 0.920 | 0.010 |
 | sft-gemma-4-e4b-qlora-e5 / prompt | 0.490 [0.400–0.590] | 0.490 | 0.591 [0.567–0.614] | -4.604 | 0.011 | 1.309 | 0.930 | 0.000 |
+| sft-gemma-4-e4b-qlora-r64-e2 / masque | 0.980 [0.950–1.000] | 1.000 | 0.573 [0.546–0.597] | -4.658 | 0.016 | 2.248 | 0.900 | 0.010 |
+| sft-gemma-4-e4b-qlora-r64-e2 / prompt | 0.460 [0.360–0.550] | 0.470 | 0.586 [0.559–0.611] | -4.548 | 0.012 | 1.988 | 0.910 | 0.010 |
+| sft-gemma-4-e4b-qlora-r64-e5 / masque | 0.990 [0.970–1.000] | 1.000 | 0.582 [0.558–0.606] | -4.591 | 0.011 | 1.834 | 0.930 | 0.010 |
+| sft-gemma-4-e4b-qlora-r64-e5 / prompt | 0.510 [0.410–0.600] | 0.510 | 0.600 [0.577–0.622] | -4.545 | 0.006 | 1.792 | 0.940 | 0.000 |
 
 | modèle / variante | phrases lipogram_rate | phrases sem_sim_mean | paragraphes lipogram_rate | paragraphes sem_sim_mean | pieges lipogram_rate | pieges sem_sim_mean |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -69,12 +77,20 @@ Référence fluency : croissantllm/CroissantLLMBase
 | qwen-3.5-4b / masque | 1.000 | 0.512 | 1.000 | 0.395 | 1.000 | 0.429 |
 | qwen-3.5-4b / masque-beam | 1.000 | 0.524 | 1.000 | 0.415 | 1.000 | 0.470 |
 | qwen-3.5-4b / prompt | 0.000 | 0.772 | 0.000 | 0.880 | 0.000 | 0.856 |
+| sft-gemma-4-e4b-qdora-e2 / masque | 1.000 | 0.582 | 1.000 | 0.532 | 1.000 | 0.620 |
+| sft-gemma-4-e4b-qdora-e2 / prompt | 0.567 | 0.594 | 0.120 | 0.534 | 0.600 | 0.636 |
+| sft-gemma-4-e4b-qdora-e5 / masque | 1.000 | 0.596 | 1.000 | 0.497 | 1.000 | 0.606 |
+| sft-gemma-4-e4b-qdora-e5 / prompt | 0.717 | 0.606 | 0.280 | 0.513 | 0.667 | 0.607 |
 | sft-gemma-4-e4b-qlora-e10 / masque | 1.000 | 0.578 | 1.000 | 0.475 | 1.000 | 0.591 |
 | sft-gemma-4-e4b-qlora-e10 / prompt | 0.433 | 0.603 | 0.240 | 0.500 | 0.467 | 0.603 |
 | sft-gemma-4-e4b-qlora-e2 / masque | 1.000 | 0.605 | 1.000 | 0.532 | 1.000 | 0.623 |
 | sft-gemma-4-e4b-qlora-e2 / prompt | 0.617 | 0.613 | 0.160 | 0.538 | 0.400 | 0.652 |
 | sft-gemma-4-e4b-qlora-e5 / masque | 1.000 | 0.588 | 1.000 | 0.511 | 1.000 | 0.620 |
 | sft-gemma-4-e4b-qlora-e5 / prompt | 0.550 | 0.607 | 0.240 | 0.530 | 0.667 | 0.632 |
+| sft-gemma-4-e4b-qlora-r64-e2 / masque | 1.000 | 0.590 | 1.000 | 0.521 | 1.000 | 0.594 |
+| sft-gemma-4-e4b-qlora-r64-e2 / prompt | 0.550 | 0.601 | 0.160 | 0.538 | 0.667 | 0.609 |
+| sft-gemma-4-e4b-qlora-r64-e5 / masque | 1.000 | 0.601 | 1.000 | 0.519 | 1.000 | 0.609 |
+| sft-gemma-4-e4b-qlora-r64-e5 / prompt | 0.567 | 0.620 | 0.280 | 0.536 | 0.667 | 0.624 |
 
 | modèle / variante | % vocab interdit | s/texte | VRAM max (Go) |
 | --- | --- | --- | --- |
@@ -99,12 +115,20 @@ Référence fluency : croissantllm/CroissantLLMBase
 | qwen-3.5-4b / masque | 28.878 | 9.602 | 3.435 |
 | qwen-3.5-4b / masque-beam | 28.878 | 24.638 | 4.380 |
 | qwen-3.5-4b / prompt | 28.878 | 8.355 | 3.435 |
+| sft-gemma-4-e4b-qdora-e2 / masque | 32.455 | 62.462 | 9.303 |
+| sft-gemma-4-e4b-qdora-e2 / prompt | 32.455 | 62.106 | 9.303 |
+| sft-gemma-4-e4b-qdora-e5 / masque | 32.455 | 64.004 | 9.303 |
+| sft-gemma-4-e4b-qdora-e5 / prompt | 32.455 | 63.080 | 9.303 |
 | sft-gemma-4-e4b-qlora-e10 / masque | 32.455 | 6.680 | 9.116 |
 | sft-gemma-4-e4b-qlora-e10 / prompt | 32.455 | 6.804 | 9.116 |
 | sft-gemma-4-e4b-qlora-e2 / masque | 32.455 | 6.688 | 9.116 |
 | sft-gemma-4-e4b-qlora-e2 / prompt | 32.455 | 6.353 | 9.116 |
 | sft-gemma-4-e4b-qlora-e5 / masque | 32.455 | 6.720 | 9.116 |
 | sft-gemma-4-e4b-qlora-e5 / prompt | 32.455 | 6.175 | 9.116 |
+| sft-gemma-4-e4b-qlora-r64-e2 / masque | 32.455 | 13.360 | 9.375 |
+| sft-gemma-4-e4b-qlora-r64-e2 / prompt | 32.455 | 13.370 | 9.375 |
+| sft-gemma-4-e4b-qlora-r64-e5 / masque | 32.455 | 12.947 | 9.375 |
+| sft-gemma-4-e4b-qlora-r64-e5 / prompt | 32.455 | 12.453 | 9.375 |
 
 # Référence publiée : Gatsby without the 'E' (anglais, non comparable)
 
